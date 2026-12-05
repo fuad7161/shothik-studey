@@ -1,3 +1,3 @@
-module mcqexam
+module shothik
 
 go 1.25

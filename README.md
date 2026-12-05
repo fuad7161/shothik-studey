@@ -1,4 +1,6 @@
-# bubbl. (working name): MCQ govt job prep platform
+# shothik. (সঠিক): MCQ govt job prep for Bangladesh
+
+**shothik.study** · *সঠিক* means "correct", as in সঠিক উত্তর (the correct answer). It names principle #1 in PLAN.md: every answer key must be correct.
 
 Go + HTMX + Alpine modular monolith. See **`PLAN.md`** (product and architecture) and **`TODO.md`** (build list, including a critical review of the plan).
 

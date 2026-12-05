@@ -1,19 +1,19 @@
-/* bubbl. shell: loaded synchronously in <head>.
+/* shothik. shell: loaded synchronously in <head>.
    Theme (no flash), icons <x-i>, rail <x-rail>, toast(), confetti(), x-count.
    In production the rail becomes a templ component; the rest stays as a ~3 KB helper. */
 (function () {
   const root = document.documentElement;
 
   // ── theme + lite mode, applied before first paint ──────────────────────
-  const saved = localStorage.getItem("bubbl:theme");
+  const saved = localStorage.getItem("shothik:theme");
   const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = saved || (prefersDark ? "dark" : "light");
-  root.dataset.lite = localStorage.getItem("bubbl:lite") || "0";
+  root.dataset.lite = localStorage.getItem("shothik:lite") || "0";
 
   window.Theme = {
     toggle() {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
-      const apply = () => { root.dataset.theme = next; localStorage.setItem("bubbl:theme", next); };
+      const apply = () => { root.dataset.theme = next; localStorage.setItem("shothik:theme", next); };
       document.startViewTransition && root.dataset.lite !== "1" ? document.startViewTransition(apply) : apply();
       document.dispatchEvent(new CustomEvent("theme", { detail: next }));
     },
@@ -21,7 +21,7 @@
   window.Lite = {
     toggle() {
       root.dataset.lite = root.dataset.lite === "1" ? "0" : "1";
-      localStorage.setItem("bubbl:lite", root.dataset.lite);
+      localStorage.setItem("shothik:lite", root.dataset.lite);
       toast(root.dataset.lite === "1" ? "Lite mode on: animations off" : "Lite mode off: full motion", "blue", "zap");
     },
   };
@@ -99,7 +99,7 @@
       const active = this.getAttribute("active");
       this.innerHTML = `
         <nav class="rail" aria-label="Main">
-          <a class="logo" href="index.html" aria-label="bubbl home">b<i></i></a>
+          <a class="logo" href="index.html" aria-label="shothik home">স<i></i></a>
           ${NAV.map(([k, href, icon, label, cls]) =>
             `<a class="nav ${k === active ? "on" : ""} ${cls || ""}" href="${href}" ${k === active ? 'aria-current="page"' : ""}><x-i n="${icon}"></x-i>${label}</a>`).join("")}
           <div class="spacer"></div>

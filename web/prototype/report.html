@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Report · bubbl.</title>
+<title>Report · shothik.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
@@ -335,7 +335,7 @@
       <div class="slip" x-show="share" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" x-transition:leave="slip-leave" x-transition:leave-end="slip-to" role="dialog" aria-modal="true">
         <div class="row" style="margin-bottom:14px"><h2 style="flex:1">Your result slip</h2><button class="btn sm icon ghost" @click="share = false"><x-i n="x"></x-i></button></div>
         <div class="rslip timing">
-          <div class="row"><span class="logo" style="width:34px;height:34px;font-size:15px;margin:0">b<i style="width:6px;height:6px;right:4px;bottom:5px"></i></span><b style="font-family:var(--f-display)">bubbl.</b><span class="grow" style="flex:1"></span><span class="tiny mono muted">ROLL 240718</span></div>
+          <div class="row"><span class="logo" style="width:34px;height:34px;font-size:15px;margin:0">স<i style="width:6px;height:6px;right:4px;bottom:5px"></i></span><b style="font-family:var(--f-display)">shothik.</b><span class="grow" style="flex:1"></span><span class="tiny mono muted">ROLL 240718</span></div>
           <div class="eyebrow" style="margin-top:16px" x-text="E.title"></div>
           <div class="big" style="margin-top:8px"><span x-text="score.toFixed(1)"></span><span style="font-size:22px;color:var(--ink-3)"> / <span x-text="total"></span></span></div>
           <div class="stamp-wrap"><span class="stamp sm" :class="passed ? '' : 'red'" style="--rot:8deg" x-text="passed ? 'Passed' : 'Keep going'"></span></div>
@@ -360,7 +360,7 @@
 function report() {
   const E = DATA.EXAM, Q = DATA.Q;
   let A = null;
-  try { A = JSON.parse(localStorage.getItem("bubbl:lastAttempt") || "null"); } catch (e) {}
+  try { A = JSON.parse(localStorage.getItem("shothik:lastAttempt") || "null"); } catch (e) {}
 
   // no attempt yet → synthesize a plausible one (13 right, 4 wrong, 3 skipped)
   if (!A || !A.ans) {

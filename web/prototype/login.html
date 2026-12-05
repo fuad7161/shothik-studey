@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sign in · bubbl.</title>
+<title>Sign in · shothik.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
@@ -98,9 +98,9 @@
 <div class="auth" x-data="auth()" x-init="init()">
   <!-- brand -->
   <section class="brand">
-    <div class="row"><span class="logo-b">b<i></i></span><b style="font: 800 22px var(--f-display)">bubbl.</b></div>
+    <div class="row"><span class="logo-b">স<i></i></span><b style="font: 800 22px var(--f-display)">shothik.</b><span class="bn" style="opacity:.6; font-size:18px; margin-left:2px">সঠিক</span></div>
     <div class="rise">
-      <h1>Fill the right bubble, <span class="hand" style="color:var(--hl); font-size:1.05em">every time.</span></h1>
+      <h1>Fill the <span class="bn">সঠিক</span> bubble, <span class="hand" style="color:var(--hl); font-size:1.05em">every time.</span></h1>
       <p class="tag" style="margin-top:14px">Govt job prep for BCS, Bank, Primary and NTRCA. Real previous-year papers, live mock tests, and analytics that tell you exactly what to fix.</p>
     </div>
     <div class="omr-art rise" style="--i:2" aria-hidden="true">
@@ -266,7 +266,7 @@ function auth() {
       }, 800);
     },
     finish() {
-      localStorage.setItem("bubbl:onboard", JSON.stringify({ exams: Object.keys(this.picked).filter((k) => this.picked[k]), date: this.date, goal: this.goal }));
+      localStorage.setItem("shothik:onboard", JSON.stringify({ exams: Object.keys(this.picked).filter((k) => this.picked[k]), date: this.date, goal: this.goal }));
       confetti(60); toast("Welcome aboard! Your plan is ready", "green", "sparkle");
       setTimeout(() => (location.href = "index.html"), 1500);
     },

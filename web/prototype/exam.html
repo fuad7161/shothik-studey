@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exam · bubbl.</title>
+<title>Exam · shothik.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
@@ -327,7 +327,7 @@
 function exam() {
   const E = DATA.EXAM;
   const practice = new URLSearchParams(location.search).get("mode") === "practice";
-  const KEY = `bubbl:attempt:${E.id}${practice ? ":practice" : ""}`;
+  const KEY = `shothik:attempt:${E.id}${practice ? ":practice" : ""}`;
   return {
     E, practice, qs: DATA.Q,
     i: 0, dir: 1, ans: {}, first: {}, marked: {}, visited: {}, spent: {}, changes: {}, revealed: {}, combo: 0,
@@ -449,7 +449,7 @@ function exam() {
       if (this.scanning) return;
       this.confirm = false; this.scanning = true; this.persist();
       const result = { examId: E.id, ans: this.ans, first: this.first, spent: this.spent, changes: this.changes, marked: this.marked, at: Date.now() };
-      localStorage.setItem("bubbl:lastAttempt", JSON.stringify(result));
+      localStorage.setItem("shothik:lastAttempt", JSON.stringify(result));
       [700, 1400, 2100].forEach((t, n) => setTimeout(() => (this.step = n + 1), t));
       setTimeout(() => { localStorage.removeItem(KEY); location.href = "report.html?fresh=1"; }, 2900);
     },

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   bubbl. design system: "OMR sheet"
+   shothik. design system: "OMR sheet"
    Paper, dropout-red rule lines, graphite bubbles, timing marks, pen colours.
    Colour has meaning:
      blue  = the student's ballpoint (your answer)
@@ -151,6 +151,8 @@ x-rail { display: contents; }
   opacity: .85;
 }
 .logo {
+  font-family: "Hind Siliguri", var(--f-display);
+  flex: none; padding-bottom: 3px;
   display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px;
   border-radius: 50%; background: var(--ink); color: var(--paper);
   font: 800 22px/1 var(--f-display); text-decoration: none; position: relative;

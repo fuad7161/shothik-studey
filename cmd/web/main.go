@@ -14,9 +14,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"mcqexam/internal/platform/config"
-	"mcqexam/internal/platform/httpx"
-	"mcqexam/web"
+	"shothik/internal/platform/config"
+	"shothik/internal/platform/httpx"
+	"shothik/web"
 )
 
 func main() {

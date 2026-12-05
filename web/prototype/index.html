@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home · bubbl.</title>
+<title>Home · shothik.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
@@ -311,7 +311,7 @@ function dash() {
         ${grid}${cut}<path class="a" d="${this.area(s)}"/><path class="l" d="${this.line(s)}" pathLength="1"/>${dots}</svg>`;
     },
     init() {
-      const a = JSON.parse(localStorage.getItem(`bubbl:attempt:${DATA.EXAM.id}`) || "null");
+      const a = JSON.parse(localStorage.getItem(`shothik:attempt:${DATA.EXAM.id}`) || "null");
       if (a && a.deadline > Date.now()) this.resume = Object.keys(a.ans || {}).length || 0;
       const tick = () => {
         let s = Math.max(0, Math.floor((live - Date.now()) / 1000));

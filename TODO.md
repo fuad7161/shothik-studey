@@ -1,4 +1,4 @@
-# TODO — MCQ Govt Job Prep Platform (working name: **bubbl.**)
+# TODO — MCQ Govt Job Prep Platform (**shothik.** · সঠিক · shothik.study)
 
 Ordered build list based on `PLAN.md`. Each task has a short **done when** check.
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · **(P1)** = MVP blocker.

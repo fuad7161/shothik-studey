@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Build a test · bubbl.</title>
+<title>Build a test · shothik.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
@@ -211,7 +211,7 @@
               </div>
               <div class="perf"></div>
               <div class="barcode" aria-hidden="true"><template x-for="(w, n) in bars" :key="n"><i :style="`width:${w}px; margin-right:${n % 3 ? 2 : 1}px`"></i></template></div>
-              <div class="row" style="margin-top:6px"><span class="tiny mono muted" style="flex:1" x-text="`BBL-${roll.join('')}-${count}`"></span><span class="hand" style="color:var(--omr)">good luck!</span></div>
+              <div class="row" style="margin-top:6px"><span class="tiny mono muted" style="flex:1" x-text="`SHK-${roll.join('')}-${count}`"></span><span class="hand" style="color:var(--omr)">good luck!</span></div>
               <button class="btn omr lg" style="width:100%; margin-top:16px" :disabled="!coverList.length" @click="start()"><x-i n="play"></x-i>Start test</button>
               <p class="tiny muted" style="text-align:center; margin-top:8px" x-text="pool + ' matching questions in the bank'"></p>
             </div>
