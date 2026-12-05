@@ -39,7 +39,8 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 ### 0.1 Repo and tooling
 - [x] Project skeleton (modular monolith layout from PLAN §9.2): `cmd/web`, `cmd/worker`, `internal/*`, `db/*`, `web/*`
 - [x] Frontend prototype in `web/prototype/` (static, Alpine). Run it with `make demo`
-- [~] `git init` + `.gitignore` done; still to do:, conventional commits, branch protection
+- [x] `git init` + `.gitignore`
+- [ ] Push to a remote (GitHub), conventional commits, branch protection on `main`
 - [ ] Install toolchain: `templ`, `sqlc`, `goose`, `tailwindcss` standalone CLI, `air` (live reload). Pin versions in `tools.go` / Makefile
 - [ ] `docker-compose.yml`: Postgres 16 (+ `pg_trgm`), MinIO. Redis later (see §0 #5)
 - [ ] CI (GitHub Actions): `go vet`, `staticcheck`, `go test ./...`, `templ generate` diff check, `sqlc diff`, build binary
