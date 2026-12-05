@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .rep { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .c-12 { grid-column: span 12; } .c-7 { grid-column: span 7; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-4 { grid-column: span 4; } .c-8 { grid-column: span 8; }
+  @media (max-width: 1100px) { .c-7, .c-5, .c-8, .c-4 { grid-column: span 12; } }
+  @media (max-width: 720px) { .c-6 { grid-column: span 12; } }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 28px 30px 26px 36px; overflow: hidden; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 22px 18px 20px 24px; gap: 20px; } }
+  .score { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 6px; }
+  .score b { font: 700 clamp(64px, 11vw, 112px)/.9 var(--f-mono); letter-spacing: -.06em; }
+  .score small { font: 600 24px var(--f-mono); color: var(--ink-3); }
+  .hero .stamp-wrap { position: absolute; right: 4%; top: 26px; z-index: 2; pointer-events: none; }
+  .hero .stamp { font-size: clamp(20px, 3vw, 30px); }
+  @media (max-width: 860px) { .hero .stamp-wrap { right: 0; top: -6px; } .hero .stamp { font-size: 17px; } }
+  .redpen { color: var(--red); display: inline-flex; align-items: center; gap: 6px; transform: rotate(-3deg); transform-origin: left; animation: rise .7s var(--ease-out) 1.1s backwards; }
+  .redpen svg { width: 46px; height: 24px; overflow: visible; }
+  .redpen path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw .8s var(--ease-out) 1.3s forwards; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi { padding: 14px 16px; border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--card-2); }
+  .kpi .v { font: 700 30px/1 var(--f-mono); letter-spacing: -.03em; margin-top: 6px; }
+  .kpi .v small { font-size: 14px; color: var(--ink-3); font-weight: 500; }
+  @media (max-width: 600px) { .kpi .v { font-size: 24px; } .kpi.ink .v small { display: block; margin-top: 4px; font-size: 12px; } .kpi { padding: 12px; }
+    .cell { min-height: 0; padding: 10px; } .cell p { display: none; } .cell .n { font-size: 26px; } .cell h4 { font-size: 13px; padding-right: 30px; }
+    .card-h { flex-wrap: wrap; } }
+  .kpi.ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .kpi.ink .eyebrow { color: var(--hl); }
+
+  /* answer strip */
+  .strip { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+  .strip button { display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .strip button small { font: 600 10px var(--f-mono); color: var(--ink-3); }
+  .strip button:hover .bubble { transform: scale(1.18) rotate(-8deg); }
+  .strip .bubble.empty { border-style: dashed; }
+
+  /* comparison bars */
+  .cmp { display: grid; gap: 16px; }
+  .cmp .lbl { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 13.5px; }
+  .cmp .lbl b.v { margin-left: auto; font: 700 15px var(--f-mono); }
+  .bar-wrap { position: relative; }
+  .bar-wrap .meter { height: 16px; }
+  .cutline { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--red); }
+  .cutline span { position: absolute; top: -16px; left: -18px; font: 600 10px var(--f-mono); color: var(--red); white-space: nowrap; }
+
+  /* subject bars */
+  .subj { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 13.5px; }
+  .subj .mono { text-align: right; font-size: 12.5px; }
+
+  /* quadrant */
+  .quad { display: grid; grid-template-columns: 26px 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 8px; }
+  .quad .ax { font: 600 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: grid; place-items: center; }
+  .quad .ax.v { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .cell { position: relative; padding: 14px; min-height: 128px; border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--bg); }
+  .cell h4 { font: 700 14px var(--f-display); }
+  .cell .n { position: absolute; right: 12px; top: 8px; font: 700 34px/1 var(--f-mono); opacity: .9; }
+  .cell p { font-size: 12px; color: var(--ink-2); margin-top: 2px; padding-right: 40px; }
+  .cell .qs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .cell .qs .bubble { font-size: 9px; cursor: pointer; }
+  [data-theme="dark"] .cell { color: var(--ink); }
+
+  /* change analysis */
+  .chg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .chg div { padding: 12px; border-radius: 12px; border: 1.3px dashed currentColor; text-align: center; }
+  .chg b { display: block; font: 700 26px var(--f-mono); }
+  .chg small { font-size: 11.5px; }
+
+  /* difficulty */
+  .diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dcol { text-align: center; }
+  .dcol .tube { position: relative; height: 130px; margin: 0 auto 10px; width: 54px; border: var(--bw) solid var(--ink); border-radius: 27px; overflow: hidden; background: var(--paper-2); }
+  .dcol .tube i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--v); background: var(--c); transform-origin: bottom; animation: grow-y 1.2s var(--ease-out) backwards; animation-delay: calc(var(--i) * 140ms + 300ms); }
+  .dcol .tube i::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 50%; }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+  .dcol b { font: 700 20px var(--f-mono); }
+
+  /* review list */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rv { border: var(--bw) solid var(--rule); border-radius: 14px; background: var(--card); transition: border-color var(--t-fast), box-shadow var(--t-mid) var(--ease-spring); scroll-margin-top: 20px; }
+  .rv.open { border-color: var(--ink); box-shadow: 4px 4px 0 var(--shadow-c); }
+  .rv.flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 5px var(--hl); } }
+  .rv-h { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; background: none; cursor: pointer; text-align: left; }
+  .rv-h .t { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv-h .chev { transition: transform var(--t-mid) var(--ease-spring); }
+  .rv.open .rv-h .chev { transform: rotate(90deg); }
+  .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease-out); }
+  .rv.open .acc { grid-template-rows: 1fr; }
+  .acc > div { overflow: hidden; }
+  .acc .in { padding: 4px 16px 18px 18px; }
+  .ropt { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 6px; overflow: hidden; }
+  .ropt .fillbar { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--bg, var(--paper-2)); z-index: 0; transform-origin: left; transition: transform .8s var(--ease-out); transform: scaleX(0); }
+  .rv.open .ropt .fillbar { transform: scaleX(1); }
+  .ropt > *:not(.fillbar) { position: relative; z-index: 1; }
+  .ropt .tx { flex: 1; }
+  .ropt.mine-wrong .tx { text-decoration: line-through 2px var(--red); color: var(--red); }
+  .ropt.correct .tx { color: var(--green); font-weight: 700; }
+  .ropt .pct { font: 600 12px var(--f-mono); color: var(--ink-3); }
+  .tag { font: 700 18px var(--f-hand); white-space: nowrap; }
+  .expl { margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 0 12px 12px 0; font-size: 14.5px; line-height: 1.6; }
+  [data-theme="dark"] .expl { color: var(--ink); }
+  .bn { font-family: "Hind Siliguri", var(--f-ui); }
+
+  /* result slip (share) */
+  .rslip { position: relative; padding: 22px 20px; border: var(--bw) solid var(--ink); border-radius: 16px; background: var(--paper); overflow: hidden; }
+  .rslip .big { font: 700 64px/1 var(--f-mono); letter-spacing: -.05em; }
+  .barcode { height: 46px; margin-top: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 14px, var(--ink) 14px 17px, transparent 17px 18px); }
+  .rslip .stamp-wrap { position: absolute; right: 18px; top: 52px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="report"></x-rail>
+  <main class="main" x-data="report()" x-init="init()">
+    <div class="wrap">
+
+      <header class="topbar rise">
+        <div class="grow">
+          <div class="eyebrow">Result · <span x-text="when"></span></div>
+          <h1 style="margin-top:8px" x-text="E.title"></h1>
+        </div>
+        <div class="row">
+          <button class="btn" @click="share = true"><x-i n="share"></x-i>Share</button>
+          <a class="btn primary" href="exam.html"><x-i n="retry"></x-i>Retake</a>
+        </div>
+      </header>
+
+      <section class="rep">
+        <!-- 1. hero -->
+        <article class="card c-12 timing hero rise" style="--i:1">
+          <div style="position:relative">
+            <div class="stamp-wrap"><span class="stamp" :class="passed ? '' : 'red'" style="--rot:-11deg; animation-delay:.9s" x-text="passed ? 'Passed' : 'Below cutoff'"></span></div>
+            <div class="eyebrow">Your score</div>
+            <div class="score"><b><span x-count="score" data-dec="1" data-dur="1500"></span></b><small>/ <span x-text="total"></span></small></div>
+            <div class="row wrap-r" style="gap:8px">
+              <span class="chip green"><x-i n="check"></x-i><span x-text="`${c.right} correct`"></span></span>
+              <span class="chip red"><x-i n="x"></x-i><span x-text="`${c.wrong} wrong`"></span></span>
+              <span class="chip dashed" x-text="`${c.skip} skipped`"></span>
+              <span class="chip" x-text="`cutoff ${E.cutoff}`"></span>
+            </div>
+            <div class="redpen hand" style="margin-top:16px" x-show="lost > 0">
+              <svg viewBox="0 0 46 24"><path d="M2 4 C 14 22, 30 20, 42 12 M 34 8 L 42 12 L 36 19"/></svg>
+              <span>−<span x-text="lost.toFixed(1)"></span> lost to negative marking</span>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi ink"><div class="eyebrow">Rank</div><div class="v">#<span x-count="rank"></span> <small>/ <span x-text="E.participants.toLocaleString()"></span></small></div></div>
+            <div class="kpi"><div class="eyebrow">Percentile</div><div class="v"><span x-count="pct" data-dec="1"></span><small>th</small></div></div>
+            <div class="kpi"><div class="eyebrow">Accuracy</div><div class="v"><span x-count="accuracy"></span><small>%</small></div></div>
+            <div class="kpi"><div class="eyebrow">Time taken</div><div class="v" x-text="fmt(timeTaken)"></div><div class="tiny muted mono" x-text="`of ${E.durationMin}:00`"></div></div>
+          </div>
+        </article>
+
+        <!-- 2. answer strip -->
+        <article class="card c-12 rise" style="--i:2">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Answer strip</div><h3 style="margin-top:6px">Every question at a glance</h3></div>
+            <span class="row tiny muted"><span class="bubble xs filled is-green"></span>right <span class="bubble xs filled is-red"></span>wrong <span class="bubble xs"></span>skipped</span></div>
+          <div class="strip">
+            <template x-for="(r, n) in rows" :key="r.q.id">
+              <button @click="jump(r.q.id)" :aria-label="`Question ${n + 1}: ${r.st}`" :data-tip="`Q${n + 1} · ${r.q.tp}`">
+                <span class="bubble pop-in" :class="{ filled: r.st !== 'skip', 'is-green': r.st === 'right', 'is-red': r.st === 'wrong', empty: r.st === 'skip' }" :style="`--i:${n + 8}`">
+                  <x-i :n="r.st === 'right' ? 'check' : r.st === 'wrong' ? 'x' : 'minus'"></x-i></span>
+                <small x-text="String(n + 1).padStart(2, '0')"></small>
+              </button>
+            </template>
+          </div>
+        </article>
+
+        <!-- 3. you vs avg vs topper -->
+        <article class="card c-6 reveal">
+          <div class="eyebrow">You vs the room</div>
+          <h3 style="margin:6px 0 22px"><span x-text="E.participants.toLocaleString()"></span> students took this mock</h3>
+          <div class="cmp">
+            <template x-for="(b, n) in compare" :key="b.k">
+              <div>
+                <div class="lbl"><span x-text="b.k"></span><b class="v" x-text="b.v.toFixed(1)"></b></div>
+                <div class="bar-wrap">
+                  <div class="meter"><i :style="`--v:${Math.max(0, b.v) / total * 100}%; --c:${b.c}; --i:${n}`"></i></div>
+                  <div class="cutline" :style="`left:${E.cutoff / total * 100}%`"><span x-show="n === 0">cutoff</span></div>
+                </div>
+              </div>
+            </template>
+          </div>
+          <p class="small muted" style="margin-top:18px" x-text="score >= E.avg ? `You beat the average by ${(score - E.avg).toFixed(1)} marks.` : `${(E.avg - score).toFixed(1)} marks below the average. The topic list says where.`"></p>
+        </article>
+
+        <!-- 4. subject accuracy -->
+        <article class="card c-6 reveal" style="--i:1">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Subject accuracy</div>
+            <h3 style="margin-top:6px">Weakest: <span class="hl-mark" x-text="weakest.k"></span></h3></div></div>
+          <div class="stack" style="gap:12px">
+            <template x-for="(s, n) in subjects" :key="s.k">
+              <div class="subj">
+                <b x-text="s.k"></b>
+                <div class="meter"><i :style="`--v:${s.acc}%; --c:${s.c}; --i:${n}`"></i></div>
+                <span class="mono" x-text="`${s.right}/${s.total}`"></span>
+              </div>
+            </template>
+          </div>
+          <div class="row wrap-r" style="margin-top:18px">
+            <a class="btn hl" href="exam.html?mode=practice"><x-i n="target"></x-i>Practice weak topics</a>
+            <span class="tiny muted" x-text="`${weakTopics.join(' · ')}`"></span>
+          </div>
+        </article>
+
+        <!-- 5. answer quadrant -->
+        <article class="card c-7 reveal">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Answer quadrant</div><h3 style="margin-top:6px">Speed × accuracy</h3></div>
+            <span class="tiny muted" style="max-width:220px; text-align:right">Fast or slow is judged per question, against its average time.</span></div>
+          <div class="quad">
+            <span></span><span class="ax">Fast</span><span class="ax">Slow</span>
+            <span class="ax v">Correct</span>
+            <template x-for="(cl, n) in quad" :key="cl.k">
+              <div style="display:contents">
+                <span class="ax v" x-show="n === 2">Wrong</span>
+                <div class="cell pop-in" :style="`--bg:${cl.bg}; --i:${n * 2}`">
+                  <span class="n" :style="`color:${cl.c}`" x-text="cl.items.length"></span>
+                  <h4 x-text="cl.k"></h4><p x-text="cl.d"></p>
+                  <div class="qs"><template x-for="r in cl.items" :key="r.q.id">
+                    <span class="bubble sm filled" :class="cl.cls" @click="jump(r.q.id)" :data-tip="`${r.t}s vs avg ${r.q.t}s`"><span x-text="r.n"></span></span>
+                  </template></div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <!-- 6. guess analysis -->
+        <div class="c-5 reveal" style="--i:1; padding:12px 4px 0">
+          <div class="note">
+            <div class="eyebrow" style="color:#b23c22">Guess analysis</div>
+            <p style="margin-top:10px; font-size:16px; line-height:1.55">Your <b x-text="c.wrong"></b> wrong answers cost you <b style="color:#c92a20" x-text="`${lost.toFixed(1)} marks`"></b>.
+              If you'd skipped them, your score would be <b x-text="skipScore.toFixed(1)"></b>.
+              <span class="hand" style="color:#17845a; font-size:22px" x-show="!passed && skipScore >= E.cutoff">that's a pass!</span></p>
+            <div class="chg" style="color:#1d1a15">
+              <div style="color:#17845a"><b x-text="chg.wr"></b><small>wrong → right</small></div>
+              <div style="color:#c92a20"><b x-text="chg.rw"></b><small>right → wrong</small></div>
+              <div style="color:#4a443a"><b x-text="chg.ww"></b><small>wrong → wrong</small></div>
+            </div>
+            <p class="hand" style="margin-top:14px; font-size:21px" x-text="chg.rw > chg.wr ? 'trust your first instinct more' : chg.wr > 0 ? 'your second looks pay off' : 'no answer changes this time'"></p>
+          </div>
+        </div>
+
+        <div class="c-4" style="display:grid; gap:20px; align-content:start">
+        <!-- 7. difficulty -->
+        <article class="card reveal">
+          <div class="eyebrow">Difficulty breakdown</div>
+          <div class="diffs" style="margin-top:18px">
+            <template x-for="(d, n) in diffs" :key="d.k">
+              <div class="dcol">
+                <div class="tube"><i :style="`--v:${d.acc ?? 0}%; --c:${d.c}; --i:${n}`"></i></div>
+                <b x-text="d.acc === null ? '—' : d.acc + '%'"></b>
+                <div class="tiny muted" x-text="`${d.k} · ${d.total} Q`"></div>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <!-- 9. actions -->
+        <div class="reveal" style="--i:2; display:grid; gap:20px">
+          <a class="card lift" style="text-decoration:none; display:grid; gap:8px" href="exam.html?mode=practice">
+            <x-i n="target" style="font-size:26px; color:var(--omr)"></x-i><h3>Practice my weak topics</h3>
+            <p class="small muted" x-text="`One click builds a test from ${weakTopics.length} topics you missed.`"></p></a>
+          <a class="card lift" style="text-decoration:none; display:grid; gap:8px" href="notebook.html">
+            <x-i n="book" style="font-size:26px; color:var(--blue)"></x-i><h3>Mistake notebook</h3>
+            <p class="small muted" x-text="`${c.wrong} wrong answers were added. They'll come back in 1, 3, 7 and 15 days.`"></p></a>
+          <button class="card lift" style="text-align:left; display:grid; gap:8px; cursor:pointer" @click="share = true">
+            <x-i n="share" style="font-size:26px; color:var(--green)"></x-i><h3>Share score card</h3>
+            <p class="small muted">A result slip image for your study group.</p></button>
+        </div>
+        </div>
+        <!-- 8. per-question review -->
+        <article class="card c-8 reveal" style="--i:1" id="review">
+          <div class="card-h" style="flex-wrap:wrap"><div class="grow"><div class="eyebrow">Question review</div><h3 style="margin-top:6px">Learn from every answer</h3></div>
+            <div class="filters">
+              <template x-for="f in filters" :key="f.k">
+                <button class="chip" :class="{ on: filter === f.k }" @click="filter = f.k"><span x-text="f.l"></span><span class="mono" x-text="f.n"></span></button>
+              </template>
+            </div>
+          </div>
+          <div class="stack">
+            <template x-for="r in shown" :key="r.q.id">
+              <div class="rv" :id="`rv-${r.q.id}`" :class="{ open: open === r.q.id }">
+                <button class="rv-h" @click="open = open === r.q.id ? null : r.q.id" :aria-expanded="open === r.q.id">
+                  <span class="bubble sm filled" :class="r.st === 'right' ? 'is-green' : r.st === 'wrong' ? 'is-red' : 'is-hl'"><span x-text="r.n"></span></span>
+                  <span class="t" :class="r.q.lang === 'bn' ? 'bn' : ''" x-text="r.q.q"></span>
+                  <span class="chip omr hide-xs" x-show="r.marked" style="padding:3px 8px"><x-i n="flag"></x-i></span>
+                  <span class="tiny mono muted" x-text="`${r.t}s`"></span>
+                  <x-i n="right" class="chev"></x-i>
+                </button>
+                <div class="acc"><div><div class="in">
+                  <p :class="r.q.lang === 'bn' ? 'bn' : ''" style="font-size:16px; font-weight:600; margin-bottom:8px" x-text="r.q.q"></p>
+                  <template x-for="(o, k) in r.q.o" :key="k">
+                    <div class="ropt" :class="{ correct: k === r.q.a, 'mine-wrong': k === r.a && k !== r.q.a }"
+                         :style="`--w:${r.q.d[k]}%; --bg:${k === r.q.a ? 'var(--green-soft)' : k === r.a ? 'var(--red-soft)' : 'var(--paper-2)'}`">
+                      <span class="fillbar"></span>
+                      <span class="bubble sm" :class="{ filled: k === r.a || k === r.q.a, 'is-blue': k === r.a && k === r.q.a, 'is-green': k === r.q.a && k !== r.a, 'is-red': k === r.a && k !== r.q.a }"><span x-text="DATA.LETTERS[r.q.lang][k]"></span></span>
+                      <span class="tx" :class="r.q.lang === 'bn' ? 'bn' : ''" x-text="o"></span>
+                      <span class="tag" style="color:var(--blue)" x-show="k === r.a">your answer</span>
+                      <span class="pct" x-text="r.q.d[k] + '%'"></span>
+                    </div>
+                  </template>
+                  <div class="expl" :class="r.q.lang === 'bn' ? 'bn' : ''" x-text="r.q.x"></div>
+                  <div class="row wrap-r" style="margin-top:14px">
+                    <span class="chip" :class="r.t > r.q.t ? 'omr' : 'green'"><x-i n="clock"></x-i><span x-text="`you ${r.t}s · avg ${r.q.t}s`"></span></span>
+                    <span class="chip dashed" x-text="r.q.src"></span>
+                    <span class="grow" style="flex:1"></span>
+                    <button class="btn sm ghost" @click="toast('Thanks! Our team will re-check this question', 'blue', 'alert')"><x-i n="alert"></x-i>Report error</button>
+                    <button class="btn sm" @click="toast('Added to your mistake notebook', 'green', 'book')"><x-i n="book"></x-i>Add to notebook</button>
+                  </div>
+                </div></div></div>
+              </div>
+            </template>
+            <p class="small muted" x-show="!shown.length" style="padding:16px 0">Nothing here. Nice.</p>
+          </div>
+        </article>
+
+      </section>
+    </div>
+
+    <!-- share modal -->
+    <div class="scrim" x-show="share" x-cloak @click.self="share = false" @keydown.escape.window="share = false"
+         x-transition:enter="fade-enter" x-transition:enter-start="fade-from" x-transition:leave="fade-enter" x-transition:leave-end="fade-from">
+      <div class="slip" x-show="share" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" x-transition:leave="slip-leave" x-transition:leave-end="slip-to" role="dialog" aria-modal="true">
+        <div class="row" style="margin-bottom:14px"><h2 style="flex:1">Your result slip</h2><button class="btn sm icon ghost" @click="share = false"><x-i n="x"></x-i></button></div>
+        <div class="rslip timing">
+          <div class="row"><span class="logo" style="width:34px;height:34px;font-size:15px;margin:0">b<i style="width:6px;height:6px;right:4px;bottom:5px"></i></span><b style="font-family:var(--f-display)">bubbl.</b><span class="grow" style="flex:1"></span><span class="tiny mono muted">ROLL 240718</span></div>
+          <div class="eyebrow" style="margin-top:16px" x-text="E.title"></div>
+          <div class="big" style="margin-top:8px"><span x-text="score.toFixed(1)"></span><span style="font-size:22px;color:var(--ink-3)"> / <span x-text="total"></span></span></div>
+          <div class="stamp-wrap"><span class="stamp sm" :class="passed ? '' : 'red'" style="--rot:8deg" x-text="passed ? 'Passed' : 'Keep going'"></span></div>
+          <div class="perf"></div>
+          <div class="row" style="justify-content:space-between; text-align:center">
+            <div><div class="tiny muted">RANK</div><b class="mono" x-text="`#${rank}`"></b></div>
+            <div><div class="tiny muted">PERCENTILE</div><b class="mono" x-text="pct.toFixed(1)"></b></div>
+            <div><div class="tiny muted">ACCURACY</div><b class="mono" x-text="accuracy + '%'"></b></div>
+          </div>
+          <div class="barcode" style="margin-top:16px"></div>
+        </div>
+        <div class="row" style="margin-top:18px; justify-content:flex-end">
+          <button class="btn" @click="toast('Image saved (demo)', 'green', 'check')"><x-i n="upload"></x-i>Save image</button>
+          <button class="btn primary" @click="navigator.clipboard?.writeText(location.href); toast('Link copied', 'green', 'copy')"><x-i n="copy"></x-i>Copy link</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function report() {
+  const E = DATA.EXAM, Q = DATA.Q;
+  let A = null;
+  try { A = JSON.parse(localStorage.getItem("bubbl:lastAttempt") || "null"); } catch (e) {}
+
+  // no attempt yet → synthesize a plausible one (13 right, 4 wrong, 3 skipped)
+  if (!A || !A.ans) {
+    const rnd = seeded(42);
+    const idx = Q.map((_, n) => n).sort(() => rnd() - .5);
+    const skip = new Set(idx.slice(0, 3)), wrong = new Set(idx.slice(3, 7));
+    A = { ans: {}, first: {}, spent: {}, changes: {}, marked: {}, at: Date.now() - 6 * 60e3 };
+    Q.forEach((q, n) => {
+      A.spent[q.id] = Math.max(3, Math.round(q.t * (.45 + rnd() * 1.3)));
+      if (skip.has(n)) { if (rnd() < .5) A.marked[q.id] = true; return; }
+      const final = wrong.has(n) ? (q.a + 1 + Math.floor(rnd() * 3)) % 4 : q.a;
+      A.ans[q.id] = final;
+      A.first[q.id] = rnd() < .2 ? (final + 1) % 4 : final;
+      if (A.first[q.id] !== final) A.changes[q.id] = 1;
+    });
+  }
+
+  const rows = Q.map((q, n) => {
+    const a = A.ans[q.id];
+    const st = a === undefined ? "skip" : a === q.a ? "right" : "wrong";
+    const t = A.spent?.[q.id] || 0;
+    return { q, n: n + 1, a, st, t, fast: t <= q.t, first: A.first?.[q.id], marked: !!A.marked?.[q.id] };
+  });
+  const c = { right: rows.filter((r) => r.st === "right").length, wrong: rows.filter((r) => r.st === "wrong").length, skip: rows.filter((r) => r.st === "skip").length };
+  const score = c.right * E.pos - c.wrong * E.neg;
+  const total = Q.length * E.pos;
+
+  // simulated rank: normal curve around the room's average
+  const sd = (E.topper - E.avg) / 2.3;
+  const phi = (z) => { const t = 1 / (1 + .2316419 * Math.abs(z)); const d = .3989423 * Math.exp(-z * z / 2); const p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const pct = Math.min(99.9, Math.max(.1, phi((score - E.avg) / sd) * 100));
+  const rank = Math.max(1, Math.round(E.participants * (1 - pct / 100)) + 1);
+
+  const subjects = DATA.SUBJECTS.map((s) => {
+    const rs = rows.filter((r) => r.q.s === s.k);
+    const right = rs.filter((r) => r.st === "right").length;
+    return { ...s, total: rs.length, right, acc: rs.length ? Math.round(right / rs.length * 100) : 0 };
+  }).filter((s) => s.total);
+  const weakest = [...subjects].sort((a, b) => a.acc - b.acc)[0];
+  const weakTopics = [...new Set(rows.filter((r) => r.st !== "right").map((r) => r.q.tp))];
+
+  const quad = [
+    { k: "Strong", d: "Correct and quick. Keep it up.", items: rows.filter((r) => r.st === "right" && r.fast), bg: "var(--green-soft)", c: "var(--green)", cls: "is-green" },
+    { k: "Needs speed", d: "Correct but slow. Drill these.", items: rows.filter((r) => r.st === "right" && !r.fast), bg: "var(--blue-soft)", c: "var(--blue)", cls: "is-blue" },
+    { k: "Careless / guess", d: "Fast and wrong. Slow down.", items: rows.filter((r) => r.st === "wrong" && r.fast), bg: "var(--hl-soft)", c: "#b9770e", cls: "is-hl" },
+    { k: "Concept gap", d: "Slow and still wrong. Re-learn.", items: rows.filter((r) => r.st === "wrong" && !r.fast), bg: "var(--red-soft)", c: "var(--red)", cls: "is-red" },
+  ];
+
+  const answered = rows.filter((r) => r.a !== undefined && r.first !== undefined);
+  const chg = {
+    wr: answered.filter((r) => r.first !== r.a && r.first !== r.q.a && r.a === r.q.a).length,
+    rw: answered.filter((r) => r.first !== r.a && r.first === r.q.a).length,
+    ww: answered.filter((r) => r.first !== r.a && r.first !== r.q.a && r.a !== r.q.a).length,
+  };
+
+  const diffs = [["Easy", 1, "var(--green)"], ["Medium", 2, "#d9a21b"], ["Hard", 3, "var(--red)"]].map(([k, d, col]) => {
+    const rs = rows.filter((r) => r.q.diff === d);
+    return { k, c: col, total: rs.length, acc: rs.length ? Math.round(rs.filter((r) => r.st === "right").length / rs.length * 100) : null };
+  });
+
+  return {
+    E, rows, c, score, total, pct, rank, subjects, weakest, weakTopics, quad, chg, diffs,
+    lost: c.wrong * E.neg,
+    skipScore: c.right * E.pos,
+    passed: score >= E.cutoff,
+    accuracy: c.right + c.wrong ? Math.round(c.right / (c.right + c.wrong) * 100) : 0,
+    timeTaken: Object.values(A.spent || {}).reduce((a, b) => a + b, 0),
+    when: new Date(A.at || Date.now()).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
+    compare: [
+      { k: "You", v: score, c: "var(--blue)" },
+      { k: "Average", v: E.avg, c: "var(--ink-3)" },
+      { k: "Topper", v: E.topper, c: "var(--green)" },
+    ],
+    filter: "all", open: null, share: false,
+    get filters() {
+      return [
+        { k: "all", l: "All", n: rows.length },
+        { k: "wrong", l: "Wrong", n: c.wrong },
+        { k: "skip", l: "Skipped", n: c.skip },
+        { k: "marked", l: "Marked", n: rows.filter((r) => r.marked).length },
+      ];
+    },
+    get shown() {
+      if (this.filter === "all") return rows;
+      if (this.filter === "marked") return rows.filter((r) => r.marked);
+      return rows.filter((r) => r.st === this.filter);
+    },
+    fmt(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; },
+    jump(id) {
+      this.filter = "all"; this.open = id;
+      this.$nextTick(() => {
+        const el = document.getElementById(`rv-${id}`);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      });
+    },
+    init() {
+      if (new URLSearchParams(location.search).get("fresh") === "1") {
+        if (this.passed) setTimeout(() => { confetti(60); toast("You cleared the cutoff!", "green", "trophy"); }, 1100);
+        else setTimeout(() => toast("Report ready. Let's find the easy marks", "blue", "chart"), 900);
+      }
+    },
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review queue · bubbl. admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  /* batch progress */
+  .batch { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 16px 20px 16px 28px; }
+  @media (max-width: 760px) { .batch { grid-template-columns: 1fr; } }
+  .batch .pg { font: 700 26px var(--f-mono); }
+  .batch .pg small { font-size: 14px; color: var(--ink-3); }
+  .pbar { position: relative; height: 14px; border-radius: 99px; border: 1.3px solid var(--ink); background: var(--paper-2); overflow: hidden; }
+  .pbar i { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(-45deg, var(--ink) 0 8px, var(--graphite) 8px 16px); border-radius: 99px; transition: width .8s var(--ease-out); }
+  .pbar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: sheen 1.4s linear infinite; }
+  @keyframes sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .queue { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .queue .chip b { font-family: var(--f-mono); }
+  .queue .chip.bump { animation: pop .45s var(--ease-spring); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 26px; margin-top: 22px; align-items: start; }
+  @media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+
+  /* fake scanned paper */
+  .scan-wrap { position: sticky; top: 20px; }
+  .scanbox { position: relative; height: min(76vh, 760px); overflow: auto; border: var(--bw) solid var(--ink); border-radius: var(--r); background: #6d675d; padding: 28px 22px; box-shadow: 4px 4px 0 var(--shadow-c); }
+  @media (max-width: 1000px) { .scan-wrap { position: static; } .scanbox { height: 360px; } }
+  .paper { position: relative; background: #f3efe4; color: #24221d; padding: 30px 28px 40px; transform: rotate(-1.1deg); box-shadow: 0 10px 30px rgba(0,0,0,.45); font-family: "Special Elite", "Hind Siliguri", monospace; font-size: 13.5px; line-height: 1.6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(90deg, rgba(0,0,0,.06), transparent 8%, transparent 92%, rgba(0,0,0,.08)); }
+  .paper h4 { font-family: inherit; text-align: center; font-size: 15px; letter-spacing: .05em; border-bottom: 1.5px solid #24221d; padding-bottom: 8px; margin-bottom: 14px; }
+  .paper .pq { position: relative; padding: 6px 4px 8px; }
+  .paper .pq .o { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding-left: 18px; }
+  .paper .pq.done { opacity: .45; }
+  .paper .pq.done::after { content: "✓"; position: absolute; right: 2px; top: 2px; color: #17845a; font: 700 18px var(--f-ui); }
+  .hlbox { position: absolute; left: 18px; right: 18px; border: 2.5px solid var(--omr); border-radius: 8px; background: rgba(255, 226, 74, .22); pointer-events: none; transition: top .55s var(--ease-spring), height .55s var(--ease-spring); }
+  .hlbox::before { content: attr(data-n); position: absolute; left: -2px; top: -22px; background: var(--omr); color: #fff; font: 700 11px var(--f-mono); padding: 2px 7px; border-radius: 6px 6px 0 0; }
+  .scanline { position: absolute; left: 0; right: 0; height: 2px; background: rgba(80, 255, 170, .9); box-shadow: 0 0 18px 4px rgba(80,255,170,.6); animation: scanl 3.2s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes scanl { from { top: 0; } to { top: 100%; } }
+
+  /* editor */
+  .ed { padding: 22px 22px 20px 30px; }
+  .ed-in { animation: ed-in .55s var(--ease-spring) backwards; }
+  @keyframes ed-in { from { opacity: 0; transform: translateX(60px) rotate(2deg); } }
+  .ed.leaving { animation: ed-out .55s ease-in forwards; }
+  @keyframes ed-out { 40% { transform: translateX(0) rotate(0); } to { opacity: 0; transform: translateX(-120%) rotate(-8deg); } }
+  .ed.skipping { animation: ed-skip .45s ease-in forwards; }
+  @keyframes ed-skip { to { opacity: 0; transform: translateY(40px) scale(.95); } }
+  .fld { position: relative; margin-top: 14px; }
+  .fld > label { display: flex; align-items: center; gap: 8px; font: 600 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .inp { width: 100%; padding: 10px 12px; border: 1.3px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); font: 500 15px var(--f-ui); resize: vertical; transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-mid); }
+  .inp.bn { font-family: "Hind Siliguri", var(--f-ui); }
+  .inp:focus { outline: none; border-color: var(--ink); box-shadow: 3px 3px 0 var(--shadow-c); }
+  .inp.low { background: var(--hl-soft); border-color: #d1b21c; }
+  [data-theme="dark"] .inp.low { background: #3a3210; }
+  .conf { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; background: var(--hl); color: #1d1a15; font: 700 10px var(--f-mono); letter-spacing: .04em; text-transform: none; animation: pop .4s var(--ease-spring) backwards; }
+  .conf.ok { background: var(--green-soft); color: var(--green); }
+  .orow-e { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .orow-e .bubble { cursor: pointer; background: none; padding: 0; }
+  .orow-e .bubble:hover { transform: scale(1.12) rotate(-8deg); }
+  .orow-e .ai { font: 600 10px var(--f-mono); color: var(--blue); white-space: nowrap; }
+  .suggest { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1.3px dashed var(--blue); border-radius: 12px; background: var(--blue-soft); }
+  .dup { margin-top: 16px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--omr); background: var(--omr-soft); display: flex; gap: 10px; align-items: flex-start; animation: rise .5s var(--ease-out) .2s backwards; }
+  .dup x-i svg { width: 20px; height: 20px; color: var(--omr); }
+  .ed-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 2px dashed var(--rule); }
+  .ed-actions .grow { flex: 1; }
+  .ed .stamp-pos { position: absolute; right: 30px; top: 70px; z-index: 5; pointer-events: none; }
+  .ed .stamp-pos .stamp { font-size: 40px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-top: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .doneall { text-align: center; padding: 50px 20px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="admin"></x-rail>
+  <main class="main" x-data="review()" x-init="init()" @keydown.window="key($event)">
+    <div class="wrap">
+      <header class="topbar rise">
+        <div class="grow">
+          <div class="eyebrow">Ingest · review queue</div>
+          <h1 style="margin-top:8px">Scan in, <span class="hl-mark">verify</span>, publish.</h1>
+        </div>
+        <button class="btn" @click="toast('Upload: drag images or a PDF (demo)', 'blue', 'upload')"><x-i n="upload"></x-i>Upload batch</button>
+      </header>
+
+      <!-- batch progress (simulated SSE) -->
+      <section class="card batch timing rise" style="--i:1">
+        <div>
+          <div class="tiny muted mono">BATCH #0412 · bank_officer_paper.pdf</div>
+          <div class="pg"><span x-text="page"></span><small>/40 pages extracted</small></div>
+        </div>
+        <div>
+          <div class="pbar"><i :style="`width:${page / 40 * 100}%`"></i></div>
+          <div class="queue">
+            <span class="chip blue"><span class="dot" :class="page < 40 ? 'live' : ''" style="background:var(--blue)"></span>Extracting <b x-text="40 - page"></b></span>
+            <span class="chip hl" :class="{ bump: bump === 'review' }">Needs review <b x-text="needsReview"></b></span>
+            <span class="chip green" :class="{ bump: bump === 'ok' }">Approved <b x-text="approved"></b></span>
+            <span class="chip omr" :class="{ bump: bump === 'dup' }">Duplicates <b x-text="dupes"></b></span>
+            <span class="chip dashed" :class="{ bump: bump === 'skip' }">Skipped <b x-text="skipped"></b></span>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="tiny muted mono">AI COST SO FAR</div>
+          <div class="pg" style="font-size:22px">৳<span x-text="(page * 1.84).toFixed(2)"></span></div>
+          <div class="tiny muted mono">≈ ৳0.18 / question</div>
+        </div>
+      </section>
+
+      <div class="split">
+        <!-- scanned page -->
+        <div class="scan-wrap rise" style="--i:2">
+          <div class="row" style="margin-bottom:10px"><b style="flex:1">Original · page 12</b><span class="chip dashed tiny">scan 300 dpi</span></div>
+          <div class="scanbox" x-ref="scanbox">
+            <div class="paper" x-ref="paper">
+              <div class="scanline"></div>
+              <h4>MODEL QUESTION PAPER · প্রশ্নপত্র — p.12</h4>
+              <template x-for="(it, n) in items" :key="it.id">
+                <div class="pq" :class="{ done: it.state }" :data-pq="n">
+                  <div><span x-text="(n + 1) + '. '"></span><span x-text="it.q.q" :class="it.q.lang === 'bn' ? 'bn' : ''"></span></div>
+                  <div class="o"><template x-for="(o, k) in it.q.o" :key="k"><span x-text="`(${DATA.LETTERS[it.q.lang][k]}) ${o}`"></span></template></div>
+                </div>
+              </template>
+              <div class="hlbox" :style="hl" :data-n="`Q${idx + 1}`" x-show="idx < items.length"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- editor -->
+        <div class="rise" style="--i:3">
+          <template x-if="cur">
+            <div>
+              <template x-for="it in [cur]" :key="it.id">
+                <article class="card ed timing ed-in" :class="{ leaving: anim === 'approve', skipping: anim === 'skip' }">
+                  <div class="stamp-pos" x-show="anim === 'approve'"><span class="stamp">Approved</span></div>
+                  <div class="stamp-pos" x-show="anim === 'dup'"><span class="stamp omr">Linked</span></div>
+                  <div class="row wrap-r">
+                    <span class="chip" style="font-family:var(--f-mono)" x-text="`Q ${idx + 1} / ${items.length}`"></span>
+                    <span class="chip blue"><x-i n="sparkle"></x-i>AI extracted</span>
+                    <span class="grow" style="flex:1"></span>
+                    <span class="tiny muted mono" x-text="`draft #${it.id + 4800}`"></span>
+                  </div>
+
+                  <div class="fld">
+                    <label>Stem <span class="conf" :class="{ ok: it.stemConf >= 85 }" x-text="it.stemConf >= 85 ? `AI ${it.stemConf}% sure` : `AI ${it.stemConf}% sure · check`"></span></label>
+                    <textarea class="inp" rows="2" :class="{ low: it.stemConf < 85, bn: it.q.lang === 'bn' }" x-model="it.stem"></textarea>
+                  </div>
+
+                  <div class="fld">
+                    <label>Options &amp; answer <span x-show="it.ans === null" class="conf" style="background:var(--red-soft); color:var(--red)">answer not confirmed</span></label>
+                    <template x-for="(o, k) in it.opts" :key="k">
+                      <div class="orow-e">
+                        <button class="bubble" :class="{ filled: it.ans === k, 'is-green': it.ans === k }" @click="setAns(k)" :aria-label="`Set answer ${k + 1}`"><span x-text="DATA.LETTERS[it.q.lang][k]"></span></button>
+                        <input class="inp" :class="{ low: it.optConf[k] < 85, bn: it.q.lang === 'bn' }" x-model="it.opts[k]">
+                        <span class="conf" x-show="it.optConf[k] < 85" x-text="`${it.optConf[k]}%`"></span>
+                        <span class="ai" x-show="it.aiAns === k && it.ans === null">← AI pick <span x-text="it.aiAnsConf + '%'"></span></span>
+                      </div>
+                    </template>
+                    <p class="tiny muted" style="margin-top:8px">AI answers are never published as-is. Press <kbd>1</kbd>–<kbd>4</kbd> or tap a bubble to confirm.</p>
+                  </div>
+
+                  <div class="fld">
+                    <label>Topic</label>
+                    <div class="suggest">
+                      <x-i n="sparkle" style="color:var(--blue)"></x-i>
+                      <span class="small">AI suggests: <b x-text="`${it.q.s} → ${it.q.tp}`"></b></span>
+                      <span style="flex:1"></span>
+                      <button class="btn sm" :class="it.topicOk ? 'green' : ''" @click="it.topicOk = !it.topicOk; it.topicOk && toast('Topic accepted', 'green', 'check', 1200)"><x-i :n="it.topicOk ? 'check' : 'plus'"></x-i><span x-text="it.topicOk ? 'Accepted' : 'Accept'"></span></button>
+                    </div>
+                  </div>
+
+                  <div class="grid g-3" style="gap:10px">
+                    <div class="fld"><label>Source</label>
+                      <select class="inp" x-model="it.kind"><option value="pyq">Previous year</option><option value="model">Model / practice</option></select></div>
+                    <div class="fld"><label>Exam</label><input class="inp" x-model="it.exam" placeholder="e.g. BCS Prelim"></div>
+                    <div class="fld"><label>Year</label><input class="inp" x-model="it.year" placeholder="—" inputmode="numeric"></div>
+                  </div>
+
+                  <div class="fld">
+                    <label>Explanation <span class="conf" style="background:var(--blue-soft); color:var(--blue)">AI draft · verify</span></label>
+                    <textarea class="inp" rows="3" :class="{ bn: it.q.lang === 'bn' }" x-model="it.expl"></textarea>
+                  </div>
+
+                  <div class="dup" x-show="it.dup">
+                    <x-i n="alert"></x-i>
+                    <div style="flex:1">
+                      <b class="small"><span x-text="it.dup?.sim"></span>% similar to #<span x-text="it.dup?.ref"></span></b>
+                      <p class="small muted">Asked again in an earlier paper. Linking it keeps one question and records the repeat (repeat frequency is a stat students love).</p>
+                      <div class="row" style="margin-top:8px"><button class="btn sm" @click="dup()"><x-i n="layers"></x-i>Link as "asked again"</button><button class="btn sm ghost" @click="it.dup = null; toast('Marked as not a duplicate', '', 'x', 1400)">Not a duplicate</button></div>
+                    </div>
+                  </div>
+
+                  <div class="ed-actions">
+                    <button class="btn" @click="go(-1)" :disabled="idx === 0"><x-i n="left"></x-i></button>
+                    <button class="btn ghost" @click="skip()">Skip</button>
+                    <span class="grow"></span>
+                    <button class="btn green" :disabled="!!(it.ans === null || anim)" @click="approve()" :data-tip="it.ans === null ? 'Confirm the answer first' : 'Publish (A)'"><x-i n="check"></x-i>Approve &amp; publish</button>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </template>
+
+          <template x-if="!cur">
+            <div class="card doneall">
+              <span class="stamp" style="font-size:40px">Queue clear</span>
+              <p style="margin-top:22px" class="muted"><b x-text="approved"></b> published · <b x-text="dupes"></b> linked · <b x-text="skipped"></b> skipped</p>
+              <button class="btn" style="margin-top:16px" @click="restart()"><x-i n="retry"></x-i>Load demo queue again</button>
+            </div>
+          </template>
+
+          <div class="legend">
+            <span><kbd>J</kbd><kbd>K</kbd> next / prev</span><span><kbd>1</kbd>–<kbd>4</kbd> set answer</span><span><kbd>A</kbd> approve</span><span><kbd>S</kbd> skip</span><span><kbd>D</kbd> link duplicate</span><span><kbd>Esc</kbd> leave field</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function review() {
+  const make = () => {
+    const rnd = seeded(12);
+    return DATA.Q.slice(0, 10).map((q, n) => {
+      const low = rnd() < .45;
+      return {
+        id: q.id, q, stem: q.q, opts: [...q.o],
+        stemConf: low ? 55 + Math.floor(rnd() * 25) : 88 + Math.floor(rnd() * 11),
+        optConf: q.o.map(() => (rnd() < .18 ? 52 + Math.floor(rnd() * 30) : 92)),
+        aiAns: n === 4 ? (q.a + 1) % 4 : q.a, aiAnsConf: 60 + Math.floor(rnd() * 38),
+        ans: null, topicOk: false,
+        kind: q.src.startsWith("Prev") ? "pyq" : "model", exam: q.src.startsWith("Prev") ? q.src.split("· ")[1] : "", year: "",
+        expl: q.x, dup: n === 2 ? { sim: 92, ref: 2381 } : n === 6 ? { sim: 87, ref: 1977 } : null, state: null,
+      };
+    });
+  };
+  return {
+    items: make(), idx: 0, page: 12, approved: 0, skipped: 0, dupes: 0, anim: null, bump: null, hl: "",
+    get cur() { return this.items[this.idx] || null; },
+    get needsReview() { return this.items.filter((i) => !i.state).length + (40 - this.page) * 9; },
+    init() {
+      const t = setInterval(() => { if (this.page < 40) this.page++; else clearInterval(t); }, 1600);
+      this.$watch("idx", () => this.moveHL());
+      setTimeout(() => this.moveHL(), 300);
+      addEventListener("resize", () => this.moveHL());
+    },
+    moveHL() {
+      this.$nextTick(() => {
+        const el = this.$refs.paper?.querySelector(`[data-pq="${this.idx}"]`);
+        if (!el) return;
+        this.hl = `top:${el.offsetTop - 4}px; height:${el.offsetHeight + 8}px`;
+        const box = this.$refs.scanbox;
+        box.scrollTo({ top: Math.max(0, el.offsetTop - 80), behavior: "smooth" });
+      });
+    },
+    flash(k) { this.bump = null; this.$nextTick(() => (this.bump = k)); },
+    setAns(k) { if (this.cur) { this.cur.ans = k; } },
+    go(d) { const n = this.idx + d; if (n >= 0 && n < this.items.length) this.idx = n; },
+    advance() {
+      const next = this.items.findIndex((i, n) => n > this.idx && !i.state);
+      const any = this.items.findIndex((i) => !i.state);
+      this.idx = next >= 0 ? next : any >= 0 ? any : this.items.length;
+      this.anim = null;
+      if (!this.cur) { confetti(); toast("Batch page reviewed!", "green", "trophy"); }
+    },
+    approve() {
+      const it = this.cur;
+      if (!it || this.anim) return;
+      if (it.ans === null) { toast("Confirm the answer first: AI answers are never auto-published", "red", "alert"); return; }
+      if (it.ans !== it.aiAns) toast("You overrode the AI answer: logged for model QA", "blue", "pen");
+      this.anim = "approve"; it.state = "ok"; this.approved++; this.flash("ok");
+      setTimeout(() => { toast(`Q${this.idx + 1} published · v1 created`, "green", "check", 1500); this.advance(); }, 650);
+    },
+    skip() { const it = this.cur; if (!it || this.anim) return; this.anim = "skip"; it.state = "skip"; this.skipped++; this.flash("skip"); setTimeout(() => this.advance(), 450); },
+    dup() {
+      const it = this.cur; if (!it || this.anim) return;
+      if (!it.dup) { toast("No duplicate candidate for this question", "", "x", 1400); return; }
+      this.anim = "dup"; it.state = "dup"; this.dupes++; this.flash("dup");
+      setTimeout(() => { toast(`Linked to #${it.dup.ref}: "asked again"`, "", "layers"); this.anim = "approve"; setTimeout(() => this.advance(), 550); }, 500);
+    },
+    restart() { this.items = make(); this.idx = 0; this.approved = this.skipped = this.dupes = 0; this.moveHL(); },
+    key(e) {
+      const tag = e.target.tagName;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) { if (e.key === "Escape") e.target.blur(); return; }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (/^[1-4]$/.test(k)) this.setAns(+k - 1);
+      else if (k === "j") this.go(1);
+      else if (k === "k") this.go(-1);
+      else if (k === "a") this.approve();
+      else if (k === "s") this.skip();
+      else if (k === "d") this.dup();
+    },
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notebook · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .nb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .nb-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .nb-stats .card { padding: 12px; } .nb-stats .big { font-size: 26px !important; } }
+  .nb-stats .big { font: 700 36px/1 var(--f-mono); letter-spacing: -.03em; margin-top: 6px; }
+
+  /* tabs: index-card dividers */
+  .tabs { display: flex; gap: 4px; border-bottom: var(--bw) solid var(--ink); margin: 24px 0 16px; padding-top: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .tabs button {
+    position: relative; top: 1.5px; display: flex; align-items: center; gap: 8px; padding: 10px 16px; cursor: pointer;
+    border: var(--bw) solid var(--ink); border-bottom: 0; border-radius: 12px 12px 0 0;
+    background: var(--paper-2); font: 650 14px var(--f-ui); white-space: nowrap;
+    transition: transform var(--t-mid) var(--ease-spring), background var(--t-fast);
+  }
+  .tabs button:hover { transform: translateY(-3px); }
+  .tabs button.on { background: var(--card); transform: translateY(0); }
+  .tabs button .n { font: 700 11px var(--f-mono); padding: 2px 7px; border-radius: 99px; background: var(--ink); color: var(--paper); }
+  .tabs button.on .n { background: var(--omr); color: #fff; }
+
+  /* spaced repetition ladder */
+  .ladder { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+  @media (max-width: 720px) { .ladder { grid-template-columns: 1fr; } }
+  .steps-line { position: relative; display: flex; justify-content: space-between; padding: 0 4px; }
+  .steps-line::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; border-top: 2.5px dashed var(--omr-2); }
+  .steps-line .st { position: relative; display: grid; justify-items: center; gap: 6px; font: 600 11px var(--f-mono); color: var(--ink-3); }
+  .steps-line .st b { font: 700 13px var(--f-ui); color: var(--ink); }
+  .steps-line .st .cnt { position: absolute; top: -8px; right: -10px; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 5px; border-radius: 99px; background: var(--omr); color: #fff; font: 700 11px var(--f-mono); border: 1.5px solid var(--card); animation: pop .5s var(--ease-spring) backwards; animation-delay: calc(var(--i) * 120ms + 300ms); }
+  .grad x-i svg { width: 20px; height: 20px; }
+  .grad { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px dashed var(--green); color: var(--green); }
+
+  /* flip cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } }
+  .flipper { perspective: 1400px; }
+  .flipper .inner { position: relative; display: grid; transform-style: preserve-3d; transition: transform 760ms var(--ease-spring); }
+  .flipper.flipped .inner { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+  .face.back { transform: rotateY(180deg); }
+  .flipper.shake .inner { animation: shake .42s; }
+  .flipper.shake.flipped .inner { animation: shake-f .42s; }
+  @keyframes shake-f { 0%,100% { transform: rotateY(180deg); } 25% { transform: rotateY(180deg) translateX(-7px); } 50% { transform: rotateY(180deg) translateX(6px); } 75% { transform: rotateY(180deg) translateX(-3px); } }
+
+  .mq { font: 600 16px/1.45 var(--f-ui); margin: 12px 0 14px; }
+  .mq.bn, .ans.bn { font-family: "Hind Siliguri", var(--f-ui); }
+  .ans { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14.5px; }
+  .ans .lbl { font: 600 10.5px var(--f-mono); letter-spacing: .08em; color: var(--ink-3); width: 48px; flex: none; }
+  /* red-pen strike-through, drawn on */
+  .strike { position: relative; color: var(--ink-3); }
+  .strike::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 2.5px; background: var(--red); border-radius: 2px; transform: rotate(-3deg) scaleX(0); transform-origin: left; animation: strike .6s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 500ms); }
+  @keyframes strike { to { transform: rotate(-3deg) scaleX(1); } }
+  /* green-pen circle around the right answer */
+  .circled { position: relative; font-weight: 650; padding: 2px 6px; }
+  .circled svg { position: absolute; inset: -7px -10px; width: calc(100% + 20px); height: calc(100% + 14px); overflow: visible; }
+  .circled path { fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawc .8s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 800ms); }
+  @keyframes drawc { to { stroke-dashoffset: 0; } }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 2px dashed var(--rule); }
+  .card-foot .grow { flex: 1; }
+  .pips { display: inline-flex; gap: 4px; }
+  .margin-note { margin: 4px 0 2px; color: var(--blue); transform: rotate(-2deg); transform-origin: left; font-size: 1.3em; }
+
+  .quiz-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 12px; border: 1.3px solid var(--rule); background: var(--card); text-align: left; cursor: pointer; transition: border-color var(--t-fast), transform var(--t-mid) var(--ease-spring); }
+  .quiz-opt:hover { border-color: var(--ink); transform: translateX(3px); }
+  .quiz-opt.right { border-color: var(--green); background: var(--green-soft); }
+  .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); }
+  .result-stamp { position: absolute; right: 18px; bottom: 74px; z-index: 3; pointer-events: none; }
+
+  .empty { text-align: center; padding: 50px 20px; }
+  .empty .bubble { margin: 0 auto 14px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="notebook"></x-rail>
+  <main class="main" x-data="notebook()">
+    <div class="wrap">
+
+      <header class="topbar rise">
+        <div class="grow">
+          <div class="eyebrow">Mistake notebook</div>
+          <h1 style="margin-top:8px">Every wrong answer is a <span class="hl-mark">future right one</span>.</h1>
+        </div>
+        <a class="btn omr lg" href="exam.html?mode=practice"><x-i n="brain"></x-i><span x-text="`Start smart revision (${dueCount})`"></span></a>
+      </header>
+
+      <section class="nb-stats">
+        <div class="card rise" style="--i:1"><div class="eyebrow">Due today</div><div class="big"><span x-count="dueCount"></span></div><p class="tiny muted" style="margin-top:6px">come back at the right time</p></div>
+        <div class="card rise" style="--i:2"><div class="eyebrow" style="color:var(--green)">Mastered · week</div><div class="big" style="color:var(--green)"><span x-count="mastered"></span></div><p class="tiny muted" style="margin-top:6px">graduated from the notebook</p></div>
+        <div class="card rise" style="--i:3"><div class="eyebrow">Revision streak</div><div class="big"><span x-count="9"></span><small class="muted" style="font-size:14px"> days</small></div><p class="tiny muted" style="margin-top:6px">best: 21</p></div>
+      </section>
+
+      <!-- spaced repetition ladder -->
+      <article class="card timing rise" style="--i:4; margin-top:20px">
+        <div class="ladder">
+          <div style="max-width:300px">
+            <div class="eyebrow">How it works</div>
+            <h3 style="margin-top:6px">Spaced repetition</h3>
+            <p class="small muted" style="margin-top:6px">A wrong question comes back after 1, 3, 7 and 15 days. Get it right <b>twice in a row</b> and it graduates.</p>
+          </div>
+          <div class="steps-line">
+            <template x-for="(s, n) in stages" :key="s.d">
+              <div class="st">
+                <span class="bubble lg pop-in" :class="{ filled: stageCount(n) > 0 }" :style="`--i:${n}`"><span x-text="s.d + 'd'"></span></span>
+                <span class="cnt" :style="`--i:${n}`" x-show="stageCount(n) > 0" x-text="stageCount(n)"></span>
+                <b x-text="s.l"></b><span x-text="`after ${s.d} day${s.d > 1 ? 's' : ''}`"></span>
+              </div>
+            </template>
+            <div class="st"><span class="grad pop-in" style="--i:4"><x-i n="trophy"></x-i></span><b>Graduated</b><span>2× correct</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- tabs -->
+      <nav class="tabs" role="tablist">
+        <template x-for="t in tabs" :key="t.k">
+          <button role="tab" :aria-selected="tab === t.k" :class="{ on: tab === t.k }" @click="tab = t.k">
+            <x-i :n="t.i"></x-i><span x-text="t.l"></span><span class="n" x-text="countFor(t.k)"></span></button>
+        </template>
+      </nav>
+
+      <div class="row wrap-r" style="gap:6px; margin-bottom:18px">
+        <template x-for="tp in topicList" :key="tp">
+          <button class="chip" :class="{ on: topic === tp }" @click="topic = tp" x-text="tp"></button>
+        </template>
+      </div>
+
+      <section class="cards">
+        <template x-for="(c, n) in visible" :key="c.id + tab + topic">
+          <div class="flipper pop-in" :class="{ flipped: c.flipped, shake: c.shake }" :style="`--i:${n}`">
+            <div class="inner">
+              <!-- FRONT: the mistake -->
+              <article class="card face front">
+                <div class="row" style="gap:6px">
+                  <div class="meta" style="flex:1">
+                    <span class="chip" x-text="c.s"></span>
+                    <span class="chip dashed" x-text="c.tp"></span>
+                    <span class="chip omr" x-show="c.src.startsWith('Prev')" x-text="c.src.replace('Prev. year · ', 'PYQ · ')"></span>
+                  </div>
+                  <button class="btn sm icon ghost" @click="c.bm = !c.bm; toast(c.bm ? 'Bookmarked' : 'Removed bookmark', 'blue', 'bookmark', 1300)" :style="c.bm ? 'color:var(--blue)' : ''" :data-tip="c.bm ? 'Bookmarked' : 'Bookmark'"><x-i n="bookmark"></x-i></button>
+                </div>
+                <p class="mq" :class="c.lang" x-text="c.q"></p>
+                <div class="ans" :class="c.lang" :style="`--i:${n}`">
+                  <span class="lbl">YOU</span>
+                  <span class="bubble sm filled is-red"><span x-text="L(c)[c.mine]"></span></span>
+                  <span class="strike" x-text="c.o[c.mine]"></span>
+                </div>
+                <div class="ans" :class="c.lang" :style="`--i:${n}`">
+                  <span class="lbl">ANSWER</span>
+                  <span class="bubble sm ring-green"><span x-text="L(c)[c.a]"></span></span>
+                  <span class="circled"><span x-text="c.o[c.a]"></span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M8 22 C 6 6, 70 2, 92 12 C 102 20, 88 36, 50 37 C 14 38, 2 28, 14 10"/></svg></span>
+                </div>
+                <p class="hand margin-note" x-show="c.note" x-text="c.note"></p>
+                <div class="card-foot">
+                  <div class="grow">
+                    <div class="pips" :data-tip="`Stage ${c.stage + 1} of 4 · next in ${stages[c.stage].d}d`">
+                      <template x-for="k in [0, 1, 2, 3]" :key="k"><span class="bubble xs" :class="{ filled: k <= c.stage, 'is-green': k <= c.stage }"></span></template>
+                    </div>
+                    <div class="tiny muted mono" style="margin-top:4px"><span x-text="`wrong ${c.wrongs}× · last ${c.last}`"></span><span x-show="c.again"> · asked again <b x-text="c.again + '×'"></b></span></div>
+                  </div>
+                  <span class="chip omr" x-show="c.due">due</span>
+                  <button class="btn sm primary" @click="flip(c)"><x-i n="retry"></x-i>Retry</button>
+                </div>
+              </article>
+
+              <!-- BACK: mini quiz -->
+              <article class="card face back tinted">
+                <div class="row"><span class="eyebrow" style="flex:1">Retry · no hints</span>
+                  <button class="btn sm icon ghost" @click="c.flipped = false; c.picked = null" data-tip="Back"><x-i n="x"></x-i></button></div>
+                <p class="mq" :class="c.lang" x-text="c.q"></p>
+                <div class="stack" style="gap:6px">
+                  <template x-for="(o, k) in c.o" :key="k">
+                    <button class="quiz-opt" :class="{ right: c.picked !== null && k === c.a, wrong: c.picked === k && k !== c.a }" @click="answer(c, k)" :disabled="c.picked !== null && c.picked === c.a">
+                      <span class="bubble sm" :class="{ filled: c.picked === k || (c.picked === c.a && k === c.a), 'is-green': k === c.a && c.picked === c.a, 'is-red': c.picked === k && k !== c.a }"><span x-text="L(c)[k]"></span></span>
+                      <span :class="c.lang === 'bn' ? 'bn' : ''" x-text="o"></span>
+                    </button>
+                  </template>
+                </div>
+                <template x-if="c.picked === c.a">
+                  <span class="result-stamp"><span class="stamp" style="--rot:-12deg" x-text="c.stage >= 3 ? 'Graduated' : 'Correct'"></span></span>
+                </template>
+                <div class="card-foot">
+                  <span class="small grow" x-show="c.picked === null">Pick an answer.</span>
+                  <span class="small grow" x-show="c.picked !== null && c.picked !== c.a" style="color:var(--red)">Not yet. Try once more.</span>
+                  <span class="small grow" x-show="c.picked === c.a" style="color:var(--green)" x-text="`Moved to stage ${c.stage + 1} · back in ${stages[c.stage].d}d`"></span>
+                  <button class="btn sm" @click="c.flipped = false; c.picked = null"><x-i n="left"></x-i>Done</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <div class="card empty" x-show="!visible.length" x-cloak>
+        <span class="bubble lg filled is-green"><x-i n="check"></x-i></span>
+        <h3>Nothing here</h3>
+        <p class="small muted" style="margin-top:6px">No questions match this filter. <span class="hand" style="color:var(--omr)">clean sheet!</span></p>
+      </div>
+
+      <div class="note" style="max-width:420px; margin:40px auto 0">
+        <b>Personal notes</b> live on the card. Tap a question in any report to add one. <span class="hand">"Sydney ≠ capital!!"</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function notebook() {
+  const pickIds = [108, 102, 111, 109, 105, 113, 118, 106, 112, 115];
+  const notes = { 108: "Sydney is the BIG city, not the capital!", 109: "২৬ মার্চ = স্বাধীনতা, ১৬ ডিসেম্বর = বিজয়", 111: "SI, not compound!" };
+  const lasts = ["yesterday", "2 days ago", "today", "5 days ago", "last week", "3 days ago", "today", "4 days ago", "yesterday", "6 days ago"];
+  const cards = pickIds.map((id, n) => {
+    const q = DATA.Q.find((x) => x.id === id);
+    // simulated wrong choice: the most popular distractor
+    const mine = q.d.map((v, k) => [v, k]).filter(([, k]) => k !== q.a).sort((a, b) => b[0] - a[0])[0][1];
+    return { ...q, mine, stage: n % 4, wrongs: 1 + (n % 3), last: lasts[n], again: [3, 2, 0, 4, 1, 0, 2, 0, 1, 0][n],
+      due: n % 3 !== 2, bm: n % 4 === 1, note: notes[id] || "", flipped: false, picked: null, shake: false };
+  });
+
+  return {
+    cards, tab: "mistakes", topic: "All", mastered: 23,
+    stages: [{ d: 1, l: "Stage 1" }, { d: 3, l: "Stage 2" }, { d: 7, l: "Stage 3" }, { d: 15, l: "Stage 4" }],
+    tabs: [{ k: "mistakes", l: "Mistakes", i: "x" }, { k: "bookmarks", l: "Bookmarks", i: "bookmark" }, { k: "due", l: "Due today", i: "clock" }],
+    get topicList() { return ["All", ...new Set(this.cards.map((c) => c.s))]; },
+    get dueCount() { return this.cards.filter((c) => c.due).length + 6; },
+    countFor(k) { return this.cards.filter((c) => this.inTab(c, k)).length; },
+    inTab(c, k) { return k === "mistakes" ? true : k === "bookmarks" ? c.bm : c.due; },
+    get visible() { return this.cards.filter((c) => this.inTab(c, this.tab) && (this.topic === "All" || c.s === this.topic)); },
+    stageCount(n) { return this.cards.filter((c) => c.stage === n).length; },
+    L(c) { return DATA.LETTERS[c.lang]; },
+    flip(c) { this.cards.forEach((x) => { if (x !== c) { x.flipped = false; x.picked = null; } }); c.picked = null; c.flipped = true; },
+    answer(c, k) {
+      if (c.picked === c.a) return;
+      c.picked = k;
+      if (k === c.a) {
+        const grad = c.stage >= 3;
+        if (!grad) c.stage++;
+        c.due = false;
+        if (grad) { this.mastered++; confetti(40); toast("Graduated! Out of the notebook for good", "green", "trophy"); }
+        else toast(`Correct. Next review in ${this.stages[c.stage].d} days`, "green", "check");
+      } else {
+        c.shake = false;
+        requestAnimationFrame(() => { c.shake = true; setTimeout(() => (c.shake = false), 450); });
+      }
+    },
+  };
+}
+</script>
+</body>
+</html>

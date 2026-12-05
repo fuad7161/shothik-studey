@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .hello h1 { font-size: clamp(30px, 4.4vw, 52px); }
+  .hello .sub { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+  .streak { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border: var(--bw) solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 3px 3px 0 var(--shadow-c); font: 700 15px var(--f-mono); }
+  .streak x-i svg { width: 22px; height: 22px; color: var(--omr); animation: flame 1.1s infinite; transform-origin: bottom; }
+
+  .dash { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .c-5 { grid-column: span 5; } .c-4 { grid-column: span 4; } .c-3 { grid-column: span 3; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: span 12; } .c-6 { grid-column: span 6; }
+  @media (max-width: 1100px) { .c-5, .c-7, .c-8, .c-4 { grid-column: span 12; } .c-3, .c-6 { grid-column: span 6; } }
+  @media (max-width: 640px) { .c-3, .c-6 { grid-column: span 12; } }
+
+  /* readiness */
+  .ready { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: center; }
+  .ready .gauge { position: relative; width: 170px; height: 170px; }
+  @media (max-width: 560px) { .ready { grid-template-columns: 1fr; justify-items: center; text-align: left; } .ready > div:last-child { width: 100%; } }
+  .ready .gauge .lbl { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ready .gauge .lbl b { font: 800 46px/1 var(--f-display); letter-spacing: -.04em; }
+  .ready .gauge .lbl small { font: 600 11px var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .12em; }
+  .tick-ring { position: absolute; inset: -9px; border-radius: 50%; background: repeating-conic-gradient(var(--ink) 0 1.2deg, transparent 1.2deg 7.5deg); -webkit-mask: radial-gradient(circle, transparent 60%, #000 61% 64%, transparent 65%); mask: radial-gradient(circle, transparent 60%, #000 61% 64%, transparent 65%); opacity: .35; animation: spin 60s linear infinite; }
+  .predict { display: flex; align-items: baseline; gap: 6px; font: 700 28px var(--f-mono); }
+  .predict small { font-size: 14px; color: var(--ink-3); }
+  .range { position: relative; height: 26px; margin-top: 8px; }
+  .range .line { position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--rule); }
+  .range .band { position: absolute; top: 6px; height: 14px; border-radius: 99px; background: var(--blue-soft); border: 1.3px solid var(--blue); animation: grow-x 1.1s var(--ease-out) .4s both; transform-origin: left; }
+  .range .cut { position: absolute; top: 0; width: 2px; height: 26px; background: var(--red); }
+  .range .cut::after { content: "cutoff"; position: absolute; top: 28px; left: -14px; font: 600 10px var(--f-mono); color: var(--red); }
+
+  /* live card: an inverted (ink) sheet */
+  .live-card { background: var(--ink); color: var(--paper); }
+  .live-card .muted { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .flip { display: flex; gap: 6px; margin: 14px 0 6px; }
+  .flip div { display: grid; justify-items: center; gap: 4px; }
+  .flip b { display: grid; place-items: center; min-width: 56px; height: 62px; padding: 0 6px; border-radius: 10px; background: var(--paper); color: var(--ink); font: 700 32px var(--f-mono); position: relative; overflow: hidden; }
+  .flip b::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--paper-2); }
+  .flip b span { display: block; animation: digit .45s var(--ease-spring); }
+  @keyframes digit { from { transform: translateY(-60%); opacity: 0; } }
+  .flip small { font: 600 10px var(--f-mono); letter-spacing: .1em; opacity: .6; }
+  .flip .sep { font: 700 30px var(--f-mono); align-self: start; margin-top: 12px; opacity: .5; }
+
+  /* goal bubbles */
+  .goal { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+
+  /* quick start tiles */
+  .tile { display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-height: 150px; }
+  .tile .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; border: var(--bw) solid var(--ink); background: var(--bg); transition: transform var(--t-mid) var(--ease-spring); }
+  .tile .ic svg { width: 22px; height: 22px; }
+  .tile:hover .ic { transform: rotate(-10deg) scale(1.08); }
+  .tile .go { margin-top: auto; display: flex; align-items: center; gap: 6px; font-weight: 650; font-size: 13.5px; }
+  .tile .go svg { width: 16px; transition: transform var(--t-mid) var(--ease-spring); }
+  .tile:hover .go svg { transform: translateX(5px); }
+
+  /* mastery map */
+  .mastery { display: grid; gap: 14px; }
+  .mrow { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; }
+  .mrow .s { font: 600 12px var(--f-mono); padding-top: 9px; color: var(--ink-2); }
+  .mtiles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mt { --m: .5; position: relative; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: default; border: 1.3px solid var(--ink);
+        background: var(--mc); color: #1d1a15; transition: transform var(--t-mid) var(--ease-spring); }
+  .mt:hover { transform: translateY(-3px) rotate(-2deg) scale(1.04); z-index: 2; }
+  .mt.r { --mc: #f6c1b6; } .mt.y { --mc: #ffe58a; } .mt.g { --mc: #a9e2c2; }
+  [data-theme="dark"] .mt.r { --mc: #8d3a2d; color: #fff; } [data-theme="dark"] .mt.y { --mc: #8a7414; color: #fff; } [data-theme="dark"] .mt.g { --mc: #1f6e4b; color: #fff; }
+  .mt i { font-style: normal; font: 600 10.5px var(--f-mono); opacity: .7; margin-left: 4px; }
+
+  /* trend chart */
+  .trend path.l { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawp 1.6s var(--ease-out) .3s forwards; }
+  .trend path.a { fill: url(#tg); opacity: 0; animation: fadein .8s ease 1.2s forwards; }
+  .trend circle { fill: var(--card); stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pop .4s var(--ease-spring) both; }
+  .trend circle.last { fill: var(--omr); stroke: var(--omr); }
+  .trend line.cut { stroke: var(--red); stroke-dasharray: 4 4; stroke-width: 1.5; }
+  .trend text { font: 600 10px var(--f-mono); fill: var(--ink-3); }
+  @keyframes drawp { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* activity heatmap */
+  .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+  .heat i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--omr-2); animation: pop .35s var(--ease-spring) both; animation-delay: calc(var(--d) * 9ms); }
+  .heat i.l1 { background: color-mix(in srgb, var(--graphite) 22%, transparent); border-color: transparent; }
+  .heat i.l2 { background: color-mix(in srgb, var(--graphite) 48%, transparent); border-color: transparent; }
+  .heat i.l3 { background: color-mix(in srgb, var(--graphite) 75%, transparent); border-color: transparent; }
+  .heat i.l4 { background: var(--graphite); border-color: transparent; }
+  .heat i.today { box-shadow: 0 0 0 2px var(--omr); }
+
+  .seg { display: inline-flex; border: var(--bw) solid var(--ink); border-radius: 10px; overflow: hidden; }
+  .seg button { border: 0; background: none; padding: 6px 10px; font: 600 12px var(--f-ui); cursor: pointer; }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="home"></x-rail>
+  <main class="main" x-data="dash()">
+    <div class="wrap">
+
+      <!-- greeting -->
+      <header class="topbar rise">
+        <div class="hello grow">
+          <div class="eyebrow" x-text="today"></div>
+          <h1 style="margin-top:8px"><span x-text="greet"></span>, <span class="scribble">Rafi<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 12"/></svg></span>.</h1>
+          <p class="sub"><b x-text="daysLeft"></b> days to the 46th BCS prelim. You're <span class="hl-mark">ahead of 71%</span> of students aiming for it.</p>
+        </div>
+        <div class="row">
+          <div class="streak" data-tip="Daily streak"><x-i n="flame"></x-i><span x-text="U.streak"></span>&nbsp;days</div>
+          <a class="btn primary lg" href="exam.html?mode=practice"><x-i n="zap"></x-i>Daily quiz</a>
+        </div>
+      </header>
+
+      <section class="dash">
+        <!-- readiness -->
+        <article class="card c-5 timing rise" style="--i:1">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Readiness</div><h3 style="margin-top:6px">46th BCS Preliminary</h3></div><span class="chip green">+4% this week</span></div>
+          <div class="ready">
+            <div class="gauge">
+              <div class="tick-ring"></div>
+              <svg class="ring" viewBox="0 0 120 120" width="170" height="170" style="--v:68; --c: var(--green)">
+                <circle class="track" cx="60" cy="60" r="50" stroke-width="12"/>
+                <circle class="val" cx="60" cy="60" r="50" stroke-width="12" pathLength="100"/>
+              </svg>
+              <div class="lbl"><b><span x-count="68"></span>%</b><small>ready</small></div>
+            </div>
+            <div>
+              <div class="tiny muted mono">PREDICTED SCORE / 200</div>
+              <div class="predict"><span x-count="128"></span>–<span x-count="141"></span><small>marks</small></div>
+              <div class="range"><div class="line"></div><div class="band" style="left:64%; width:6.5%"></div><div class="cut" style="left:58%"></div></div>
+              <p class="small muted" style="margin-top:22px">Weighted by how often each topic appears in real papers. Fix <b>Geometry</b> and <b>Int'l Affairs</b> for the biggest jump.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- live exam -->
+        <article class="card live-card c-4 rise" style="--i:2">
+          <div class="card-h"><span class="chip red" style="background:transparent"><span class="dot live"></span>LIVE TONIGHT</span><span class="grow"></span><span class="muted tiny mono" x-text="`${joined.toLocaleString()} joined`"></span></div>
+          <h3>National Model Test #12</h3>
+          <p class="muted small">200 marks · 120 min · −0.5 · real BCS pattern</p>
+          <div class="flip">
+            <template x-for="(p, n) in cd" :key="n">
+              <div style="display:contents">
+                <div><b><template x-for="v in [p.v]" :key="v"><span x-text="v"></span></template></b><small x-text="p.l"></small></div>
+                <span class="sep" x-show="n < 2">:</span>
+              </div>
+            </template>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <a class="btn hl" href="live.html"><x-i n="live"></x-i>Enter lobby</a>
+            <button class="btn ghost" style="color:var(--paper)" @click="remind = !remind; toast(remind ? 'Reminder set for 8:55 PM' : 'Reminder removed', remind ? 'green' : '', 'clock')"><x-i :n="remind ? 'check' : 'clock'"></x-i><span x-text="remind ? 'Reminding' : 'Remind me'"></span></button>
+          </div>
+        </article>
+
+        <!-- daily goal -->
+        <article class="card c-3 rise" style="--i:3">
+          <div class="eyebrow">Today's goal</div>
+          <div class="predict" style="margin-top:8px"><span x-count="U.todayDone"></span><small>/ <span x-text="U.dailyGoal"></span> questions</small></div>
+          <div class="goal">
+            <template x-for="n in 10" :key="n"><span class="bubble sm pop-in" :class="{ filled: n <= Math.round(U.todayDone / 10) }" :style="`--i:${n}`"></span></template>
+          </div>
+          <p class="small muted"><b x-text="U.dailyGoal - U.todayDone"></b> to go. Keep the streak alive.</p>
+          <div class="hand" style="color:var(--omr); margin-top:10px; transform:rotate(-3deg)">you're on fire →</div>
+        </article>
+
+        <!-- quick start -->
+        <a class="card lift tile c-3 reveal" style="--i:0; --bg: var(--blue-soft)" :href="resume ? 'exam.html' : 'exam.html'">
+          <div class="ic" style="--bg:var(--blue-soft)"><x-i n="play"></x-i></div>
+          <h3 x-text="resume ? 'Resume mock' : 'Mini mock #07'"></h3>
+          <p class="small muted" x-text="resume ? `${resume} answers saved · timer still running` : '20 Q · 20 min · −0.5 negative'"></p>
+          <span class="go"><span x-text="resume ? 'Continue' : 'Start'"></span><x-i n="right"></x-i></span>
+        </a>
+        <a class="card lift tile c-3 reveal" style="--i:1" href="exam.html?mode=practice">
+          <div class="ic" style="--bg:var(--green-soft)"><x-i n="leaf"></x-i></div>
+          <h3>Practice mode</h3>
+          <p class="small muted">No timer. See the answer and explanation right away.</p>
+          <span class="go">Practice<x-i n="right"></x-i></span>
+        </a>
+        <a class="card lift tile c-3 reveal" style="--i:2" href="notebook.html">
+          <div class="ic" style="--bg:var(--hl-soft)"><x-i n="brain"></x-i></div>
+          <h3>Smart revision <span class="chip omr" style="vertical-align:middle">14 due</span></h3>
+          <p class="small muted">Questions you got wrong, back at the right time (1·3·7·15 days).</p>
+          <span class="go">Revise<x-i n="right"></x-i></span>
+        </a>
+        <a class="card lift tile c-3 reveal" style="--i:3" href="builder.html">
+          <div class="ic" style="--bg:var(--omr-soft)"><x-i n="layers"></x-i></div>
+          <h3>Build a test</h3>
+          <p class="small muted">Pick topics, count, difficulty, "unseen only" or "my mistakes".</p>
+          <span class="go">Build<x-i n="right"></x-i></span>
+        </a>
+
+        <!-- mastery map -->
+        <article class="card c-7 timing reveal">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Topic mastery map</div><h3 style="margin-top:6px">Turn it all green</h3></div>
+            <div class="row tiny"><span class="mt r" style="padding:3px 8px">weak</span><span class="mt y" style="padding:3px 8px">building</span><span class="mt g" style="padding:3px 8px">strong</span></div></div>
+          <div class="mastery">
+            <template x-for="(s, si) in subjects" :key="s.k">
+              <div class="mrow">
+                <div class="s" x-text="s.k"></div>
+                <div class="mtiles">
+                  <template x-for="(t, ti) in topics.filter(t => t.s === s.k)" :key="t.name">
+                    <span class="mt pop-in" :class="t.m < .45 ? 'r' : t.m < .7 ? 'y' : 'g'" :style="`--i:${si * 3 + ti}`" :data-tip="`${Math.round(t.m * 100)}% mastery · exam weight ${'★'.repeat(t.w)}`">
+                      <span x-text="t.name"></span><i x-text="Math.round(t.m * 100)"></i></span>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <!-- score trend -->
+        <article class="card c-5 reveal" style="--i:1">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Mock score trend</div><h3 style="margin-top:6px">Last 10 mocks</h3></div>
+            <div class="seg"><button :class="{ on: metric === 'score' }" @click="metric = 'score'">Score</button><button :class="{ on: metric === 'pct' }" @click="metric = 'pct'">Percentile</button></div></div>
+          <div x-html="chart()" role="img" :aria-label="`${metric} trend over the last 10 mocks`"></div>
+          <div class="row small" style="margin-top:6px"><span class="chip green">▲ 19 pts since first mock</span><span class="muted">avg of others: 54</span></div>
+        </article>
+
+        <!-- activity heatmap -->
+        <article class="card c-8 reveal">
+          <div class="card-h"><div class="grow"><div class="eyebrow">Study activity</div><h3 style="margin-top:6px"><span x-text="totalQs.toLocaleString()"></span> questions in 26 weeks</h3></div>
+            <span class="tiny muted mono">less</span><span class="heat" style="grid-template-rows:1fr; display:flex"><i class="l1" style="--d:0"></i><i class="l2" style="--d:0"></i><i class="l3" style="--d:0"></i><i class="l4" style="--d:0"></i></span><span class="tiny muted mono">more</span></div>
+          <div class="heat">
+            <template x-for="(c, n) in heat" :key="n"><i :class="[c.l ? 'l' + c.l : '', c.today ? 'today' : '']" :style="`--d:${c.d}`" :data-tip="`${c.q} questions`"></i></template>
+          </div>
+        </article>
+
+        <!-- weekly report note -->
+        <div class="c-4 reveal" style="--i:1; padding:14px 6px 0">
+          <div class="note">
+            <div class="eyebrow" style="color:#b23c22">This week</div>
+            <p style="margin-top:8px; font-size:15px; line-height:1.55"><b>340 questions</b>, accuracy <b style="color:#17845a">+6%</b>.<br>
+              <span class="hand" style="font-size:22px">Geometry improved ↑ · Bangla grammar dropped ↓</span></p>
+            <a class="btn sm" href="report.html" style="margin-top:12px">See full report</a>
+          </div>
+        </div>
+
+        <!-- weak / improving / strong -->
+        <article class="card c-6 reveal">
+          <div class="eyebrow">Focus list</div>
+          <div class="list" style="margin-top:8px">
+            <template x-for="t in focus" :key="t.name">
+              <div><span class="bubble sm filled" :class="t.m < .45 ? 'is-red' : 'is-hl'"></span><b style="flex:1" x-text="t.name"></b>
+                <span class="tiny muted mono" x-text="t.s"></span>
+                <div class="meter" style="width:90px"><i :style="`--v:${t.m * 100}%; --c:${t.m < .45 ? 'var(--red)' : 'var(--hl)'}`"></i></div>
+                <a class="btn sm" href="exam.html?mode=practice">Fix</a></div>
+            </template>
+          </div>
+        </article>
+
+        <!-- syllabus coverage -->
+        <article class="card c-6 reveal" style="--i:1">
+          <div class="eyebrow">Syllabus coverage</div>
+          <div class="stack" style="margin-top:14px; gap:14px">
+            <template x-for="(s, n) in coverage" :key="s.k">
+              <div><div class="row small" style="margin-bottom:6px"><b style="flex:1" x-text="s.k"></b><span class="mono muted" x-text="`${s.v}%`"></span></div>
+                <div class="meter"><i :style="`--v:${s.v}%; --c:${s.c}; --i:${n}`"></i></div></div>
+            </template>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+function dash() {
+  const U = DATA.USER;
+  const rnd = seeded(7);
+  const h = new Date().getHours();
+  const live = new Date(); live.setHours(21, 0, 0, 0); if (live < new Date()) live.setDate(live.getDate() + 1);
+
+  // 26 weeks × 7 days of simulated activity
+  const heat = []; let totalQs = 0;
+  for (let w = 0; w < 26; w++) for (let d = 0; d < 7; d++) {
+    const r = rnd(); const ramp = w / 26;
+    const q = r < .18 - ramp * .1 ? 0 : Math.round((r * 90 + 10) * (.5 + ramp));
+    const l = q === 0 ? 0 : q < 35 ? 1 : q < 60 ? 2 : q < 85 ? 3 : 4;
+    totalQs += q; heat.push({ q, l, d: w + d, today: w === 25 && d === 6 });
+  }
+  const scores = [52, 55, 51, 58, 61, 60, 64, 63, 68, 71], pcts = [41, 47, 43, 55, 61, 58, 66, 64, 70, 74];
+  const X0 = 32, X1 = 330, Y0 = 158, Y1 = 10;
+
+  return {
+    U, heat, totalQs, metric: "score", remind: false, joined: 3412, cd: [],
+    subjects: DATA.SUBJECTS, topics: DATA.TOPICS,
+    focus: [...DATA.TOPICS].sort((a, b) => a.m * (5 - a.w) - b.m * (5 - b.w)).slice(0, 5),
+    coverage: DATA.SUBJECTS.map((s, n) => ({ ...s, v: [74, 61, 58, 66, 49, 81][n] })),
+    resume: 0,
+    get today() { return new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); },
+    get greet() { return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; },
+    get daysLeft() { return Math.max(0, Math.ceil((new Date(U.examDate) - new Date()) / 864e5)); },
+    get series() { return this.metric === "score" ? scores : pcts; },
+    x(n) { return X0 + (n / 9) * (X1 - X0); },
+    y(v) { return Y0 - ((v - 0) / 100) * (Y0 - Y1); },
+    line(s) { return s.map((v, n) => `${n ? "L" : "M"}${this.x(n).toFixed(1)} ${this.y(v).toFixed(1)}`).join(" "); },
+    area(s) { return `${this.line(s)} L${this.x(s.length - 1)} ${Y0} L${this.x(0)} ${Y0} Z`; },
+    // SVG built as a string: Alpine <template> doesn't work inside <svg>.
+    chart() {
+      const s = this.series, m = this.metric;
+      const grid = [25, 50, 75].map((g) => `<line x1="28" x2="336" y1="${this.y(g)}" y2="${this.y(g)}" stroke="var(--rule)" stroke-dasharray="2 5"/><text x="2" y="${this.y(g) + 3}">${g}</text>`).join("");
+      const cut = m === "score" ? `<line class="cut" x1="28" x2="336" y1="${this.y(60)}" y2="${this.y(60)}"/><text x="300" y="${this.y(60) - 6}" style="fill:var(--red)">cutoff</text>` : "";
+      const dots = s.map((v, n) => `<circle cx="${this.x(n)}" cy="${this.y(v)}" r="4.5" class="${n === s.length - 1 ? "last" : ""}" style="animation-delay:${300 + n * 120}ms"><title>${v}</title></circle>`).join("");
+      return `<svg class="trend" viewBox="0 0 340 170" width="100%">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hl)" stop-opacity=".8"/><stop offset="1" stop-color="var(--hl)" stop-opacity="0"/></linearGradient></defs>
+        ${grid}${cut}<path class="a" d="${this.area(s)}"/><path class="l" d="${this.line(s)}" pathLength="1"/>${dots}</svg>`;
+    },
+    init() {
+      const a = JSON.parse(localStorage.getItem(`bubbl:attempt:${DATA.EXAM.id}`) || "null");
+      if (a && a.deadline > Date.now()) this.resume = Object.keys(a.ans || {}).length || 0;
+      const tick = () => {
+        let s = Math.max(0, Math.floor((live - Date.now()) / 1000));
+        const parts = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, "0"));
+        this.cd = [{ v: parts[0], l: "HRS" }, { v: parts[1], l: "MIN" }, { v: parts[2], l: "SEC" }];
+        if (rnd() < .35) this.joined += Math.ceil(rnd() * 4);
+      };
+      tick(); setInterval(tick, 1000);
+    },
+  };
+}
+</script>
+</body>
+</html>

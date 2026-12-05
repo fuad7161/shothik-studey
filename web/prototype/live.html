@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live exam · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .live-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 1000px) { .live-grid { grid-template-columns: 1fr; } }
+
+  /* ── lobby: giant flip clock ─────────────────────────────────────── */
+  .stage { background: var(--ink); color: var(--paper); overflow: hidden; padding: 28px; }
+  .stage .muted { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .stage::after { /* timing marks along the bottom edge */
+    content: ""; position: absolute; left: 20px; right: 20px; bottom: 10px; height: 5px;
+    background: repeating-linear-gradient(90deg, var(--paper) 0 10px, transparent 10px 30px); opacity: .25;
+  }
+  .bigflip { display: flex; align-items: flex-start; gap: clamp(6px, 1.4vw, 14px); margin: 26px 0 10px; }
+  .bigflip .cell { display: grid; justify-items: center; gap: 8px; }
+  .bigflip b {
+    position: relative; display: flex; gap: 4px;
+  }
+  .bigflip b span.d {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    width: clamp(46px, 7vw, 86px); height: clamp(64px, 9.6vw, 118px); border-radius: 12px;
+    background: var(--paper); color: var(--ink);
+    font: 700 clamp(38px, 6.4vw, 78px)/1 var(--f-mono);
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.08);
+  }
+  .bigflip b span.d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--paper-2); box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+  .bigflip b span.d i { font-style: normal; display: block; animation: flipin .5s var(--ease-spring); }
+  @keyframes flipin { 0% { transform: perspective(300px) rotateX(-90deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+  .bigflip small { font: 600 11px var(--f-mono); letter-spacing: .16em; opacity: .55; }
+  .bigflip .sep { font: 700 clamp(30px, 5vw, 60px)/1 var(--f-mono); opacity: .4; margin-top: clamp(10px, 2vw, 26px); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .1; } }
+
+  .crowd { display: flex; flex-wrap: wrap; margin-top: 18px; padding-left: 10px; }
+  .crowd .av {
+    width: 38px; height: 38px; margin-left: -10px; border-radius: 50%;
+    display: grid; place-items: center; font: 700 12px var(--f-display);
+    border: 2px solid var(--ink); color: #1d1a15; background: var(--c);
+    animation: join .55s var(--ease-spring) backwards;
+  }
+  @keyframes join { from { transform: translateY(-30px) scale(.2) rotate(-40deg); opacity: 0; } }
+  .crowd .more { background: var(--paper); color: var(--ink); font: 700 11px var(--f-mono); width: auto; padding: 0 10px; border-radius: 99px; }
+  .joined b { font: 700 34px var(--f-mono); letter-spacing: -.03em; }
+
+  .rules .list > div x-i svg { width: 18px; height: 18px; color: var(--omr); }
+  .ready-btn { width: 100%; justify-content: center; }
+  .ready-btn.on { --bg: var(--green); --fg: #fff; }
+
+  /* ── live: leaderboard ───────────────────────────────────────────── */
+  .board { position: relative; max-height: 680px; overflow-y: auto; overflow-x: hidden; margin: 0 -6px; padding: 0 6px; }
+  .lrow {
+    position: relative; display: grid; grid-template-columns: 44px 36px minmax(0, 1fr) 70px 64px; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: 12px; border: 1.2px solid transparent; background: var(--card);
+    will-change: transform;
+  }
+  .lrow + .lrow { margin-top: 4px; }
+  .lrow:nth-child(odd) { background: var(--card-2); }
+  .lrow .rk { font: 700 15px var(--f-mono); color: var(--ink-2); }
+  .lrow.top .rk { color: var(--omr); }
+  .lrow .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-display); border: 1.4px solid var(--ink); background: var(--c); color: #1d1a15; }
+  .lrow .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrow .nm small { display: block; font: 500 11px var(--f-mono); color: var(--ink-3); }
+  .lrow .sc { font: 700 16px var(--f-mono); text-align: right; }
+  .lrow .dl { font: 700 12px var(--f-mono); text-align: right; }
+  .lrow .dl span { display: inline-block; animation: pop .45s var(--ease-spring) backwards; }
+  .lrow .up { color: var(--green); } .lrow .down { color: var(--red); }
+  .lrow.me { background: var(--blue-soft) !important; border-color: var(--blue); box-shadow: 3px 3px 0 var(--blue); z-index: 2; }
+  .lrow.me .nm { color: var(--blue); }
+  .lrow.me::before { content: "you"; position: absolute; left: -2px; top: -9px; font: 700 15px var(--f-hand); color: var(--blue); transform: rotate(-8deg); }
+  @media (max-width: 560px) { .lrow { grid-template-columns: 34px 30px minmax(0, 1fr) 52px 40px; gap: 6px; } .lrow .av { width: 28px; height: 28px; } }
+
+  .ticker { display: grid; gap: 6px; }
+  .ticker div { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--rule); animation: slidein .5s var(--ease-spring) backwards; }
+  .ticker div:first-child { border-color: var(--ink); background: var(--hl-soft); }
+  [data-theme="dark"] .ticker div:first-child { color: #1d1a15; }
+  @keyframes slidein { from { opacity: 0; transform: translateX(-24px) rotate(-2deg); } }
+
+  .myrank { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+  .myrank .gauge { position: relative; width: 120px; height: 120px; }
+  .myrank .gauge .lbl { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .myrank .gauge b { font: 800 30px/1 var(--f-display); }
+  .myrank .gauge small { font: 600 10px var(--f-mono); color: var(--ink-3); letter-spacing: .1em; }
+  .bump { animation: bump .5s var(--ease-spring); display: inline-block; }
+  @keyframes bump { 40% { transform: scale(1.35) rotate(-4deg); } }
+
+  /* ── final: podium ───────────────────────────────────────────────── */
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; max-width: 640px; margin: 30px auto 6px; }
+  .pod { display: grid; justify-items: center; gap: 10px; }
+  .pod .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); background: var(--c); font: 800 20px var(--f-display); color: #1d1a15; animation: float 3s ease-in-out infinite; }
+  .pod .blk {
+    width: 100%; height: var(--h); border: var(--bw) solid var(--ink); border-radius: 14px 14px 0 0; border-bottom: 0;
+    background: repeating-linear-gradient(-45deg, var(--card) 0 10px, var(--card-2) 10px 20px);
+    display: grid; place-items: center; transform-origin: bottom; animation: rise-up .9s var(--ease-spring) backwards; animation-delay: var(--dl);
+  }
+  @keyframes rise-up { from { transform: scaleY(0); } }
+  .pod .stamp { font-size: clamp(18px, 3vw, 30px); animation-delay: calc(var(--dl) + .6s); }
+  .floor { height: 10px; max-width: 680px; margin: 0 auto; border-top: var(--bw) solid var(--ink); background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 24px) top / 100% 4px no-repeat; }
+
+  .demo-bar { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: var(--card); border: var(--bw) dashed var(--ink-3); }
+  @media (max-width: 860px) { .demo-bar { position: static; margin: 22px auto 0; width: fit-content; } }
+  .demo-bar .lab { font: 600 10px var(--f-mono); color: var(--ink-3); align-self: center; padding: 0 6px; text-transform: uppercase; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="live"></x-rail>
+  <main class="main" x-data="live()">
+    <div class="wrap">
+
+      <header class="topbar rise">
+        <div class="grow">
+          <div class="eyebrow">Live exam · National Model Test #12</div>
+          <h1 style="margin-top:8px" x-show="state === 'lobby'">Everyone starts <span class="scribble">together<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 12"/></svg></span>.</h1>
+          <h1 style="margin-top:8px" x-show="state === 'live'" x-cloak>Live merit board</h1>
+          <h1 style="margin-top:8px" x-show="state === 'final'" x-cloak>Merit list is out</h1>
+        </div>
+        <span class="chip red" x-show="state !== 'final'"><span class="dot live"></span><span x-text="state === 'lobby' ? 'LOBBY OPEN' : 'LIVE · streaming'"></span></span>
+        <span class="chip green" x-show="state === 'final'" x-cloak><x-i n="check"></x-i>FINAL</span>
+      </header>
+
+      <!-- ═════════════ LOBBY ═════════════ -->
+      <section class="live-grid" x-show="state === 'lobby'">
+        <article class="card stage rise" style="--i:1">
+          <div class="row"><span class="eyebrow" style="color:var(--hl)">Starts in</span><span class="grow" style="flex:1"></span><span class="muted mono tiny">server time · 9:00 PM</span></div>
+          <div class="bigflip" role="timer" :aria-label="`Starts in ${cd.map(c => c.v).join(':')}`">
+            <template x-for="(p, n) in cd" :key="p.l">
+              <div style="display:contents">
+                <div class="cell">
+                  <b><template x-for="(ch, ci) in p.v.split('')" :key="ci + '-' + ch"><span class="d"><i x-text="ch"></i></span></template></b>
+                  <small x-text="p.l"></small>
+                </div>
+                <span class="sep" x-show="n < cd.length - 1">:</span>
+              </div>
+            </template>
+          </div>
+          <div class="row wrap-r" style="margin-top:22px; align-items:flex-end; gap:20px">
+            <div class="joined"><div class="muted tiny mono">IN THE HALL</div><b x-text="joined.toLocaleString()"></b></div>
+            <div class="crowd" style="flex:1">
+              <template x-for="a in crowd" :key="a.id"><span class="av" :style="`--c:${a.c}`" x-text="a.init" :data-tip="a.name"></span></template>
+              <span class="av more" x-text="`+${(joined - crowd.length).toLocaleString()}`"></span>
+            </div>
+          </div>
+          <p class="hand" style="color:var(--hl); margin-top:18px; transform:rotate(-2deg)">the whole country, same paper, same minute →</p>
+        </article>
+
+        <div class="stack" style="gap:20px">
+          <article class="card rules timing rise" style="--i:2">
+            <div class="eyebrow">Rules of the hall</div>
+            <div class="list small" style="margin-top:8px">
+              <div><x-i n="layers"></x-i><span style="flex:1">200 questions · 200 marks</span><span class="mono muted">BCS pattern</span></div>
+              <div><x-i n="clock"></x-i><span style="flex:1">120 minutes, fixed window</span><span class="mono muted">no resume</span></div>
+              <div><x-i n="minus"></x-i><span style="flex:1">Negative marking</span><span class="chip red">−0.5</span></div>
+              <div><x-i n="retry"></x-i><span style="flex:1">Question &amp; option order shuffled per student</span></div>
+              <div><x-i n="phone"></x-i><span style="flex:1">One active session per account</span></div>
+              <div><x-i n="eye"></x-i><span style="flex:1">Tab switches are counted <span class="muted">(shown to you, not punished)</span></span></div>
+            </div>
+          </article>
+          <article class="card rise" style="--i:3">
+            <div class="row"><div style="flex:1"><h3>Ready check</h3><p class="small muted" style="margin-top:4px">We'll open your paper the second it starts.</p></div>
+              <span class="bubble lg" :class="{ filled: ready, 'is-green': ready }"><x-i n="check" x-show="ready"></x-i></span></div>
+            <button class="btn lg ready-btn" style="margin-top:16px" :class="{ on: ready }" @click="toggleReady()">
+              <x-i :n="ready ? 'check' : 'zap'"></x-i><span x-text="ready ? 'I\'m ready, see you at 9' : 'I\'m ready'"></span></button>
+            <div class="note" style="margin-top:22px" x-show="ready" x-transition.scale.origin.top>
+              <b>Tip:</b> keep your phone on charge. If you drop out, your answers are saved, but the clock keeps running.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════════════ LIVE ═════════════ -->
+      <section class="live-grid" x-show="state === 'live'" x-cloak>
+        <article class="card timing">
+          <div class="card-h">
+            <div class="grow"><div class="eyebrow">Provisional ranks</div><h3 style="margin-top:6px">Updated every few seconds</h3></div>
+            <div class="row wrap-r" style="gap:6px">
+              <template x-for="f in ['All', 'My district', 'Friends']"><button class="chip" :class="{ on: filter === f }" @click="filter = f; toast(f === 'All' ? 'Showing everyone' : `Filter: ${f} (demo)`, 'blue', 'users', 1400)" x-text="f"></button></template>
+            </div>
+          </div>
+          <div class="row" style="margin:-4px 0 10px"><span class="tiny muted mono" style="flex:1">top 40 + you · scores include −0.5 negatives</span>
+            <button class="btn sm" style="--bg:var(--blue-soft); border-color:var(--blue); color:var(--blue)" @click="$refs.board.querySelector('.me').scrollIntoView({ block: 'center', behavior: 'smooth' })"><x-i n="target"></x-i>Jump to me</button></div>
+          <div class="board" x-ref="board">
+            <template x-for="(r, n) in rows" :key="r.id">
+              <div class="lrow" :class="{ me: r.me, top: n < 3 }" :data-id="r.id">
+                <span class="rk" x-text="'#' + (n + 1)"></span>
+                <span class="av" :style="`--c:${r.c}`" x-text="r.init"></span>
+                <span class="nm"><span x-text="r.name"></span><small x-text="`${r.dist} · ${r.done}/200 answered`"></small></span>
+                <span class="sc" x-text="r.score.toFixed(2)"></span>
+                <span class="dl"><template x-for="t in [r.tick]" :key="t"><span :class="r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : 'muted'" x-text="r.delta > 0 ? '▲' + r.delta : r.delta < 0 ? '▼' + (-r.delta) : '·'"></span></template></span>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <div class="stack" style="gap:20px">
+          <article class="card" style="border-color:var(--blue); box-shadow:4px 4px 0 var(--blue)">
+            <div class="eyebrow" style="color:var(--blue)">Your position</div>
+            <div class="myrank" style="margin-top:12px">
+              <div class="gauge">
+                <svg class="ring" viewBox="0 0 120 120" width="120" height="120" style="transform:rotate(-90deg)">
+                  <circle cx="60" cy="60" r="48" stroke-width="11" fill="none" stroke="var(--paper-2)"/>
+                  <circle cx="60" cy="60" r="48" stroke-width="11" fill="none" stroke="var(--blue)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" :stroke-dashoffset="100 - pct" style="transition:stroke-dashoffset .9s var(--ease-out)"/>
+                </svg>
+                <div class="lbl"><b x-text="pct + '%'"></b><small>PERCENTILE</small></div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:36px; font-weight:700"><template x-for="k in [myRank]" :key="k"><span class="bump" x-text="'#' + (k * 85 + 7).toLocaleString()"></span></template></div>
+                <div class="small muted">of <span x-text="joined.toLocaleString()"></span> · score <b x-text="me.score.toFixed(2)"></b></div>
+                <div class="hand" style="color:var(--blue); margin-top:6px" x-text="me.delta > 0 ? 'climbing! keep going ↑' : me.delta < 0 ? 'slipped a little, focus' : 'holding steady'"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-h"><div class="grow eyebrow">Hall activity</div><span class="mono tiny muted"><b x-text="subs.toLocaleString()"></b> submitted</span></div>
+            <div class="ticker">
+              <template x-for="t in feed" :key="t.id">
+                <div><span class="bubble xs filled" :class="t.kind"></span><span style="flex:1" x-text="t.msg"></span><span class="tiny muted mono">now</span></div>
+              </template>
+            </div>
+          </article>
+
+          <div class="note"><b>Provisional.</b> Ranks settle once the window closes and every sheet is scored. <span class="hand">no peeking at your neighbour</span></div>
+        </div>
+      </section>
+
+      <!-- ═════════════ FINAL ═════════════ -->
+      <section x-show="state === 'final'" x-cloak>
+        <template x-if="state === 'final'">
+          <div>
+            <article class="card timing" style="padding:28px 22px 0; overflow:hidden">
+              <div class="row wrap-r" style="justify-content:space-between">
+                <div><div class="eyebrow">National Model Test #12 · final merit list</div><h2 style="margin-top:8px"><span x-text="joined.toLocaleString()"></span> candidates, one list</h2></div>
+                <span class="stamp" style="--rot:-7deg">Published</span>
+              </div>
+              <div class="podium">
+                <template x-for="p in podium" :key="p.place">
+                  <div class="pod">
+                    <span class="av" :style="`--c:${p.c}; animation-delay:${p.place * .3}s`" x-text="p.init"></span>
+                    <b style="text-align:center; font-size:14px" x-text="p.name"></b>
+                    <span class="mono small muted" x-text="p.score.toFixed(2)"></span>
+                    <div class="blk" :style="`--h:${p.h}px; --dl:${p.dl}s`"><span class="stamp" :class="p.cls" :style="`--rot:${p.rot}deg`" x-text="p.label"></span></div>
+                  </div>
+                </template>
+              </div>
+              <div class="floor"></div>
+            </article>
+
+            <div class="grid g-3" style="margin-top:20px">
+              <article class="card pop-in" style="--i:2; border-color:var(--blue)">
+                <div class="eyebrow" style="color:var(--blue)">Your final rank</div>
+                <div class="mono" style="font-size:42px; font-weight:700; margin-top:6px">#<span x-count="finalRank"></span></div>
+                <p class="small muted">Top <b x-text="(100 - pct) + '%'"></b> · score <b x-text="me.score.toFixed(2)"></b> / 200</p>
+              </article>
+              <article class="card pop-in" style="--i:3">
+                <div class="eyebrow">Cutoff (est.)</div>
+                <div class="mono" style="font-size:42px; font-weight:700; margin-top:6px">118.5</div>
+                <p class="small"><span class="chip" :class="me.score >= 118.5 ? 'green' : 'red'" x-text="me.score >= 118.5 ? `You cleared it by ${(me.score - 118.5).toFixed(1)}` : `${(118.5 - me.score).toFixed(1)} marks short, next time`"></span></p>
+              </article>
+              <article class="card pop-in" style="--i:4">
+                <div class="eyebrow">Next step</div>
+                <p class="small" style="margin:8px 0 14px">Your full analysis (topics, time, guesses) is ready.</p>
+                <div class="row wrap-r"><a class="btn primary" href="report.html"><x-i n="chart"></x-i>Open report</a>
+                  <button class="btn" @click="toast('Merit list PDF queued', 'blue', 'upload')"><x-i n="upload"></x-i>PDF</button></div>
+              </article>
+            </div>
+          </div>
+        </template>
+      </section>
+    </div>
+
+    <div class="demo-bar">
+      <span class="lab">demo</span>
+      <button class="btn sm" :class="{ primary: state === 'lobby' }" @click="go('lobby')">Lobby</button>
+      <button class="btn sm" :class="{ primary: state === 'live' }" @click="go('live')">Skip to live</button>
+      <button class="btn sm" :class="{ primary: state === 'final' }" @click="go('final')">Merit list</button>
+    </div>
+  </main>
+</div>
+
+<script>
+function live() {
+  const rnd = seeded(12);
+  const FIRST = ["Rafi", "Nusrat", "Tanvir", "Sadia", "Arif", "Mitu", "Fahim", "Jannat", "Rakib", "Sumaiya", "Imran", "Tania", "Shuvo", "Farzana", "Nayeem", "Ritu", "Hasib", "Lamia", "Sabbir", "Anika", "Mahin", "Priya", "Tamim", "Ayesha", "Zahid", "Mim", "Shakil", "Rumana", "Asif", "Nadia"];
+  const LAST = ["Ahmed", "Akter", "Hossain", "Islam", "Rahman", "Chowdhury", "Khan", "Sarkar", "Das", "Begum", "Uddin", "Karim", "Paul", "Haque"];
+  const DIST = ["Dhaka", "Chattogram", "Rajshahi", "Khulna", "Sylhet", "Barishal", "Rangpur", "Mymensingh", "Cumilla", "Bogura"];
+  const COLORS = ["#f6c1b6", "#ffe58a", "#a9e2c2", "#c7d2fb", "#f3c9e8", "#c9ecf2", "#ffd3a8"];
+  const person = (id) => {
+    const f = FIRST[id % FIRST.length], l = LAST[Math.floor(rnd() * LAST.length)];
+    return { id, name: `${f} ${l}`, init: f[0] + l[0], c: COLORS[id % COLORS.length], dist: DIST[Math.floor(rnd() * DIST.length)] };
+  };
+
+  const rows = [];
+  for (let n = 0; n < 40; n++) {
+    const p = person(n + 1);
+    const done = 90 + Math.floor(rnd() * 60);
+    rows.push({ ...p, done, score: done * (0.62 + rnd() * .3), delta: 0, tick: 0, me: false });
+  }
+  const me = { id: 999, name: "You (Rafi F.)", init: "RF", c: "var(--blue-soft)", dist: "Dhaka", done: 128, score: 112.5, delta: 0, tick: 0, me: true };
+  rows.push(me);
+  rows.sort((a, b) => b.score - a.score);
+
+  return {
+    state: "lobby", ready: false, joined: 3412, crowd: [], cd: [], rows, filter: "All",
+    feed: [], subs: 0, myRank: 0, nextId: 1, timers: [],
+    start: Date.now() + (4 * 60 + 37) * 1000,
+
+    get me() { return this.rows.find((r) => r.me); },
+    get pct() { const i = this.rows.findIndex((r) => r.me); return Math.round((1 - i / this.rows.length) * 100); },
+    get finalRank() { return this.rows.findIndex((r) => r.me) * 85 + 7; },
+    get podium() {
+      const t = this.rows.filter((r) => !r.me);
+      return [
+        { place: 2, ...t[1], h: 120, dl: .25, label: "2nd", cls: "blue", rot: -6 },
+        { place: 1, ...t[0], h: 170, dl: 0, label: "1st", cls: "", rot: -9 },
+        { place: 3, ...t[2], h: 90, dl: .45, label: "3rd", cls: "omr", rot: 5 },
+      ];
+    },
+
+    init() {
+      this.myRank = this.rows.findIndex((r) => r.me);
+      const tick = () => {
+        const s = Math.max(0, Math.floor((this.start - Date.now()) / 1000));
+        this.cd = [{ v: String(Math.floor(s / 60)).padStart(2, "0"), l: "MIN" }, { v: String(s % 60).padStart(2, "0"), l: "SEC" }];
+        if (s === 0 && this.state === "lobby") this.go("live");
+      };
+      tick(); setInterval(tick, 1000);
+      // people trickle into the lobby
+      setInterval(() => {
+        if (this.state !== "lobby") return;
+        this.joined += 1 + Math.floor(rnd() * 6);
+        if (this.crowd.length < 16 && rnd() < .7) this.crowd.push(person(this.nextId++ + 500));
+      }, 650);
+      for (let n = 0; n < 7; n++) this.crowd.push(person(this.nextId++ + 500));
+      // live leaderboard + feed
+      setInterval(() => this.state === "live" && this.reorder(), 2500);
+      setInterval(() => this.state === "live" && this.pushFeed(), 1300);
+    },
+
+    go(s) {
+      this.state = s;
+      if (s === "live") { toast("The paper is open. Good luck!", "green", "play"); for (let n = 0; n < 4; n++) this.pushFeed(); }
+      if (s === "final") { setTimeout(() => confetti(60), 500); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    toggleReady() {
+      this.ready = !this.ready;
+      if (this.ready) toast("You're on the list. We'll start you at 9:00", "green", "check");
+    },
+
+    pushFeed() {
+      const p = this.rows[Math.floor(rnd() * this.rows.length)];
+      const kinds = [
+        [`${p.name.split(" ")[0]} answered 10 more`, "is-blue"],
+        [`${p.name.split(" ")[0]} from ${p.dist} submitted`, "is-green"],
+        [`${Math.floor(rnd() * 40 + 10)} students just joined late`, ""],
+        [`${p.name.split(" ")[0]} marked 3 for review`, "is-hl"],
+      ];
+      const [msg, kind] = kinds[Math.floor(rnd() * kinds.length)];
+      if (kind === "is-green") this.subs += 1 + Math.floor(rnd() * 20);
+      this.feed.unshift({ id: this.nextId++, msg, kind });
+      this.feed = this.feed.slice(0, 6);
+    },
+
+    // FLIP: measure → reorder → invert → play
+    reorder() {
+      const board = this.$refs.board;
+      const before = {};
+      board.querySelectorAll("[data-id]").forEach((el) => (before[el.dataset.id] = el.getBoundingClientRect().top));
+      const oldRank = {}; this.rows.forEach((r, i) => (oldRank[r.id] = i));
+      this.rows.forEach((r) => {
+        const gain = r.me ? .9 + rnd() * 6 : rnd() * 6.2;
+        r.done = Math.min(200, r.done + Math.floor(rnd() * 6));
+        r.score += gain - (rnd() < .3 ? 1.5 : 0);
+      });
+      this.rows.sort((a, b) => b.score - a.score);
+      this.rows.forEach((r, i) => { r.delta = oldRank[r.id] - i; if (r.delta) r.tick++; });
+      const myNew = this.rows.findIndex((r) => r.me);
+      if (myNew < this.myRank) toast(`You moved up ${this.myRank - myNew} place${this.myRank - myNew > 1 ? "s" : ""}!`, "blue", "trophy", 1600);
+      this.myRank = myNew;
+      this.$nextTick(() => {
+        board.querySelectorAll("[data-id]").forEach((el) => {
+          const dy = before[el.dataset.id] - el.getBoundingClientRect().top;
+          if (!dy) return;
+          el.style.transition = "none";
+          el.style.transform = `translateY(${dy}px)`;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.style.transition = "transform 760ms var(--ease-spring)";
+            el.style.transform = "";
+          }));
+        });
+      });
+    },
+  };
+}
+</script>
+</body>
+</html>

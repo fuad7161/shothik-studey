@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build a test · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .bld { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  @media (max-width: 1060px) { .bld { grid-template-columns: 1fr; } }
+
+  .step { padding: 22px 22px 22px 30px; }
+  .step + .step { margin-top: 18px; }
+  .step-h { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .step .perf { margin: 18px -22px 18px -30px; }
+  .admit .perf { margin: 18px -20px; }
+  .step-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 700 14px var(--f-mono); flex: none; }
+  .step-h p { font-size: 13px; color: var(--ink-3); }
+
+  .presets { display: flex; gap: 10px; flex-wrap: wrap; }
+  .preset { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: var(--bw) dashed var(--ink); border-radius: 14px; background: transparent; cursor: pointer; text-align: left; transition: transform var(--t-mid) var(--ease-spring), background var(--t-fast); }
+  .preset:hover { transform: translateY(-2px) rotate(-1deg); background: var(--card); border-style: solid; }
+  .preset:active { transform: scale(.96); }
+  .preset b { display: block; font-size: 14px; } .preset small { font-size: 11.5px; color: var(--ink-3); }
+  .preset .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--bg); border: 1.3px solid var(--ink); }
+
+  /* subject toggles: bubble fills when on */
+  .subj { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sbtn { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border: var(--bw) solid var(--ink); border-radius: 999px; background: var(--card); cursor: pointer; font-weight: 650; transition: transform var(--t-mid) var(--ease-spring), box-shadow var(--t-mid) var(--ease-spring); }
+  .sbtn:hover { transform: translateY(-2px); }
+  .sbtn:active { transform: scale(.95); }
+  .sbtn.on { box-shadow: 3px 3px 0 var(--shadow-c); }
+  .sbtn .bubble { --s: 28px; border-color: var(--c); color: var(--c); }
+  .sbtn.on .bubble { --fill: var(--c); border-color: var(--c); }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+  .tchip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 7px; border-radius: 999px; border: 1.3px solid var(--rule); background: var(--card); cursor: pointer; font: 600 13px var(--f-ui); transition: transform var(--t-mid) var(--ease-spring), border-color var(--t-fast), background var(--t-fast); }
+  .tchip:hover { border-color: var(--ink); transform: rotate(-1.5deg); }
+  .tchip.on { border-color: var(--ink); background: var(--hl-soft); }
+  [data-theme="dark"] .tchip.on { background: var(--hl-soft); }
+  .tchip .m { font: 600 10.5px var(--f-mono); color: var(--ink-3); }
+  .tchip .weak { color: var(--red); }
+
+  /* range: the thumb is a bubble */
+  .rng { position: relative; padding-top: 36px; }
+  .rng input { width: 100%; appearance: none; -webkit-appearance: none; height: 28px; background: transparent; cursor: pointer; }
+  .rng input::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; border: 1.3px solid var(--ink);
+    background: linear-gradient(90deg, var(--ink) 0 var(--p), var(--paper-2) var(--p)), var(--paper-2); }
+  .rng input::-moz-range-track { height: 10px; border-radius: 99px; border: 1.3px solid var(--ink); background: var(--paper-2); }
+  .rng input::-moz-range-progress { height: 10px; border-radius: 99px; background: var(--ink); }
+  .rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; border: 2px solid var(--omr); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.25), transparent 45%), var(--graphite); box-shadow: 0 0 0 4px var(--card); transition: transform var(--t-mid) var(--ease-spring); }
+  .rng input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--omr); background: var(--graphite); }
+  .rng input:active::-webkit-slider-thumb { transform: scale(1.25); }
+  .rng .val { position: absolute; top: 0; left: calc(var(--p) - var(--pn) * .28px); transform: translateX(calc(-50% + 14px)); padding: 3px 9px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 700 13px var(--f-mono); white-space: nowrap; pointer-events: none; }
+  .rng .val::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  .ticks { display: flex; justify-content: space-between; font: 500 11px var(--f-mono); color: var(--ink-3); padding: 0 6px; }
+
+  .seg { display: inline-flex; border: var(--bw) solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--card); position: relative; }
+  .seg button { position: relative; z-index: 1; border: 0; background: none; padding: 10px 18px; font: 650 13.5px var(--f-ui); cursor: pointer; transition: color var(--t-mid); }
+  .seg button.on { color: var(--paper); }
+  .seg .pill { position: absolute; top: 0; bottom: 0; background: var(--ink); transition: left 420ms var(--ease-spring), width 420ms var(--ease-spring); }
+
+  /* toggles: switch whose knob is a bubble */
+  .tog { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.3px solid var(--rule); border-radius: 14px; cursor: pointer; background: var(--card); text-align: left; width: 100%; transition: border-color var(--t-fast), transform var(--t-mid) var(--ease-spring); }
+  .tog:hover { border-color: var(--ink); transform: translateX(3px); }
+  .tog .sw { position: relative; width: 46px; height: 26px; border-radius: 99px; border: 1.4px solid var(--ink); background: var(--paper-2); flex: none; transition: background var(--t-mid); }
+  .tog .sw i { position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; border: 1.4px solid var(--omr); background: var(--card); transition: transform 420ms var(--ease-spring), background var(--t-mid); }
+  .tog.on .sw { background: var(--green-soft); border-color: var(--green); }
+  .tog.on .sw i { transform: translateX(20px); background: var(--green); border-color: var(--green); }
+  .tog b { display: block; font-size: 14px; } .tog small { color: var(--ink-3); font-size: 12px; }
+
+  /* admit card */
+  .admit-wrap { position: sticky; top: 24px; }
+  .admit { padding: 0; overflow: hidden; }
+  .admit .top { padding: 18px 20px 14px; background: var(--ink); color: var(--paper); position: relative; }
+  .admit .top .eyebrow { color: var(--hl); }
+  .admit .body { padding: 18px 20px 20px; }
+  .admit .perf::before, .admit .perf::after { background: var(--paper); }
+  .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kv div { border: 1.2px solid var(--omr-2); border-radius: 10px; padding: 8px 10px; }
+  .kv small { display: block; font: 600 10px var(--f-mono); color: var(--omr); letter-spacing: .1em; text-transform: uppercase; }
+  .kv b { display: block; font: 700 22px var(--f-mono); margin-top: 2px; overflow: hidden; }
+  .flipv { display: inline-block; animation: flipin .5s var(--ease-spring) backwards; }
+  @keyframes flipin { from { transform: translateY(-80%) rotateX(80deg); opacity: 0; } }
+  .roll { display: flex; gap: 3px; }
+  .roll span { width: 22px; height: 28px; display: grid; place-items: center; border: 1.3px solid var(--hl); color: var(--paper); font: 600 14px var(--f-mono); }
+  .barcode { display: flex; align-items: stretch; justify-content: space-between; gap: 0; height: 46px; margin-top: 14px; }
+  .barcode i { background: var(--ink); display: block; }
+  .tlist { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; min-height: 28px; }
+  .tlist .chip { font-size: 11.5px; padding: 3px 9px; }
+  .dmeter { display: flex; gap: 4px; margin-top: 6px; }
+  .dmeter i { flex: 1; height: 8px; border-radius: 99px; background: var(--paper-2); border: 1px solid var(--rule); transition: background var(--t-mid); }
+  .dmeter i.on { background: var(--omr); border-color: var(--omr); }
+
+  /* printing overlay */
+  .printer { position: fixed; inset: 0; z-index: 170; display: grid; place-items: center; background: rgba(20,18,14,.6); backdrop-filter: blur(5px); }
+  .slot { position: relative; width: min(360px, 90vw); }
+  .slot .mouth { height: 22px; border-radius: 12px; background: #000; border: 2px solid #444; box-shadow: 0 6px 0 #222; position: relative; z-index: 2; }
+  .slot .paper { margin: -8px 14px 0; background: var(--card); border: var(--bw) solid var(--ink); border-top: 0; border-radius: 0 0 14px 14px; padding: 24px 18px 18px; text-align: center; transform-origin: top; animation: printout 1.3s steps(14) both; overflow: hidden; }
+  @keyframes printout { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .slot .paper .stamp { animation-delay: 1.35s; }
+</style>
+</head>
+<body>
+<div class="app">
+  <x-rail active="practice"></x-rail>
+  <main class="main" x-data="builder()" x-init="init()">
+    <div class="wrap">
+      <header class="topbar rise">
+        <div class="grow">
+          <div class="eyebrow">Custom test builder</div>
+          <h1 style="margin-top:8px">Set your own <span class="scribble">paper<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 12 C 50 3, 90 18, 140 8 S 185 10, 197 6"/></svg></span>.</h1>
+        </div>
+        <div class="presets">
+          <button class="preset" @click="preset('weak')"><span class="ic" style="--bg:var(--red-soft)"><x-i n="target"></x-i></span><span><b>Weak topics</b><small>5 reddest tiles</small></span></button>
+          <button class="preset" @click="preset('quick')"><span class="ic" style="--bg:var(--hl-soft)"><x-i n="zap"></x-i></span><span><b>Quick 10</b><small>5 minutes, mixed</small></span></button>
+          <button class="preset" @click="preset('mock')"><span class="ic" style="--bg:var(--blue-soft)"><x-i n="layers"></x-i></span><span><b>Full mock</b><small>200 Q · real pattern</small></span></button>
+        </div>
+      </header>
+
+      <div class="bld">
+        <div>
+          <!-- 1. subjects + topics -->
+          <section class="card step timing rise" style="--i:1">
+            <div class="step-h"><span class="step-n">1</span><div><h3>Subjects &amp; topics</h3><p>Pick subjects, then narrow to topics. Leave topics empty to take all of them.</p></div></div>
+            <div class="subj">
+              <template x-for="s in subjects" :key="s.k">
+                <button class="sbtn" :class="{ on: sel[s.k] }" :style="`--c:${s.c}`" @click="toggleSubj(s.k)" :aria-pressed="!!sel[s.k]">
+                  <span class="bubble" :class="{ filled: sel[s.k] }"><x-i n="check" x-show="sel[s.k]"></x-i></span><span x-text="s.k"></span>
+                </button>
+              </template>
+            </div>
+            <div class="perf"></div>
+            <div class="row" style="margin-bottom:10px"><b class="small" style="flex:1">Topics <span class="muted" x-text="`· ${pickedTopics.length || 'all'} selected`"></span></b>
+              <button class="btn sm ghost" @click="topicsOn = {}" x-show="pickedTopics.length">Clear</button></div>
+            <div class="topics">
+              <template x-for="(t, n) in avail" :key="t.name">
+                <button class="tchip pop-in" :class="{ on: topicsOn[t.name] }" :style="`--i:${n}`" @click="topicsOn[t.name] = !topicsOn[t.name]">
+                  <span class="bubble xs" :class="{ filled: topicsOn[t.name] }"></span>
+                  <span x-text="t.name"></span><span class="m" :class="{ weak: t.m < .45 }" x-text="Math.round(t.m * 100) + '%'"></span>
+                </button>
+              </template>
+              <p class="small muted" x-show="!avail.length" style="padding:8px 0"><span class="hand" style="color:var(--omr)">← start by picking a subject</span></p>
+            </div>
+          </section>
+
+          <!-- 2. size & difficulty -->
+          <section class="card step timing rise" style="--i:2">
+            <div class="step-h"><span class="step-n">2</span><div><h3>Size &amp; difficulty</h3><p>Difficulty comes from how real students answered, not a guess.</p></div></div>
+            <div class="rng" :style="`--p:${(count - 5) / 195 * 100}%; --pn:${(count - 5) / 195 * 100}`">
+              <span class="val" x-text="`${count} questions`"></span>
+              <input type="range" min="5" max="200" step="5" x-model.number="count" aria-label="Number of questions">
+            </div>
+            <div class="ticks"><span>5</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+
+            <div class="row wrap-r" style="margin-top:22px; gap:22px">
+              <div><div class="tiny muted mono" style="margin-bottom:8px">DIFFICULTY</div>
+                <div class="seg" x-ref="seg">
+                  <span class="pill" :style="pillStyle"></span>
+                  <template x-for="d in ['Easy','Mixed','Hard']" :key="d"><button :class="{ on: diff === d }" @click="diff = d" x-text="d" :data-d="d"></button></template>
+                </div></div>
+              <div><div class="tiny muted mono" style="margin-bottom:8px">TIME PER QUESTION</div>
+                <div class="seg">
+                  <span class="pill" :style="pill2Style"></span>
+                  <template x-for="t in [30, 45, 60, 0]" :key="t"><button :class="{ on: sec === t }" @click="sec = t" x-text="t ? t + 's' : 'No timer'"></button></template>
+                </div></div>
+            </div>
+          </section>
+
+          <!-- 3. filters -->
+          <section class="card step timing rise" style="--i:3">
+            <div class="step-h"><span class="step-n">3</span><div><h3>Filters &amp; rules</h3><p>The good stuff. Most students never use these.</p></div></div>
+            <div class="grid g-2" style="gap:10px">
+              <template x-for="f in filters" :key="f.k">
+                <button class="tog" :class="{ on: flags[f.k] }" @click="flags[f.k] = !flags[f.k]; f.k === 'mistakes' && flags.mistakes && toast('Pulling 37 questions you got wrong', 'blue', 'retry')" role="switch" :aria-checked="!!flags[f.k]">
+                  <span class="sw"><i></i></span><span><b x-text="f.t"></b><small x-text="f.d"></small></span>
+                </button>
+              </template>
+            </div>
+          </section>
+        </div>
+
+        <!-- admit card -->
+        <aside class="admit-wrap rise" style="--i:2">
+          <div class="card admit">
+            <div class="top">
+              <div class="row"><div style="flex:1"><div class="eyebrow">Admit card</div><h3 style="margin-top:6px" x-text="title"></h3></div>
+                <div class="roll" aria-label="Roll number"><template x-for="(c, n) in roll" :key="n"><span x-text="c"></span></template></div></div>
+            </div>
+            <div class="body">
+              <div class="kv">
+                <div><small>Questions</small><b><template x-for="v in [count]" :key="v"><span class="flipv" x-text="v"></span></template></b></div>
+                <div><small>Time</small><b><template x-for="v in [timeLabel]" :key="v"><span class="flipv" x-text="v"></span></template></b></div>
+                <div><small>Full marks</small><b><template x-for="v in [count]" :key="v"><span class="flipv" x-text="v"></span></template></b></div>
+                <div><small>Negative</small><b><template x-for="v in [flags.neg ? '−0.5' : 'none']" :key="v"><span class="flipv" x-text="v" :style="flags.neg ? 'color:var(--red)' : ''"></span></template></b></div>
+              </div>
+              <div style="margin-top:14px"><small class="tiny mono muted">EST. DIFFICULTY · <span x-text="diff.toUpperCase()"></span></small>
+                <div class="dmeter"><template x-for="n in 5" :key="n"><i :class="{ on: n <= diffLevel }"></i></template></div></div>
+              <div style="margin-top:14px"><small class="tiny mono muted">SYLLABUS</small>
+                <div class="tlist">
+                  <template x-for="t in coverList" :key="t"><span class="chip pop-in" x-text="t"></span></template>
+                  <span class="small muted" x-show="!coverList.length">Nothing picked yet</span>
+                </div></div>
+              <div class="row wrap-r" style="margin-top:10px; gap:6px">
+                <template x-for="f in filters.filter(f => flags[f.k] && f.k !== 'neg')" :key="f.k"><span class="chip green pop-in" style="font-size:11px" x-text="'✓ ' + f.t"></span></template>
+              </div>
+              <div class="perf"></div>
+              <div class="barcode" aria-hidden="true"><template x-for="(w, n) in bars" :key="n"><i :style="`width:${w}px; margin-right:${n % 3 ? 2 : 1}px`"></i></template></div>
+              <div class="row" style="margin-top:6px"><span class="tiny mono muted" style="flex:1" x-text="`BBL-${roll.join('')}-${count}`"></span><span class="hand" style="color:var(--omr)">good luck!</span></div>
+              <button class="btn omr lg" style="width:100%; margin-top:16px" :disabled="!coverList.length" @click="start()"><x-i n="play"></x-i>Start test</button>
+              <p class="tiny muted" style="text-align:center; margin-top:8px" x-text="pool + ' matching questions in the bank'"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- printing admit card overlay -->
+    <div class="printer" x-show="printing" x-cloak x-transition.opacity>
+      <div class="slot">
+        <div class="mouth"></div>
+        <div class="paper">
+          <div class="eyebrow">Admit card</div>
+          <h2 style="margin:8px 0 4px" x-text="title"></h2>
+          <p class="small muted mono" x-text="`${count} Q · ${timeLabel} · roll ${roll.join('')}`"></p>
+          <div style="margin:18px 0 6px"><span class="stamp blue">Issued</span></div>
+          <p class="hand" style="color:var(--omr)">to the exam hall →</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function builder() {
+  const rnd = seeded(42);
+  return {
+    subjects: DATA.SUBJECTS, sel: { Math: true }, topicsOn: {}, count: 30, diff: "Mixed", sec: 45, printing: false,
+    flags: { mistakes: false, unseen: true, pyq: false, neg: true },
+    filters: [
+      { k: "mistakes", t: "Only my mistakes", d: "Questions you got wrong before" },
+      { k: "unseen", t: "Unseen only", d: "Skip anything you've already done" },
+      { k: "pyq", t: "Previous-year only", d: "Real papers, real patterns" },
+      { k: "neg", t: "Negative marking", d: "−0.5 per wrong answer, like the real exam" },
+    ],
+    roll: Array.from({ length: 6 }, () => String(Math.floor(rnd() * 10))),
+    bars: Array.from({ length: 46 }, () => 1 + Math.floor(rnd() * 4)),
+    pillStyle: "", pill2Style: "",
+    init() {
+      this.$watch("diff", () => this.movePills()); this.$watch("sec", () => this.movePills());
+      this.$nextTick(() => this.movePills());
+      addEventListener("resize", () => this.movePills());
+    },
+    movePills() {
+      const segs = this.$root.querySelectorAll(".seg");
+      const place = (seg, idx) => { const b = seg.querySelectorAll("button")[idx]; return b ? `left:${b.offsetLeft}px; width:${b.offsetWidth}px` : ""; };
+      this.pillStyle = place(segs[0], ["Easy", "Mixed", "Hard"].indexOf(this.diff));
+      this.pill2Style = place(segs[1], [30, 45, 60, 0].indexOf(this.sec));
+    },
+    get avail() { return DATA.TOPICS.filter((t) => this.sel[t.s]); },
+    get pickedTopics() { return this.avail.filter((t) => this.topicsOn[t.name]); },
+    get coverList() { const p = this.pickedTopics; return p.length ? p.map((t) => t.name) : this.subjects.filter((s) => this.sel[s.k]).map((s) => s.k + " (all)"); },
+    get title() { const s = this.subjects.filter((s) => this.sel[s.k]).map((s) => s.k); return s.length === 0 ? "Untitled paper" : s.length > 2 ? "Mixed paper" : s.join(" + ") + " test"; },
+    get timeLabel() { if (!this.sec) return "∞"; const m = Math.ceil(this.count * this.sec / 60); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`; },
+    get diffLevel() { return { Easy: 2, Mixed: 3, Hard: 5 }[this.diff]; },
+    get pool() { let n = (this.pickedTopics.length || this.avail.length) * 148; if (this.flags.unseen) n = Math.round(n * .62); if (this.flags.pyq) n = Math.round(n * .4); if (this.flags.mistakes) n = Math.min(n, 37); return n.toLocaleString(); },
+    toggleSubj(k) {
+      this.sel[k] = !this.sel[k];
+      if (!this.sel[k]) DATA.TOPICS.filter((t) => t.s === k).forEach((t) => delete this.topicsOn[t.name]);
+    },
+    preset(p) {
+      if (p === "weak") {
+        const weak = [...DATA.TOPICS].sort((a, b) => a.m - b.m).slice(0, 5);
+        this.sel = {}; this.topicsOn = {};
+        weak.forEach((t) => { this.sel[t.s] = true; this.topicsOn[t.name] = true; });
+        this.count = 25; this.diff = "Mixed"; this.flags.mistakes = false;
+        toast("Loaded your 5 weakest topics", "red", "target");
+      } else if (p === "quick") {
+        this.sel = {}; this.subjects.forEach((s) => (this.sel[s.k] = true)); this.topicsOn = {};
+        this.count = 10; this.sec = 30; this.diff = "Mixed";
+        toast("Quick 10: five minutes, every subject", "", "zap");
+      } else {
+        this.sel = {}; this.subjects.forEach((s) => (this.sel[s.k] = true)); this.topicsOn = {};
+        this.count = 200; this.sec = 30; this.diff = "Mixed"; this.flags.neg = true; this.flags.pyq = false;
+        toast("Full mock: 200 Q, real BCS mark split", "blue", "layers");
+      }
+    },
+    start() {
+      this.printing = true;
+      setTimeout(() => (location.href = "exam.html"), 2700);
+    },
+  };
+}
+</script>
+</body>
+</html>

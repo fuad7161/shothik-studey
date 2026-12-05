@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  /* ── exam top bar ─────────────────────────────────────────────────── */
+  .ex-top {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px clamp(12px, 2.5vw, 28px);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--bw) solid var(--ink);
+  }
+  .ex-top::after { /* timing marks along the sheet's top edge */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 5px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 12px, transparent 12px 38px); opacity: .8;
+  }
+  .ex-title { min-width: 0; flex: 1; }
+  .ex-title h1 { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ex-title .meta { font: 500 12px var(--f-mono); color: var(--ink-3); }
+  .exit { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); text-decoration: none; font: 800 18px var(--f-display); flex: none; transition: transform var(--t-mid) var(--ease-spring); }
+  .exit:hover { transform: rotate(-90deg); }
+
+  .timer {
+    display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px;
+    border: var(--bw) solid var(--ink); border-radius: 999px; background: var(--card);
+    box-shadow: 3px 3px 0 var(--shadow-c); transition: background var(--t-mid), border-color var(--t-mid);
+  }
+  .timer svg { width: 34px; height: 34px; }
+  .timer .t { font: 600 22px/1 var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .timer.warn { background: var(--red-soft); border-color: var(--red); }
+  .timer.warn .t { animation: pulse-red 1s infinite; }
+  .timer.crit svg { animation: wiggle .5s infinite; }
+  .combo { display: flex; align-items: center; gap: 6px; font: 700 15px var(--f-mono); color: var(--omr); }
+  .combo x-i svg { width: 20px; height: 20px; animation: flame 1s infinite; transform-origin: bottom; }
+
+  .save { display: flex; align-items: center; gap: 6px; font: 600 11.5px var(--f-mono); color: var(--ink-3); min-width: 92px; }
+  .save x-i svg { width: 16px; height: 16px; }
+  .save.saving x-i { animation: wiggle .4s infinite; color: var(--blue); }
+  .save.saved { color: var(--green); }
+  .save.offline { color: var(--red); }
+
+  /* ── body ────────────────────────────────────────────────────────── */
+  .ex-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; padding: 30px clamp(12px, 2.5vw, 28px) 120px; max-width: 1260px; margin: 0 auto; }
+  .sheet { padding: 26px 30px 22px 36px; --fs: 1; }
+  .q-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .qnum { position: relative; display: grid; place-items: center; width: 62px; height: 62px; flex: none; border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--paper); font: 700 26px var(--f-mono); }
+  .qnum small { position: absolute; top: 4px; left: 7px; font: 600 9px var(--f-mono); color: var(--omr); letter-spacing: .1em; }
+  .diff { display: inline-flex; gap: 3px; } .diff i { width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--ink); } .diff i.f { background: var(--ink); }
+  .stem { font: 600 calc(21px * var(--fs))/1.5 var(--f-ui); margin: 22px 0 22px; text-wrap: pretty; }
+  .stem.bn, .opt.bn .txt { font-family: "Hind Siliguri", var(--f-ui); }
+  .opts { display: grid; gap: 10px; }
+  .opts .opt { animation: rise 520ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 55ms + 60ms); }
+  .opts .opt.wrong { animation: shake .42s; }
+  .opt .txt { font-size: calc(16.5px * var(--fs)); }
+  .q-in { animation: q-in 460ms var(--ease-out) both; }
+  @keyframes q-in { from { opacity: 0; transform: translateX(var(--dx, 34px)) rotate(.5deg); } }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; padding-top: 18px; border-top: 2px dashed var(--rule); }
+  .actions .grow { flex: 1; }
+  .btn.marked { --bg: var(--hl); --fg: #1d1a15; }
+
+  .feedback { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: var(--bw) dashed var(--ink-3); background: var(--card-2); }
+  .feedback .expl { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+
+  /* ── OMR answer sheet palette ────────────────────────────────────── */
+  .omr-sheet { position: sticky; top: 92px; align-self: start; padding: 18px 16px 16px 22px; }
+  .roll { display: flex; gap: 3px; }
+  .roll span { width: 19px; height: 24px; display: grid; place-items: center; border: 1.3px solid var(--omr); font: 600 12px var(--f-mono); }
+  .omr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; margin: 14px 0 12px; }
+  .orow { position: relative; z-index: 0; display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 8px; transition: background var(--t-fast); }
+  .orow .n { width: 24px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: 600 12px var(--f-mono); color: var(--omr); }
+  .orow.seen .n { color: var(--red); font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }
+  .orow.cur { background: var(--blue-soft); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .orow.mk::before { content: ""; position: absolute; inset: 3px -3px; z-index: -1; border-radius: 4px; background: var(--hl); opacity: .6; transform: skewX(-10deg); transform-origin: left; animation: grow-x .35s var(--ease-out); }
+  .orow .bubble { cursor: pointer; padding: 0; background: none; }
+  .orow .bubble:hover { transform: scale(1.18); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1.2px solid var(--rule); border-radius: 10px; font-size: 12.5px; }
+  .stat b { font: 700 16px var(--f-mono); margin-left: auto; }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1.3px solid var(--omr); flex: none; }
+
+  /* mobile: palette becomes a bottom sheet */
+  .mbar { display: none; }
+  .sheet-scrim { display: none; }
+  @media (max-width: 900px) {
+    .ex-body { grid-template-columns: 1fr; padding: 18px 12px 130px; }
+    .sheet { padding: 20px 16px 18px 22px; }
+    .omr-sheet { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 130; max-height: 82dvh; overflow: auto; border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.3); transform: translateY(110%); transition: transform 520ms var(--ease-spring); }
+    .omr-sheet.open { transform: none; }
+    .sheet-scrim { display: block; position: fixed; inset: 0; z-index: 125; background: rgba(20,18,14,.4); }
+    .mbar { display: flex; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; gap: 8px; padding: 8px; background: var(--card); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow-c); }
+    .mbar .btn { flex: 1; }
+    .hide-sm { display: none !important; }
+    .timer .t { font-size: 18px; } .timer svg { width: 28px; height: 28px; }
+    .actions .desk { display: none; }
+  }
+
+  /* ── scanner overlay on submit ───────────────────────────────────── */
+  .scan { position: fixed; inset: 0; z-index: 170; display: grid; place-items: center; padding: 16px; background: rgba(20,18,14,.62); backdrop-filter: blur(5px); }
+  .scan-card { position: relative; overflow: hidden; width: min(430px, 100%); padding: 22px 22px 20px 30px; background: var(--card); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 #000; animation: rise 500ms var(--ease-out); }
+  .beam { position: absolute; left: 0; right: 0; top: -20%; height: 90px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgba(40, 210, 130, .18) 55%, rgba(40, 210, 130, .7) 94%, rgba(20, 160, 100, 1) 97%, transparent); z-index: 2;
+    animation: beam 1.25s cubic-bezier(.5,0,.5,1) infinite alternate; }
+  @keyframes beam { to { top: 100%; } }
+  .mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 18px; margin: 14px 0 16px; }
+  .mini .r { display: flex; align-items: center; gap: 4px; font: 600 10px var(--f-mono); color: var(--omr); }
+  .mini .r span { width: 18px; }
+  .steps { display: grid; gap: 7px; font-size: 14px; }
+  .steps div { display: flex; align-items: center; gap: 8px; opacity: .35; transition: opacity .3s; }
+  .steps div.done { opacity: 1; }
+  .steps div.done x-i { color: var(--green); animation: pop .4s var(--ease-spring); }
+  .steps x-i svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<div x-data="exam()" x-init="init()" @keydown.window="key($event)" :style="`--fs:${fs}`">
+
+  <!-- ── top bar ───────────────────────────────────────────────────── -->
+  <header class="ex-top">
+    <a class="exit" href="index.html" aria-label="Leave exam" data-tip="Leave (progress is saved)">×</a>
+    <div class="ex-title">
+      <h1 x-text="practice ? 'Practice · ' + topicLabel : E.title"></h1>
+      <div class="meta"><span x-text="qs.length"></span> Q · +<span x-text="E.pos"></span> / −<span x-text="E.neg"></span> <span class="hide-sm">· autosave on</span></div>
+    </div>
+
+    <template x-if="!practice">
+      <div class="timer" :class="{ warn: left <= 300, crit: left <= 60 }" role="timer" :aria-label="`Time left ${fmt(left)}`">
+        <svg viewBox="0 0 36 36" class="ring" style="--c: var(--omr)">
+          <circle class="track" cx="18" cy="18" r="15" stroke-width="4"/>
+          <circle cx="18" cy="18" r="15" stroke-width="4" fill="none" stroke="var(--omr)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" :stroke-dashoffset="100 - (left / (E.durationMin*60)) * 100" style="transition: stroke-dashoffset 1s linear"/>
+        </svg>
+        <span class="t" x-text="fmt(left)"></span>
+      </div>
+    </template>
+    <template x-if="practice">
+      <div class="combo" data-tip="Correct in a row"><x-i n="flame"></x-i><span x-text="combo"></span></div>
+    </template>
+
+    <div class="save hide-sm" :class="save" aria-live="polite">
+      <x-i :n="save === 'offline' ? 'offline' : save === 'saving' ? 'pen' : 'cloud'"></x-i>
+      <span x-text="save === 'saving' ? 'saving…' : save === 'offline' ? 'offline · kept' : 'saved'"></span>
+    </div>
+    <div class="row hide-sm" style="gap:4px">
+      <button class="btn sm icon ghost" @click="font(-1)" data-tip="Smaller text"><x-i n="minus"></x-i></button>
+      <x-i n="type" style="width:18px;opacity:.6"></x-i>
+      <button class="btn sm icon ghost" @click="font(1)" data-tip="Bigger text"><x-i n="plus"></x-i></button>
+      <button class="btn sm icon ghost" @click="Theme.toggle()" data-tip="Theme"><x-i n="moon"></x-i></button>
+      <button class="btn sm icon ghost" @click="help = true" data-tip="Shortcuts (?)"><x-i n="keyboard"></x-i></button>
+    </div>
+    <button class="btn omr" @click="confirm = true" x-show="!practice"><x-i n="send"></x-i><span class="hide-sm">Submit</span></button>
+    <a class="btn green" href="index.html" x-show="practice" x-cloak><x-i n="check"></x-i><span class="hide-sm">Done</span></a>
+  </header>
+
+  <main class="ex-body">
+    <!-- ── question sheet ──────────────────────────────────────────── -->
+    <section>
+      <template x-for="q in [qs[i]]" :key="q.id">
+        <article class="card sheet timing q-in" :style="`--dx:${dir * 34}px`" aria-live="polite">
+          <div class="q-head">
+            <div class="qnum"><small>Q</small><span x-text="String(i + 1).padStart(2, '0')"></span></div>
+            <div class="stack" style="gap:6px; flex:1; min-width:180px">
+              <div class="row wrap-r" style="gap:6px">
+                <span class="chip" x-text="q.s"></span>
+                <span class="chip dashed" x-text="q.tp"></span>
+                <span class="chip omr" x-show="q.src.startsWith('Prev')"><x-i n="sparkle"></x-i><span x-text="q.src"></span></span>
+              </div>
+              <div class="row tiny muted">Difficulty <span class="diff"><template x-for="d in 3"><i :class="{ f: d <= q.diff }"></i></template></span>
+                <span x-show="q.src.startsWith('Model')">· Model / practice</span></div>
+            </div>
+            <button class="btn sm" :class="{ marked: marked[q.id] }" @click="toggleMark()"><x-i n="flag"></x-i><span x-text="marked[q.id] ? 'Marked' : 'Mark'"></span></button>
+            <button class="btn sm icon" @click="bookmark()" data-tip="Bookmark"><x-i n="bookmark"></x-i></button>
+          </div>
+
+          <p class="stem" :class="q.lang" x-text="q.q"></p>
+
+          <div class="opts" role="radiogroup" :aria-label="`Options for question ${i + 1}`">
+            <template x-for="(o, k) in q.o" :key="k">
+              <button class="opt" role="radio" :class="optClass(q, k)" :aria-checked="ans[q.id] === k" :disabled="!!(practice && revealed[q.id])"
+                      :style="`--i:${k}`" @click="pick(k)" :data-lang="q.lang">
+                <span class="bubble lg" :class="bubbleClass(q, k)"><span x-text="L(q)[k]"></span></span>
+                <span class="txt" :class="q.lang" x-text="o"></span>
+                <template x-if="practice && revealed[q.id]">
+                  <span class="pct" x-text="q.d[k] + '%'"></span>
+                </template>
+                <template x-if="practice && revealed[q.id]">
+                  <span class="bar" :style="`width:${q.d[k]}%; color:${k === q.a ? 'var(--green)' : 'var(--ink-3)'}`"></span>
+                </template>
+              </button>
+            </template>
+          </div>
+
+          <!-- practice: instant feedback -->
+          <template x-if="practice && revealed[q.id]">
+            <div class="feedback rise">
+              <div class="row wrap-r">
+                <span class="stamp sm" :class="ans[q.id] === q.a ? '' : 'red'" x-text="ans[q.id] === q.a ? 'Correct' : 'Not quite'"></span>
+                <span class="hand" style="color:var(--omr)" x-text="ans[q.id] === q.a ? (spent[q.id] < q.t ? 'faster than average!' : 'nice, keep going') : 'correct answer: ' + L(q)[q.a]"></span>
+              </div>
+              <p class="expl" :class="q.lang === 'bn' ? 'bn' : ''" x-text="q.x"></p>
+              <p class="tiny muted mono" style="margin-top:8px">avg time <span x-text="q.t"></span>s · you <span x-text="spent[q.id] || 0"></span>s · <span x-text="q.d[q.a]"></span>% got it right</p>
+            </div>
+          </template>
+
+          <div class="actions">
+            <button class="btn" @click="prev()" :disabled="i === 0"><x-i n="left"></x-i><span class="desk">Prev</span></button>
+            <button class="btn ghost" @click="clear()" x-show="!practice && ans[q.id] !== undefined">Clear</button>
+            <span class="grow"></span>
+            <span class="tiny muted desk hide-sm"><kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>←</kbd><kbd>→</kbd> move · <kbd>M</kbd> mark</span>
+            <button class="btn primary" @click="next()" x-show="i < qs.length - 1">Save &amp; next <x-i n="right"></x-i></button>
+            <button class="btn omr" @click="confirm = true" x-show="i === qs.length - 1 && !practice">Finish <x-i n="send"></x-i></button>
+          </div>
+        </article>
+      </template>
+      <p class="tiny muted" style="margin:14px 4px">Demo: answers are kept in this browser (localStorage) and "autosaved" every 4 s. Reload the page; nothing is lost.</p>
+    </section>
+
+    <!-- ── OMR answer sheet ─────────────────────────────────────────── -->
+    <div class="sheet-scrim" x-show="sheetOpen" x-transition.opacity @click="sheetOpen = false" x-cloak></div>
+    <aside class="card omr-sheet timing" :class="{ open: sheetOpen }" aria-label="Answer sheet">
+      <div class="row">
+        <div class="grow" style="flex:1">
+          <div class="eyebrow">Answer sheet</div>
+          <div class="tiny muted" style="margin-top:4px">tap a number to jump · a bubble to answer</div>
+        </div>
+        <div class="roll" aria-label="Roll number"><template x-for="c in '240718'.split('')"><span x-text="c"></span></template></div>
+      </div>
+      <div class="omr-grid">
+        <template x-for="(q, n) in qs" :key="q.id">
+          <div class="orow" :class="{ cur: n === i, mk: marked[q.id], seen: visited[q.id] && ans[q.id] === undefined && n !== i }">
+            <button class="n" @click="go(n); sheetOpen = false" x-text="String(n + 1).padStart(2, '0')" :aria-label="`Go to question ${n + 1}`"></button>
+            <template x-for="(o, k) in q.o" :key="k">
+              <button class="bubble sm" :class="omrBubble(q, k)" @click="go(n); pick(k)" :aria-label="`Q${n + 1} option ${L(q)[k]}`"><span x-text="L(q)[k]"></span></button>
+            </template>
+          </div>
+        </template>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="swatch" style="background:var(--graphite);border-color:var(--graphite)"></span>Answered<b x-text="count.answered"></b></div>
+        <div class="stat"><span class="swatch" style="background:var(--hl);border-color:var(--ink)"></span>Marked<b x-text="count.marked"></b></div>
+        <div class="stat"><span class="swatch" style="border-color:var(--red);border-width:2px"></span>Skipped<b x-text="count.skipped"></b></div>
+        <div class="stat"><span class="swatch"></span>Not seen<b x-text="count.unseen"></b></div>
+      </div>
+      <div class="meter" style="margin-top:14px"><i :style="`--v:${count.answered / qs.length * 100}%; --c: var(--blue); animation:none; transition: width .5s var(--ease-out)`"></i></div>
+    </aside>
+  </main>
+
+  <!-- mobile bottom bar -->
+  <nav class="mbar">
+    <button class="btn" @click="prev()" :disabled="i === 0"><x-i n="left"></x-i></button>
+    <button class="btn hl" @click="sheetOpen = true"><x-i n="grid"></x-i><span x-text="`${count.answered}/${qs.length}`"></span></button>
+    <button class="btn primary" @click="i < qs.length - 1 ? next() : (practice ? location.href = 'index.html' : confirm = true)"><x-i :n="i < qs.length - 1 ? 'right' : 'send'"></x-i></button>
+  </nav>
+
+  <!-- ── submit confirmation ───────────────────────────────────────── -->
+  <div class="scrim" x-show="confirm" x-cloak @click.self="confirm = false"
+       x-transition:enter="fade-enter" x-transition:enter-start="fade-from" x-transition:leave="fade-enter" x-transition:leave-end="fade-from">
+    <div class="slip" x-show="confirm" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" x-transition:leave="slip-leave" x-transition:leave-end="slip-to" role="dialog" aria-modal="true" aria-labelledby="sub-h">
+      <div class="eyebrow">Hand in your sheet?</div>
+      <h2 id="sub-h" style="margin:8px 0 16px">You answered <span class="hl-mark" x-text="`${count.answered} of ${qs.length}`"></span></h2>
+      <div class="stats" style="margin-bottom:14px">
+        <div class="stat">Answered<b x-text="count.answered"></b></div>
+        <div class="stat">Marked<b x-text="count.marked"></b></div>
+        <div class="stat">Skipped<b x-text="count.skipped"></b></div>
+        <div class="stat">Time left<b x-text="fmt(left)"></b></div>
+      </div>
+      <div class="note" x-show="count.marked > 0" style="margin:18px 6px 6px">
+        <b x-text="count.marked"></b> question(s) still marked for review. <span class="hand">worth a second look?</span>
+      </div>
+      <p class="small muted" style="margin-top:14px">Negative marking is −<span x-text="E.neg"></span> per wrong answer. If you're truly guessing, a blank costs nothing.</p>
+      <div class="row" style="margin-top:20px; justify-content:flex-end">
+        <button class="btn" @click="confirm = false">Keep going</button>
+        <button class="btn omr" @click="submit()"><x-i n="send"></x-i>Submit sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── scanning overlay ──────────────────────────────────────────── -->
+  <div class="scan" x-show="scanning" x-cloak x-transition.opacity>
+    <div class="scan-card timing">
+      <div class="beam"></div>
+      <div class="eyebrow">Scanning answer sheet</div>
+      <div class="mini">
+        <template x-for="(q, n) in qs" :key="q.id">
+          <div class="r"><span x-text="String(n + 1).padStart(2, '0')"></span>
+            <template x-for="(o, k) in q.o" :key="k"><i class="bubble xs pop-in" :class="{ filled: ans[q.id] === k }" :style="`--i:${n}`"></i></template>
+          </div>
+        </template>
+      </div>
+      <div class="steps">
+        <div :class="{ done: step >= 1 }"><x-i n="check"></x-i><span>Answers locked: <b x-text="count.answered"></b> filled</span></div>
+        <div :class="{ done: step >= 2 }"><x-i n="check"></x-i><span>Scoring with −<span x-text="E.neg"></span> negative marking</span></div>
+        <div :class="{ done: step >= 3 }"><x-i n="check"></x-i><span>Ranking you among <span x-text="E.participants.toLocaleString()"></span> students</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── shortcuts help ────────────────────────────────────────────── -->
+  <div class="scrim" x-show="help" x-cloak @click.self="help = false" x-transition.opacity>
+    <div class="slip" x-show="help" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" role="dialog" aria-modal="true">
+      <h2 style="margin-bottom:14px">Keyboard</h2>
+      <div class="list small">
+        <div><span style="flex:1">Choose option</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd></div>
+        <div><span style="flex:1">Previous / next</span><kbd>←</kbd><kbd>→</kbd></div>
+        <div><span style="flex:1">Mark for review</span><kbd>M</kbd></div>
+        <div><span style="flex:1">Clear answer</span><kbd>X</kbd></div>
+        <div><span style="flex:1">Answer sheet (mobile)</span><kbd>S</kbd></div>
+        <div><span style="flex:1">This help</span><kbd>?</kbd></div>
+      </div>
+      <div class="row" style="margin-top:18px; justify-content:space-between">
+        <button class="btn sm ghost" @click="reset()"><x-i n="retry"></x-i>Restart demo attempt</button>
+        <a class="btn sm" :href="practice ? 'exam.html' : 'exam.html?mode=practice'" x-text="practice ? 'Switch to mock mode' : 'Try practice mode'"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function exam() {
+  const E = DATA.EXAM;
+  const practice = new URLSearchParams(location.search).get("mode") === "practice";
+  const KEY = `bubbl:attempt:${E.id}${practice ? ":practice" : ""}`;
+  return {
+    E, practice, qs: DATA.Q,
+    i: 0, dir: 1, ans: {}, first: {}, marked: {}, visited: {}, spent: {}, changes: {}, revealed: {}, combo: 0,
+    deadline: 0, now: Date.now(), fs: 1, save: "saved", dirty: false, seq: 0,
+    sheetOpen: false, confirm: false, scanning: false, help: false, step: 0,
+    topicLabel: "Mixed topics",
+
+    init() {
+      const s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s) {
+        Object.assign(this, { ans: s.ans, first: s.first || {}, marked: s.marked, visited: s.visited, spent: s.spent, changes: s.changes, revealed: s.revealed || {}, i: s.i || 0, deadline: s.deadline, fs: s.fs || 1 });
+        const n = Object.keys(this.ans).length;
+        if (n) setTimeout(() => toast(`Welcome back: ${n} answers restored`, "blue", "retry"), 400);
+      }
+      if (!this.deadline || this.deadline < Date.now()) this.deadline = Date.now() + E.durationMin * 60 * 1000;
+      this.visited[this.qs[this.i].id] = true;
+
+      // 1 s tick: countdown + per-question time (paused while the tab is hidden)
+      setInterval(() => {
+        this.now = Date.now();
+        if (!document.hidden && !this.scanning) { const id = this.qs[this.i].id; this.spent[id] = (this.spent[id] || 0) + 1; }
+        if (!this.practice && this.left <= 0 && !this.scanning) { toast("Time's up: submitting your sheet", "red", "clock"); this.submit(); }
+        if (this.left === 300 && !this.practice) toast("5 minutes left", "red", "clock");
+      }, 1000);
+      // batched autosave every 4 s (real app: POST /attempts/{id}/answers with seq)
+      setInterval(() => this.flush(), 4000);
+      addEventListener("offline", () => { this.save = "offline"; toast("You're offline. Answers stay on this device", "red", "offline"); });
+      addEventListener("online", () => { toast("Back online: syncing", "green", "cloud"); this.dirty = true; this.flush(); });
+      document.addEventListener("visibilitychange", () => document.hidden && this.persist());
+    },
+
+    get left() { return Math.max(0, Math.round((this.deadline - this.now) / 1000)); },
+    get count() {
+      const answered = this.qs.filter((q) => this.ans[q.id] !== undefined).length;
+      const marked = this.qs.filter((q) => this.marked[q.id]).length;
+      const seen = this.qs.filter((q) => this.visited[q.id]).length;
+      const cur = this.qs[this.i].id;
+      const skipped = this.qs.filter((q) => this.visited[q.id] && this.ans[q.id] === undefined && q.id !== cur).length;
+      return { answered, marked, skipped, unseen: this.qs.length - seen };
+    },
+    L(q) { return DATA.LETTERS[q.lang]; },
+    fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; },
+
+    optClass(q, k) {
+      const sel = this.ans[q.id] === k;
+      if (this.practice && this.revealed[q.id]) return { right: k === q.a, wrong: sel && k !== q.a, sel, bn: q.lang === "bn" };
+      return { sel, bn: q.lang === "bn" };
+    },
+    bubbleClass(q, k) {
+      const sel = this.ans[q.id] === k;
+      if (this.practice && this.revealed[q.id]) return { filled: sel || k === q.a, "is-green": k === q.a, "is-red": sel && k !== q.a };
+      return { filled: sel };
+    },
+    omrBubble(q, k) {
+      if (this.practice && this.revealed[q.id]) return { filled: this.ans[q.id] === k, "is-green": k === q.a && this.ans[q.id] === k, "is-red": this.ans[q.id] === k && k !== q.a };
+      return { filled: this.ans[q.id] === k };
+    },
+
+    pick(k) {
+      const q = this.qs[this.i];
+      if (this.practice && this.revealed[q.id]) return;
+      const prev = this.ans[q.id];
+      if (prev === k) return;
+      if (prev !== undefined) this.changes[q.id] = (this.changes[q.id] || 0) + 1;
+      else this.first[q.id] = k;
+      this.ans[q.id] = k;
+      this.markDirty();
+      if (this.practice) {
+        this.revealed[q.id] = true;
+        if (k === q.a) { this.combo++; if (this.combo % 5 === 0) { confetti(30); toast(`${this.combo} in a row!`, "green", "flame"); } }
+        else this.combo = 0;
+      }
+    },
+    clear() { const q = this.qs[this.i]; delete this.ans[q.id]; this.ans = { ...this.ans }; this.markDirty(); },
+    toggleMark() {
+      const id = this.qs[this.i].id;
+      this.marked[id] = !this.marked[id];
+      if (this.marked[id]) toast("Marked for review", "", "flag", 1400);
+      this.markDirty();
+    },
+    bookmark() { toast("Saved to bookmarks", "blue", "bookmark", 1600); },
+    go(n) {
+      if (n < 0 || n >= this.qs.length || n === this.i) return;
+      this.dir = n > this.i ? 1 : -1; this.i = n;
+      this.visited[this.qs[n].id] = true; this.persist();
+    },
+    next() { this.go(this.i + 1); },
+    prev() { this.go(this.i - 1); },
+    font(d) { this.fs = Math.min(1.4, Math.max(.85, +(this.fs + d * .1).toFixed(2))); this.persist(); },
+
+    markDirty() { this.dirty = true; this.seq++; this.persist(); },
+    persist() {
+      const { ans, first, marked, visited, spent, changes, revealed, i, deadline, fs } = this;
+      localStorage.setItem(KEY, JSON.stringify({ ans, first, marked, visited, spent, changes, revealed, i, deadline, fs }));
+    },
+    flush() {
+      if (!this.dirty) return;
+      if (!navigator.onLine) { this.save = "offline"; return; }
+      this.save = "saving";
+      setTimeout(() => { this.save = "saved"; this.dirty = false; }, 650);
+    },
+
+    key(e) {
+      if (this.confirm || this.scanning || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (this.help) { if (e.key === "Escape" || e.key === "?") this.help = false; return; }
+      const k = e.key.toLowerCase();
+      const map = { 1: 0, 2: 1, 3: 2, 4: 3, a: 0, b: 1, c: 2, d: 3 };
+      if (k in map) { this.pick(map[k]); return; }
+      if (k === "x" || k === "backspace") this.clear();
+      else if (k === "arrowright" || k === "enter") this.next();
+      else if (k === "arrowleft") this.prev();
+      else if (k === "m") this.toggleMark();
+      else if (k === "s") this.sheetOpen = !this.sheetOpen;
+      else if (k === "?") this.help = true;
+      else if (k === "escape") this.sheetOpen = false;
+    },
+
+    submit() {
+      if (this.scanning) return;
+      this.confirm = false; this.scanning = true; this.persist();
+      const result = { examId: E.id, ans: this.ans, first: this.first, spent: this.spent, changes: this.changes, marked: this.marked, at: Date.now() };
+      localStorage.setItem("bubbl:lastAttempt", JSON.stringify(result));
+      [700, 1400, 2100].forEach((t, n) => setTimeout(() => (this.step = n + 1), t));
+      setTimeout(() => { localStorage.removeItem(KEY); location.href = "report.html?fresh=1"; }, 2900);
+    },
+    reset() { localStorage.removeItem(KEY); location.reload(); },
+  };
+}
+</script>
+</body>
+</html>

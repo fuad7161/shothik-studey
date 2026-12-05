@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · bubbl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<style>
+  .auth { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100dvh; }
+  @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } }
+
+  /* brand panel */
+  .brand { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); padding: 40px clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 28px; }
+  [data-theme="dark"] .brand { background: #0b0a08; border-right: var(--bw) solid var(--rule); }
+  .brand::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; width: 7px; background: repeating-linear-gradient(to bottom, var(--paper) 0 5px, transparent 5px 22px); opacity: .5; }
+  .brand .logo-b { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 22px var(--f-display); position: relative; }
+  .brand .logo-b i { position: absolute; right: 6px; bottom: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--omr); }
+  .brand h1 { font-size: clamp(34px, 4.4vw, 58px); max-width: 12ch; color: var(--paper); }
+  .brand .tag { color: color-mix(in srgb, var(--paper) 70%, transparent); font-size: 16px; max-width: 42ch; }
+  .trust { display: grid; gap: 12px; margin-top: auto; }
+  .trust div { display: flex; align-items: center; gap: 12px; font-size: 14.5px; }
+  .trust .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--paper) 12%, transparent); flex: none; }
+  .trust .ic svg { width: 18px; height: 18px; color: var(--hl); }
+
+  /* the animated OMR sheet illustration */
+  .omr-art { position: relative; align-self: center; width: min(400px, 100%); padding: 22px 22px 18px 34px; background: #fbf6ea; color: #1d1a15; border-radius: 6px; transform: rotate(-3deg); box-shadow: 14px 18px 0 rgba(0,0,0,.35); --graphite: #2a2723; --card: #fbf6ea; --omr: #e2553b; }
+  .omr-art::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: 16px; width: 8px; background: repeating-linear-gradient(to bottom, #1d1a15 0 5px, transparent 5px 18px); }
+  .omr-art .hd { display: flex; justify-content: space-between; align-items: center; font: 600 10px var(--f-mono); letter-spacing: .14em; color: #e2553b; margin-bottom: 12px; }
+  .omr-art .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+  .omr-art .r { display: flex; align-items: center; gap: 5px; font: 600 11px var(--f-mono); color: #e2553b; }
+  .omr-art .r > span:first-child { width: 20px; }
+  .omr-art .bubble { --s: 22px; font-size: 9.5px; }
+  .omr-art .pencil { position: absolute; width: 120px; height: 14px; right: -30px; bottom: 28px; transform: rotate(-35deg); background: linear-gradient(90deg, #2a2723 0 10px, #e9c46a 10px 92%, #f4a4a4 92%); border-radius: 2px 6px 6px 2px; clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); animation: float 2.4s ease-in-out infinite; }
+
+  /* form side */
+  .side { display: grid; place-items: center; padding: 40px 20px 60px; position: relative; }
+  .panel { width: min(460px, 100%); }
+  .stepper { display: flex; align-items: center; gap: 0; margin-bottom: 28px; }
+  .stepper .bubble { --s: 30px; font-size: 12px; }
+  .stepper .ln { flex: 1; height: 2px; background: var(--rule); position: relative; overflow: hidden; }
+  .stepper .ln i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+  .stepper .ln i.on { transform: scaleX(1); }
+  .theme-t { position: absolute; top: 18px; right: 18px; }
+
+  .phone { position: relative; display: flex; align-items: center; gap: 8px; padding: 12px; border: var(--bw) solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 4px 4px 0 var(--shadow-c); cursor: text; }
+  .phone .cc { font: 700 16px var(--f-mono); padding: 8px 10px; border-radius: 10px; background: var(--paper-2); }
+  .phone .digits { display: flex; gap: 4px; flex: 1; min-width: 0; }
+  .phone .dg { flex: 1; min-width: 0; max-width: 30px; height: 40px; display: grid; place-items: center; border: 1.3px solid var(--omr); border-radius: 6px; font: 600 18px var(--f-mono); transition: transform var(--t-mid) var(--ease-spring), background var(--t-fast); }
+  .phone .dg.f { background: var(--paper-2); animation: pop .3s var(--ease-spring); }
+  .phone .dg.c { border-width: 2px; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  .phone .dg.gap { margin-left: 6px; }
+  .phone input { position: absolute; inset: 0; opacity: 0; font-size: 16px; cursor: text; }
+  .phone.err, .otp.err { animation: shake .45s; }
+
+  .otp { display: flex; gap: 8px; justify-content: space-between; }
+  .otp input { width: 100%; max-width: 60px; aspect-ratio: 5 / 6; text-align: center; font: 700 26px var(--f-mono); color: var(--ink); background: var(--card); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow-c); transition: transform var(--t-mid) var(--ease-spring), background var(--t-fast), border-color var(--t-fast); }
+  .otp input:focus { outline: none; transform: translateY(-3px); border-color: var(--blue); box-shadow: 3px 6px 0 var(--blue); }
+  .otp input.f { background: var(--hl-soft); }
+  .otp.ok input { border-color: var(--green); background: var(--green-soft); }
+  .otp.bad input { border-color: var(--red); background: var(--red-soft); }
+
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font: 600 11px var(--f-mono); letter-spacing: .12em; margin: 22px 0; }
+  .or::before, .or::after { content: ""; flex: 1; height: 0; border-top: 2px dashed var(--rule); }
+  .g-logo { width: 18px; height: 18px; }
+
+  .exams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .exam-c { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1.3px solid var(--rule); border-radius: 14px; background: var(--card); cursor: pointer; text-align: left; transition: transform var(--t-mid) var(--ease-spring), border-color var(--t-fast), box-shadow var(--t-mid); }
+  .exam-c:hover { border-color: var(--ink); transform: translateY(-2px) rotate(-.6deg); }
+  .exam-c.on { border-color: var(--ink); box-shadow: 3px 3px 0 var(--shadow-c); background: var(--hl-soft); }
+  .exam-c b { display: block; font-size: 14px; } .exam-c small { font-size: 11.5px; color: var(--ink-3); }
+  .inp { width: 100%; padding: 12px 14px; border: var(--bw) solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 15px var(--f-mono); }
+  .inp:focus { outline: none; box-shadow: 3px 3px 0 var(--shadow-c); }
+  .rng input { width: 100%; accent-color: var(--omr); }
+  .lab { font: 600 10.5px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 8px; display: block; }
+
+  .stp-enter { transition: transform 560ms var(--ease-spring), opacity 300ms ease; }
+  .stp-from { transform: translateX(60px) rotate(1.5deg); opacity: 0; }
+  .stp-leave { transition: transform 220ms ease-in, opacity 200ms ease-in; position: absolute; }
+  .stp-to { transform: translateX(-50px); opacity: 0; }
+
+  @media (max-width: 900px) {
+    .brand { padding: 22px 20px 26px; gap: 14px; }
+    .brand h1 { font-size: 30px; max-width: none; }
+    .brand .omr-art, .brand .trust, .brand::after { display: none; }
+    .side { place-items: start center; padding-top: 28px; }
+    .theme-t { top: 22px; right: 14px; position: absolute; }
+    .stepper { margin-right: 46px; }
+  }
+</style>
+</head>
+<body>
+<div class="auth" x-data="auth()" x-init="init()">
+  <!-- brand -->
+  <section class="brand">
+    <div class="row"><span class="logo-b">b<i></i></span><b style="font: 800 22px var(--f-display)">bubbl.</b></div>
+    <div class="rise">
+      <h1>Fill the right bubble, <span class="hand" style="color:var(--hl); font-size:1.05em">every time.</span></h1>
+      <p class="tag" style="margin-top:14px">Govt job prep for BCS, Bank, Primary and NTRCA. Real previous-year papers, live mock tests, and analytics that tell you exactly what to fix.</p>
+    </div>
+    <div class="omr-art rise" style="--i:2" aria-hidden="true">
+      <div class="hd"><span>ANSWER SHEET · SET A</span><span>ROLL 240718</span></div>
+      <div class="cols">
+        <template x-for="(row, n) in sheet" :key="n">
+          <div class="r"><span x-text="String(n + 1).padStart(2, '0')"></span>
+            <template x-for="k in [0, 1, 2, 3]" :key="k"><span class="bubble" :class="{ filled: row === k }" x-text="'ABCD'[k]"></span></template>
+          </div>
+        </template>
+      </div>
+      <div class="pencil"></div>
+    </div>
+    <div class="trust">
+      <div class="rise" style="--i:3"><span class="ic"><x-i n="check"></x-i></span><span><b>Verified answer keys</b>: every key is checked by two people</span></div>
+      <div class="rise" style="--i:4"><span class="ic"><x-i n="sparkle"></x-i></span><span><b>Previous-year questions</b>, tagged by exam and year</span></div>
+      <div class="rise" style="--i:5"><span class="ic"><x-i n="zap"></x-i></span><span><b>Works on slow 3G</b>, and your answers survive a dead battery</span></div>
+    </div>
+  </section>
+
+  <!-- form side -->
+  <section class="side">
+    <button class="btn sm icon ghost theme-t" onclick="Theme.toggle()" data-tip="Theme"><x-i n="moon"></x-i></button>
+    <div class="panel">
+      <div class="stepper" aria-hidden="true">
+        <span class="bubble" :class="{ filled: step >= 1, 'is-green': step > 1 }">1</span><span class="ln"><i :class="{ on: step > 1 }"></i></span>
+        <span class="bubble" :class="{ filled: step >= 2, 'is-green': step > 2 }">2</span><span class="ln"><i :class="{ on: step > 2 }"></i></span>
+        <span class="bubble" :class="{ filled: step >= 3 }">3</span>
+      </div>
+
+      <div style="position:relative">
+        <!-- step 1: phone -->
+        <div x-show="step === 1" x-transition:enter="stp-enter" x-transition:enter-start="stp-from" x-transition:leave="stp-leave" x-transition:leave-end="stp-to">
+          <div class="eyebrow">Sign in or sign up</div>
+          <h2 style="font-size:32px; margin:8px 0 6px">What's your number?</h2>
+          <p class="muted small" style="margin-bottom:22px">We'll text you a 6-digit code. No passwords to forget.</p>
+          <label class="phone" :class="{ err: phoneErr }" @animationend="phoneErr = false">
+            <span class="cc">+880</span>
+            <span class="digits">
+              <template x-for="n in 10" :key="n"><span class="dg" :class="{ f: phone[n - 1], c: focus && phone.length === n - 1, gap: n === 5 }" x-text="phone[n - 1] || ''"></span></template>
+            </span>
+            <input x-ref="ph" inputmode="numeric" autocomplete="tel-national" aria-label="Phone number" maxlength="11" :value="phone"
+                   @input="phone = $event.target.value.replace(/\D/g, '').replace(/^0/, '').slice(0, 10); $event.target.value = phone"
+                   @focus="focus = true" @blur="focus = false" @keydown.enter="sendOtp()">
+          </label>
+          <p class="tiny muted" style="margin-top:10px">e.g. 1712 345678 · Grameenphone, Robi, Banglalink, Teletalk</p>
+          <button class="btn primary lg" style="width:100%; margin-top:20px" @click="sendOtp()" :disabled="!!sending">
+            <template x-if="!sending"><span class="row" style="gap:8px"><x-i n="send"></x-i>Send OTP</span></template>
+            <template x-if="sending"><span class="row" style="gap:10px"><span class="spin"></span>Sending code…</span></template>
+          </button>
+          <div class="or">OR</div>
+          <button class="btn lg" style="width:100%" @click="google()">
+            <svg class="g-logo" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Continue with Google
+          </button>
+          <p class="tiny muted" style="text-align:center; margin-top:18px">By continuing you agree to the Terms &amp; Privacy Policy.</p>
+        </div>
+
+        <!-- step 2: OTP -->
+        <div x-show="step === 2" x-cloak x-transition:enter="stp-enter" x-transition:enter-start="stp-from" x-transition:leave="stp-leave" x-transition:leave-end="stp-to">
+          <div class="eyebrow">Check your SMS</div>
+          <h2 style="font-size:32px; margin:8px 0 6px">Enter the code</h2>
+          <p class="muted small" style="margin-bottom:22px">Sent to <b class="mono" x-text="'+880 ' + phone.slice(0, 4) + ' ' + phone.slice(4)"></b> · <button class="btn ghost sm" style="padding:2px 6px; min-height:0" @click="step = 1">change</button></p>
+          <div class="otp" :class="{ err: otpErr, ok: verified, bad: otpBad }" @animationend="otpErr = false" @paste.prevent="paste($event)">
+            <template x-for="(d, n) in otp" :key="n">
+              <input inputmode="numeric" maxlength="1" :aria-label="`Digit ${n + 1}`" :class="{ f: otp[n] }" :value="otp[n]" :data-otp="n"
+                     @input="type(n, $event)" @keydown.backspace="back(n, $event)" @keydown.left="move(n - 1)" @keydown.right="move(n + 1)">
+            </template>
+          </div>
+          <div class="row" style="margin-top:14px; justify-content:space-between">
+            <span class="small muted" x-show="resend > 0">Resend in <b class="mono" x-text="`0:${String(resend).padStart(2, '0')}`"></b></span>
+            <button class="btn sm ghost" x-show="resend === 0" @click="resend = 30; toast('New code sent', 'blue', 'send')"><x-i n="retry"></x-i>Resend code</button>
+            <span class="tiny muted">demo: any 6 digits · <span class="mono">000000</span> fails</span>
+          </div>
+          <div style="text-align:center; height:70px; margin-top:16px">
+            <span class="stamp" x-show="verified" x-cloak style="font-size:30px">Verified</span>
+          </div>
+          <button class="btn primary lg" style="width:100%" @click="verify()" :disabled="!!(otp.join('').length < 6 || checking || verified)">
+            <template x-if="!checking"><span>Verify &amp; continue</span></template>
+            <template x-if="checking"><span class="row" style="gap:10px"><span class="spin"></span>Checking…</span></template>
+          </button>
+        </div>
+
+        <!-- step 3: onboarding -->
+        <div x-show="step === 3" x-cloak x-transition:enter="stp-enter" x-transition:enter-start="stp-from">
+          <div class="eyebrow">Almost there</div>
+          <h2 style="font-size:32px; margin:8px 0 6px">What are you preparing for?</h2>
+          <p class="muted small">Pick one or more. Your dashboard, mocks and readiness score follow this.</p>
+          <span class="lab">Target exam</span>
+          <div class="exams">
+            <template x-for="(e, n) in exams" :key="e.k">
+              <button class="exam-c pop-in" :class="{ on: picked[e.k] }" :style="`--i:${n}`" @click="picked[e.k] = !picked[e.k]" :aria-pressed="!!picked[e.k]">
+                <span class="bubble" :class="{ filled: picked[e.k], 'is-blue': picked[e.k] }"><x-i n="check" x-show="picked[e.k]"></x-i></span>
+                <span><b x-text="e.k"></b><small x-text="e.d"></small></span>
+              </button>
+            </template>
+          </div>
+          <div class="grid g-2" style="gap:14px">
+            <div><span class="lab">Exam date (approx.)</span><input type="date" class="inp" x-model="date"></div>
+            <div><span class="lab">Daily goal · <b style="color:var(--ink)" x-text="goal + ' Q'"></b></span>
+              <div class="rng" style="padding-top:10px"><input type="range" min="20" max="300" step="10" x-model.number="goal" aria-label="Daily goal"></div>
+              <div class="tiny muted" x-text="goal < 80 ? 'Easy pace' : goal < 180 ? 'Serious' : 'Beast mode 🔥'"></div></div>
+          </div>
+          <p class="hand" style="color:var(--omr); margin-top:18px; transform:rotate(-2deg)" x-show="daysLeft > 0" x-text="`${daysLeft} days · ${(daysLeft * goal).toLocaleString()} questions if you keep it up`"></p>
+          <button class="btn omr lg" style="width:100%; margin-top:16px" :disabled="!Object.values(picked).some(Boolean)" @click="finish()"><x-i n="zap"></x-i>Let's go</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+function auth() {
+  return {
+    step: 1, phone: "", focus: false, phoneErr: false, sending: false,
+    otp: ["", "", "", "", "", ""], otpErr: false, otpBad: false, checking: false, verified: false, resend: 30,
+    exams: [
+      { k: "BCS", d: "Civil service · prelim" }, { k: "Bank", d: "Officer / SO / cash" },
+      { k: "Primary Teacher", d: "Asst. teacher" }, { k: "NTRCA", d: "Teacher registration" },
+      { k: "Railway", d: "Govt. railway jobs" }, { k: "Police / Defence", d: "SI, ASI, cadets" },
+    ],
+    picked: { BCS: true }, date: "2027-05-14", goal: 100,
+    sheet: Array(12).fill(null),
+    get daysLeft() { return Math.max(0, Math.ceil((new Date(this.date) - new Date()) / 864e5)); },
+    init() {
+      setTimeout(() => this.$refs.ph?.focus(), 400);
+      // the sheet fills itself, row by row, then starts over
+      let r = 0;
+      setInterval(() => {
+        if (r < this.sheet.length) { this.sheet[r] = Math.floor(Math.random() * 4); r++; }
+        else if (r++ > this.sheet.length + 3) { this.sheet = Array(12).fill(null); r = 0; }
+      }, 420);
+      setInterval(() => { if (this.step === 2 && this.resend > 0) this.resend--; }, 1000);
+    },
+    sendOtp() {
+      if (this.phone.length !== 10 || this.phone[0] !== "1") { this.phoneErr = true; toast("Enter a valid 10-digit mobile number", "red", "alert"); return; }
+      this.sending = true;
+      setTimeout(() => { this.sending = false; this.step = 2; this.resend = 30; toast("Code sent by SMS", "green", "send"); setTimeout(() => this.move(0), 350); }, 1200);
+    },
+    google() { toast("Google sign-in (demo)", "blue", "check"); setTimeout(() => (this.step = 3), 700); },
+    move(n) { const el = document.querySelector(`[data-otp="${Math.max(0, Math.min(5, n))}"]`); el?.focus(); el?.select(); },
+    type(n, e) {
+      const v = e.target.value.replace(/\D/g, "");
+      if (v.length > 1) { this.fill(v); return; }
+      this.otp[n] = v; e.target.value = v; this.otpBad = false;
+      if (v && n < 5) this.move(n + 1);
+      if (this.otp.join("").length === 6) this.verify();
+    },
+    back(n, e) { if (!this.otp[n] && n > 0) { e.preventDefault(); this.otp[n - 1] = ""; this.move(n - 1); } },
+    paste(e) { this.fill((e.clipboardData.getData("text") || "").replace(/\D/g, "")); },
+    fill(v) { v.slice(0, 6).split("").forEach((c, i) => (this.otp[i] = c)); this.move(Math.min(5, v.length)); if (this.otp.join("").length === 6) this.verify(); },
+    verify() {
+      if (this.checking || this.verified) return;
+      this.checking = true;
+      setTimeout(() => {
+        this.checking = false;
+        if (this.otp.join("") === "000000") {
+          this.otpErr = true; this.otpBad = true; toast("That code didn't match. Try again", "red", "x");
+          this.otp = ["", "", "", "", "", ""]; setTimeout(() => this.move(0), 100); return;
+        }
+        this.verified = true;
+        setTimeout(() => (this.step = 3), 1100);
+      }, 800);
+    },
+    finish() {
+      localStorage.setItem("bubbl:onboard", JSON.stringify({ exams: Object.keys(this.picked).filter((k) => this.picked[k]), date: this.date, goal: this.goal }));
+      confetti(60); toast("Welcome aboard! Your plan is ready", "green", "sparkle");
+      setTimeout(() => (location.href = "index.html"), 1500);
+    },
+  };
+}
+</script>
+</body>
+</html>
