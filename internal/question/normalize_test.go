@@ -1,0 +1,36 @@
+package question
+
+import "testing"
+
+func TestSearchKey(t *testing.T) {
+	cases := map[string]string{
+		"বাংলাদেশের জাতীয় ফুল কোনটি?": "বাংলাদেশের জাতীয় ফুল কোনটি",
+		"  What is   the CAPITAL?  ": "what is the capital",
+		"৳৮০০ থেকে ৯২০":              "৳800 থেকে 920",
+		"3/4":                        "3/4",
+		"12%":                        "12%",
+		"0.5":                        "0.5",
+		"Dhaka.":                     "dhaka",
+		"‘গীতাঞ্জলি’":                "গীতাঞ্জলি",
+		"র‍য":                        "রয",
+	}
+	for in, want := range cases {
+		if got := SearchKey(in); got != want {
+			t.Errorf("SearchKey(%q) = %q, want %q", in, got, want)
+		}
+	}
+	if SearchKey("3/4") == SearchKey("34") {
+		t.Error("3/4 and 34 must differ")
+	}
+}
+
+func TestDuplicateKeyIgnoresOptionOrder(t *testing.T) {
+	a := DuplicateKey("Q?", []string{"a", "b", "c", "d"})
+	b := DuplicateKey("q", []string{"d", "c", "b", "a"})
+	if a != b {
+		t.Error("option order should not matter")
+	}
+	if a == DuplicateKey("Q?", []string{"a", "b", "c", "e"}) {
+		t.Error("different options must not match")
+	}
+}

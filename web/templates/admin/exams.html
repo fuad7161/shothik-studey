@@ -1,0 +1,41 @@
+{{define "content"}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Exams</div>
+    <h1>Papers students <span class="hl-mark">sit</span>.</h1>
+    <p>Build an exam from a past paper (every published question tagged with that exam and year) or a random set from a subject or topic. Published exams appear on every student's home page.</p>
+  </div>
+  {{if .User.CanEdit}}<a class="btn primary" href="/admin/exams/new">{{icon "plus"}}New exam</a>{{end}}
+</header>
+
+<section class="card rise" style="--i:1">
+  {{if .Data.Exams}}
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>#</th><th>Exam</th><th>Status</th><th class="num">Questions</th><th class="num">Time</th><th class="num">Neg.</th><th class="num">Attempts</th><th class="num">Avg score</th></tr></thead>
+    <tbody>
+    {{range $i, $e := .Data.Exams}}
+    <tr class="rise" style="--i:{{$i}}">
+      <td class="id">#{{$e.ID}}</td>
+      <td><a class="stem" href="/admin/exams/{{$e.ID}}"><b>{{$e.Title}}</b></a><div class="meta">{{$e.ModeLabel}} · {{ago $e.CreatedAt}}</div></td>
+      <td>{{if $e.Published}}<span class="chip tiny green">published</span>{{else}}<span class="chip tiny dashed">hidden</span>{{end}}</td>
+      <td class="num">{{$e.Questions}}</td>
+      <td class="num">{{mins $e.DurationSec}}</td>
+      <td class="num">−{{marks $e.NegativeMark}}</td>
+      <td class="num">{{$e.Attempts}}</td>
+      <td class="num">{{if $e.Attempts}}{{printf "%.0f" $e.AvgPct}}%{{else}}—{{end}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  {{else}}
+  <div class="empty"><span class="stamp omr" style="font-size:26px">No exams yet</span>
+    <p>Publish some questions, then create the first exam.</p>
+    {{if .User.CanEdit}}<a class="btn primary" style="margin-top:14px" href="/admin/exams/new">{{icon "plus"}}New exam</a>{{end}}</div>
+  {{end}}
+</section>
+
+<section class="card rise" style="--i:2;margin-top:18px">
+  <div class="card-h"><h3 class="grow">Latest attempts</h3><span class="tiny muted mono">all students, incl. quick practice</span></div>
+  {{template "attempts" .Data.Recent}}
+</section>
+{{end}}

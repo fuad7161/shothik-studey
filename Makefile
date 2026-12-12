@@ -1,7 +1,9 @@
-.PHONY: demo run worker build test vet fmt db-up db-down migrate
+.PHONY: dev run worker build test vet fmt db-up db-down migrate admin import import-check
 
-# Frontend prototype served by the Go binary → http://localhost:8080
-demo run:
+# Start Postgres, then the server → http://localhost:8080/admin  (demo: /demo/)
+dev: db-up run
+
+run:
 	go run ./cmd/web
 
 worker:
@@ -18,14 +20,26 @@ vet:
 	go vet ./...
 
 fmt:
-	gofmt -w cmd internal web
+	gofmt -w cmd internal web db
 
 db-up:
-	docker compose up -d
+	docker compose up -d postgres
 
 db-down:
 	docker compose down
 
-# needs: go install github.com/pressly/goose/v3/cmd/goose@latest
+# Migrations also run automatically when the server starts.
 migrate:
-	goose -dir db/migrations postgres "$${DATABASE_URL:-postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable}" up
+	go run ./cmd/web migrate
+
+# make admin EMAIL=you@example.com NAME="Your Name"   (asks for a password)
+admin:
+	go run ./cmd/web create-admin -email "$(EMAIL)" -name "$(NAME)"
+
+# make import FILE=content/bcs_44th.csv       import a CSV/JSON from the terminal
+import:
+	go run ./cmd/web import "$(FILE)"
+
+# make import-check FILE=content/bcs_44th.csv  only validate, save nothing
+import-check:
+	go run ./cmd/web import -dry-run "$(FILE)"

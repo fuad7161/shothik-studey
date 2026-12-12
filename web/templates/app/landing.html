@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>shothik. · সঠিক: BCS, Bank &amp; govt job MCQ practice</title>
+<meta name="description" content="Practise MCQs for BCS, Bank, Primary and NTRCA exams with real past papers, timed model tests and clear explanations. Free.">
+{{template "headcommon" .}}
+</head>
+<body>
+{{template "chrome" .}}
+<div class="land">
+  <nav class="land-nav">
+    <span class="logo" aria-hidden="true">স<i></i></span>
+    <span class="brand">shothik<span>.</span></span>
+    <span style="flex:1"></span>
+    <button class="btn ghost icon" type="button" onclick="Theme.toggle()" aria-label="Theme">{{icon "moon"}}</button>
+    <a class="btn ghost" href="/login">Log in</a>
+    <a class="btn primary" href="/signup">Sign up free</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="rise">
+        <div class="eyebrow">BCS · Bank · Primary · NTRCA</div>
+        <h1 style="margin-top:14px">Pick the <span class="hl-mark">সঠিক</span> answer, <span class="scribble">every time<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9 C 50 2, 120 2, 198 7"/></svg></span>.</h1>
+        <p class="lead">Real past papers and timed model tests on a screen that feels like the OMR sheet you'll fill on exam day. Every answer comes with an explanation.</p>
+        <div class="ctas">
+          <a class="btn omr lg" href="/signup">{{icon "play"}}Start practising, free</a>
+          <a class="btn lg" href="/login">{{icon "login"}}I have an account</a>
+        </div>
+        <div class="counts">
+          <div><b class="mono">{{num .Data.Questions}}</b><span>questions</span></div>
+          <div><b class="mono">{{num .Data.Exams}}</b><span>exams</span></div>
+          <div><b class="mono">৳0</b><span>cost</span></div>
+        </div>
+      </div>
+      <div class="card demo-sheet timing rise" style="--i:2" aria-hidden="true">
+        <div class="row"><span class="chip">GK</span><span class="chip dashed">Bangladesh Affairs</span><span class="chip omr">BCS 44th</span></div>
+        <p class="bn" style="font:600 20px/1.5 'Hind Siliguri';margin:18px 0">বাংলাদেশের জাতীয় ফুল কোনটি?</p>
+        <div class="stack">
+          <div class="opt right"><span class="bubble lg filled is-green">ক</span><span class="txt bn">শাপলা</span></div>
+          <div class="opt"><span class="bubble lg">খ</span><span class="txt bn">গোলাপ</span></div>
+          <div class="opt"><span class="bubble lg">গ</span><span class="txt bn">শিমুল</span></div>
+          <div class="opt"><span class="bubble lg">ঘ</span><span class="txt bn">পদ্ম</span></div>
+        </div>
+        <div class="row" style="margin-top:16px"><span class="stamp sm">Correct</span><span class="hand float" style="color:var(--omr)">+1 mark</span></div>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="card rise" style="--i:3">{{icon "clock"}}<h3>Timed like the real thing</h3><p class="muted">The server keeps the clock and negative marking works like the real exam. Your answers save as you go, even on a weak connection.</p></div>
+      <div class="card rise" style="--i:4">{{icon "target"}}<h3>Quick practice</h3><p class="muted">Pick a subject and get 20 questions you haven't seen yet. The answer and explanation appear as soon as you choose.</p></div>
+      <div class="card rise" style="--i:5">{{icon "chart"}}<h3>See where marks go</h3><p class="muted">Each result shows your score, what negative marking cost you, and your strong and weak subjects.</p></div>
+    </section>
+  </main>
+  <footer class="land-foot">shothik. · সঠিক · made for Bangladesh's job-exam candidates</footer>
+</div>
+</body>
+</html>

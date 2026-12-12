@@ -1,0 +1,74 @@
+{{define "content"}}
+{{$f := .Data.F}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">{{if eq $f.Status "review"}}Review queue{{else}}Question bank{{end}}</div>
+    <h1>{{if eq $f.Status "review"}}Check, fix, <span class="hl-mark">publish</span>.{{else}}<span class="mono">{{num .Data.Total}}</span> questions{{end}}</h1>
+    {{if eq $f.Status "review"}}<p>Rows imported with a note, a missing picture, or with “publish” unticked. Open one, fix it, and use <b>Save &amp; next</b>.</p>{{end}}
+  </div>
+  {{if .User.CanEdit}}<a class="btn primary" href="/admin/questions/new">{{icon "plus"}}Add question</a>{{end}}
+</header>
+
+<form class="filters card flat rise" style="--i:1;padding:12px 14px" method="get" action="/admin/questions"
+      hx-get="/admin/questions" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true"
+      hx-trigger="input changed delay:300ms from:input[name=q], input changed delay:500ms from:input[name=source], change" hx-indicator="#spin">
+  <div class="search">{{icon "search"}}<input class="inp" type="search" name="q" value="{{$f.Search}}" placeholder="Search text or #id   ( / )" autocomplete="off"></div>
+  <select class="inp" name="subject" aria-label="Subject" hx-get="/admin/topics?any=1" hx-target="#topicsel" hx-trigger="change" hx-swap="innerHTML" hx-select="unset" hx-push-url="false">
+    <option value="">All subjects</option>
+    {{range .Data.Subjects}}<option value="{{.ID}}" {{if eq64 .ID $f.SubjectID}}selected{{end}}>{{.Name}} ({{.Questions}})</option>{{end}}
+  </select>
+  <select class="inp" name="topic" id="topicsel" aria-label="Topic">
+    <option value="">All topics</option>
+    {{range .Data.Topics}}<option value="{{.ID}}" {{if eq64 .ID $f.TopicID}}selected{{end}}>{{.Name}}</option>{{end}}
+  </select>
+  <select class="inp" name="status" aria-label="Status">
+    <option value="">Active (not retired)</option>
+    {{range .Data.Statuses}}<option value="{{.}}" {{if eq . $f.Status}}selected{{end}}>{{.}}</option>{{end}}
+    <option value="all" {{if eq $f.Status "all"}}selected{{end}}>all incl. retired</option>
+  </select>
+  <select class="inp" name="lang" aria-label="Language">
+    <option value="">bn + en</option>
+    <option value="bn" {{if eq $f.Lang "bn"}}selected{{end}}>বাংলা</option>
+    <option value="en" {{if eq $f.Lang "en"}}selected{{end}}>English</option>
+  </select>
+  <select class="inp" name="diff" aria-label="Difficulty">
+    <option value="">Any difficulty</option>
+    <option value="1" {{if eq $f.Difficulty 1}}selected{{end}}>Easy</option>
+    <option value="2" {{if eq $f.Difficulty 2}}selected{{end}}>Medium</option>
+    <option value="3" {{if eq $f.Difficulty 3}}selected{{end}}>Hard</option>
+    <option value="none" {{if eq $f.Difficulty -1}}selected{{end}}>Not set</option>
+  </select>
+  <input class="inp" style="width:170px" name="source" value="{{$f.Source}}" placeholder="Source, e.g. 44th" aria-label="Source">
+  <label class="chk"><input type="checkbox" name="noexpl" value="1" {{if $f.NoExplanation}}checked{{end}}>No explanation</label>
+  {{if $f.ImportID}}<input type="hidden" name="import" value="{{$f.ImportID}}"><a class="chip blue" href="/admin/questions">Import #{{$f.ImportID}} {{icon "x"}}</a>{{end}}
+  <noscript><button class="btn sm">Filter</button></noscript>
+  <span id="spin" class="loading tiny muted mono">loading…</span>
+</form>
+
+<section id="results" class="card rise" style="--i:2">
+  <div class="card-h">
+    <span class="tiny muted mono grow">{{if .Data.Total}}showing {{.Data.From}}–{{.Data.To}} of {{num .Data.Total}}{{else}}0 results{{end}}</span>
+    <a class="btn sm ghost" href="/admin/questions">{{icon "retry"}}Reset filters</a>
+  </div>
+  {{template "qtable" dict "Rows" .Data.Rows "Bulk" (ne .User.Role "student")}}
+
+  {{if gt .Data.Pages 1}}
+  <nav class="pager" aria-label="Pages">
+    {{if gt .Data.Page 1}}<a class="btn sm" href="{{withQuery .Query "page" (sub .Data.Page 1)}}">{{icon "left"}}Prev</a>{{else}}<span></span>{{end}}
+    <span class="tiny muted mono">page {{.Data.Page}} / {{.Data.Pages}}</span>
+    {{if lt .Data.Page .Data.Pages}}<a class="btn sm" href="{{withQuery .Query "page" (add .Data.Page 1)}}">Next {{icon "right"}}</a>{{else}}<span></span>{{end}}
+  </nav>
+  {{end}}
+
+  <form id="bulkform" method="post" action="/admin/questions/bulk">
+    <input type="hidden" name="back" value="{{.Path}}{{withQuery .Query}}">
+    <div class="bulkbar" id="bulkbar" hidden>
+      <b><span data-n>0</span> selected</b><span style="flex:1"></span>
+      <button class="btn sm" name="status" value="published">{{icon "check"}}Publish</button>
+      <button class="btn sm" name="status" value="review">{{icon "inbox"}}To review</button>
+      <button class="btn sm" name="status" value="draft">Draft</button>
+      <button class="btn sm" name="status" value="retired" data-confirm="Retire the selected questions? Students won't see them.">{{icon "trash"}}Retire</button>
+    </div>
+  </form>
+</section>
+{{end}}

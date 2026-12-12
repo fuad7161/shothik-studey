@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>{{.Title}} · shothik.</title>
+{{template "headcommon" .}}
+</head>
+<body>
+{{template "chrome" .}}
+<div class="auth-wrap">
+  {{$signup := eq .Data.Mode "signup"}}
+  <form class="card auth timing rise" method="post" action="{{if $signup}}/signup{{else}}/login{{end}}">
+    <a class="logo" href="/" aria-label="shothik. home">স<i></i></a>
+    <div class="eyebrow">{{if $signup}}Free account{{else}}Welcome back{{end}}</div>
+    <h1 style="margin:8px 0 4px">{{if $signup}}Start <span class="hl-mark">practising</span>.{{else}}Log <span class="hl-mark">in</span>.{{end}}</h1>
+    <div class="tabs">
+      <a href="/signup{{with .Data.Next}}?next={{.}}{{end}}" class="{{if $signup}}on{{end}}">Sign up</a>
+      <a href="/login{{with .Data.Next}}?next={{.}}{{end}}" class="{{if not $signup}}on{{end}}">Log in</a>
+    </div>
+    {{with .Data.Error}}<div class="errs" style="margin:14px 0 0" role="alert">{{.}}</div>{{end}}
+    <input type="hidden" name="next" value="{{.Data.Next}}">
+    {{if $signup}}
+    <div class="fld"><label for="name">Your name</label>
+      <input class="inp" id="name" name="name" required maxlength="60" autocomplete="name" value="{{.Data.Name}}" autofocus></div>
+    {{end}}
+    <div class="fld"><label for="email">Email</label>
+      <input class="inp" id="email" name="email" type="email" required autocomplete="email" value="{{.Data.Email}}" {{if not $signup}}autofocus{{end}}></div>
+    <div class="fld"><label for="pw">Password</label>
+      <input class="inp" id="pw" name="password" type="password" required minlength="8" autocomplete="{{if $signup}}new-password{{else}}current-password{{end}}">
+      {{if $signup}}<p class="hint">At least 8 characters.</p>{{end}}</div>
+    <button class="btn primary lg" style="width:100%;margin-top:22px">{{if $signup}}Create account{{else}}Log in{{end}} {{icon "right"}}</button>
+    {{if not $signup}}<p class="hint" style="margin-top:14px;text-align:center">Forgot your password? Ask the admin to reset it (email reset is coming).</p>{{end}}
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>{{.Title}} · shothik.</title>
+{{template "headcommon" .}}
+{{block "head" .}}{{end}}
+</head>
+<body>
+{{template "chrome" .}}
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <a class="logo" href="/" aria-label="shothik. home">স<i></i></a>
+    <a class="nav {{if eq .Nav "home"}}on{{end}}" href="/">{{icon "home"}}Home</a>
+    <a class="nav" href="/#practice">{{icon "target"}}Practice</a>
+    <a class="nav {{if eq .Nav "history"}}on{{end}}" href="/history">{{icon "chart"}}Results</a>
+    {{if .User.IsStaff}}<a class="nav" href="/admin">{{icon "settings"}}Admin</a>{{end}}
+    <div class="spacer"></div>
+    <button class="btn ghost icon hide-m" type="button" onclick="Lite.toggle()" data-tip="Lite mode">{{icon "lite"}}</button>
+    <button class="btn ghost icon hide-m" type="button" onclick="Theme.toggle()" data-tip="Theme">{{icon "moon"}}</button>
+    <form method="post" action="/logout" class="hide-m"><button class="btn ghost icon" data-tip="Log out">{{icon "logout"}}</button></form>
+    <span class="avatar" data-tip="{{.User.Name}} · {{.User.Email}}" style="margin-top:8px">{{.User.Initials}}</span>
+  </nav>
+  <main class="main">
+    <div class="wrap">
+      {{template "content" .}}
+    </div>
+  </main>
+</div>
+</body>
+</html>

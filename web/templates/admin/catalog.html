@@ -1,0 +1,75 @@
+{{define "content"}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Catalog</div>
+    <h1>Subjects &amp; <span class="hl-mark">topics</span>.</h1>
+    <p>Imports create missing topics for you. Here you can rename them, merge typos (“Liberation war” into “Liberation War”), and add subjects.</p>
+  </div>
+</header>
+
+<div class="grid g-3">
+  {{range $i, $s := .Data.Tree}}
+  <section class="card subj rise" id="s{{$s.ID}}" style="--i:{{$i}}">
+    <div class="card-h">
+      <div class="grow"><h3>{{$s.Name}}</h3><span class="small muted bn">{{$s.NameBn}}</span></div>
+      <a class="chip mono" href="/admin/questions?subject={{$s.ID}}" title="{{$s.Published}} published">{{$s.Questions}}</a>
+    </div>
+    {{if $s.Topics}}
+    <div>
+      {{range $s.Topics}}
+      <div class="topic-row">
+        <a class="grow small" href="/admin/questions?topic={{.ID}}" style="text-decoration:none"><b>{{.Name}}</b></a>
+        <span class="tiny mono muted" title="published / total">{{.Published}}/{{.Questions}}</span>
+        {{if $.User.CanEdit}}
+        <details>
+          <summary class="btn sm ghost icon" aria-label="Edit {{.Name}}">{{icon "pen"}}</summary>
+          <div class="pop">
+            <form method="post" action="/admin/catalog/topics/{{.ID}}" class="row">
+              <input type="hidden" name="subject_id" value="{{$s.ID}}"><input type="hidden" name="action" value="rename">
+              <input class="inp sm" name="name" value="{{.Name}}" aria-label="New name"><button class="btn sm">Rename</button>
+            </form>
+            {{$tid := .ID}}
+            <form method="post" action="/admin/catalog/topics/{{.ID}}" class="row" data-confirm="Move all questions of “{{.Name}}” into the chosen topic and delete “{{.Name}}”?">
+              <input type="hidden" name="subject_id" value="{{$s.ID}}"><input type="hidden" name="action" value="merge">
+              <select class="inp sm" name="into" aria-label="Merge into">{{range $s.Topics}}{{if not (eq64 .ID $tid)}}<option value="{{.ID}}">{{.Name}}</option>{{end}}{{end}}</select>
+              <button class="btn sm">{{icon "merge"}}Merge</button>
+            </form>
+            {{if eq .Questions 0}}
+            <form method="post" action="/admin/catalog/topics/{{.ID}}" data-confirm="Delete the empty topic “{{.Name}}”?">
+              <input type="hidden" name="subject_id" value="{{$s.ID}}"><input type="hidden" name="action" value="delete">
+              <button class="btn sm">{{icon "trash"}}Delete</button>
+            </form>
+            {{end}}
+          </div>
+        </details>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+    {{else}}<p class="muted small">No topics yet.</p>{{end}}
+    {{if $.User.CanEdit}}
+    <form method="post" action="/admin/catalog/topics" class="row" style="margin-top:12px">
+      <input type="hidden" name="subject_id" value="{{$s.ID}}">
+      <input class="inp sm" name="name" placeholder="New topic" required aria-label="New topic for {{$s.Name}}">
+      <button class="btn sm">{{icon "plus"}}</button>
+    </form>
+    <details style="margin-top:8px"><summary class="tiny muted" style="cursor:pointer">Rename subject</summary>
+      <form method="post" action="/admin/catalog/subjects/{{$s.ID}}" class="row" style="margin-top:8px">
+        <input class="inp sm" name="name" value="{{$s.Name}}" aria-label="Name"><input class="inp sm bn" name="name_bn" value="{{$s.NameBn}}" aria-label="Bangla name"><button class="btn sm">Save</button>
+      </form>
+    </details>
+    {{end}}
+  </section>
+  {{end}}
+
+  {{if .User.CanEdit}}
+  <form class="card tinted rise" method="post" action="/admin/catalog/subjects" style="border-style:dashed;box-shadow:none">
+    <h3>Add a subject</h3>
+    <p class="small muted" style="margin-top:6px">CSV files must use these names in the <code>subject</code> column.</p>
+    <div class="fld"><label>English name</label><input class="inp" name="name" required placeholder="e.g. Bangladesh Affairs"></div>
+    <div class="fld"><label>Bangla name</label><input class="inp bn" name="name_bn" placeholder="বাংলাদেশ বিষয়াবলি"></div>
+    <button class="btn primary" style="margin-top:14px">{{icon "plus"}}Add subject</button>
+  </form>
+  {{end}}
+</div>
+{{end}}

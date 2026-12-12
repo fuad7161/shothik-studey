@@ -1,0 +1,69 @@
+{{define "head"}}<script defer src="/static/vendor/alpine.min.js"></script>{{end}}
+{{define "content"}}
+{{$f := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">New exam</div>
+    <h1>Set a <span class="hl-mark">paper</span>.</h1>
+  </div>
+  <a class="btn ghost" href="/admin/exams">{{icon "left"}}All exams</a>
+</header>
+
+<form class="card timing rise" style="--i:1;padding:22px 22px 20px 30px;max-width:860px" method="post" action="/admin/exams/new"
+      x-data="{ pick: '{{if $f.Spec.SourceExam}}source{{else}}random{{end}}' }">
+  {{with $f.Errors}}<div class="errs" role="alert"><b>Can't create yet:</b><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+
+  <div class="fld" style="margin-top:0"><label for="title">Title</label>
+    <input class="inp" id="title" name="title" required value="{{$f.Spec.Title}}" placeholder="e.g. 44th BCS Preliminary · full paper"></div>
+  <div class="fld"><label for="description">Short description <span class="tiny" style="text-transform:none;letter-spacing:0">(optional, shown to students)</span></label>
+    <input class="inp" id="description" name="description" value="{{$f.Spec.Description}}" placeholder="200 marks · 2 hours · −0.5 per wrong answer"></div>
+
+  <div class="fld"><label>Questions come from</label>
+    <div class="seg">
+      <input type="radio" id="pick_random" name="pick" value="random" x-model="pick"><label for="pick_random">Random from subject / topic</label>
+      <input type="radio" id="pick_source" name="pick" value="source" x-model="pick"><label for="pick_source">A past paper</label>
+    </div>
+  </div>
+
+  <div x-show="pick === 'source'" x-cloak class="fld">
+    <label for="source">Past paper</label>
+    {{if $f.Sources}}
+    <select class="inp" id="source" name="source">
+      {{range $f.Sources}}<option value="{{.Exam}}|{{.Year}}" {{if eq $f.Source (printf "%s|%s" .Exam .Year)}}selected{{end}}>{{.Label}} · {{.N}} published questions</option>{{end}}
+    </select>
+    <p class="hint">Every published question tagged with this exam and year, in id order.</p>
+    {{else}}<p class="hint">No past-paper questions yet: import some with a source and year first.</p>{{end}}
+  </div>
+
+  <div x-show="pick === 'random'" class="grid g-3" style="gap:12px">
+    <div class="fld"><label for="subject_id">Subject</label>
+      <select class="inp" id="subject_id" name="subject_id" hx-get="/admin/topics?any=1" hx-target="#topic_id" hx-trigger="change">
+        <option value="0">All subjects (mixed)</option>
+        {{range $f.Subjects}}<option value="{{.ID}}" {{if eq64 .ID $f.Spec.SubjectID}}selected{{end}}>{{.Name}} · {{.Published}} published</option>{{end}}
+      </select></div>
+    <div class="fld"><label for="topic_id">Topic</label>
+      <select class="inp" id="topic_id" name="topic_id"><option value="0">All topics</option>
+        {{range $f.Topics}}<option value="{{.ID}}" {{if eq64 .ID $f.Spec.TopicID}}selected{{end}}>{{.Name}}</option>{{end}}</select></div>
+    <div class="fld"><label for="count">Questions</label>
+      <input class="inp" id="count" name="count" type="number" min="1" max="300" value="{{$f.Spec.Count}}"></div>
+  </div>
+
+  <hr class="hr">
+  <div class="grid g-4" style="gap:12px">
+    <div class="fld" style="margin-top:0"><label for="mode">Type</label>
+      <select class="inp" id="mode" name="mode">
+        {{range $k, $v := $f.Modes}}{{if ne $k "custom"}}<option value="{{$k}}" {{if eq $k $f.Spec.Mode}}selected{{end}}>{{$v}}</option>{{end}}{{end}}
+      </select></div>
+    <div class="fld" style="margin-top:0"><label for="duration">Minutes</label>
+      <input class="inp" id="duration" name="duration" type="number" min="0" max="600" value="{{$f.Spec.DurationMin}}"><p class="hint">0 = no timer</p></div>
+    <div class="fld" style="margin-top:0"><label for="negative_mark">Minus per wrong</label>
+      <input class="inp" id="negative_mark" name="negative_mark" type="number" step="0.05" min="0" max="1" value="{{marks $f.Spec.NegativeMark}}"><p class="hint">BCS: 0.5 · most: 0.25</p></div>
+    <div class="fld" style="margin-top:0"><label for="pass_mark">Pass mark</label>
+      <input class="inp" id="pass_mark" name="pass_mark" type="number" step="0.5" min="0" value="{{if $f.Spec.PassMark}}{{marks $f.Spec.PassMark}}{{end}}" placeholder="none"></div>
+  </div>
+  <label class="row small" style="margin-top:16px;gap:8px"><input type="checkbox" name="shuffle" value="1" {{if $f.Spec.Shuffle}}checked{{end}} style="width:17px;height:17px;accent-color:var(--ink)"> Shuffle the options for each student (stops answer-sharing like “it's ক”)</label>
+  <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" name="publish" value="1" {{if $f.Spec.Publish}}checked{{end}} style="width:17px;height:17px;accent-color:var(--ink)"> Publish now (students see it on their home page)</label>
+
+  <div class="actions"><span class="grow"></span><button class="btn primary lg">{{icon "check"}}Create exam</button></div>
+</form>
+{{end}}

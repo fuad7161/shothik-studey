@@ -1,0 +1,53 @@
+{{define "qtable"}}
+{{if .Rows}}
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr>
+    {{if .Bulk}}<th style="width:28px"><input type="checkbox" data-check-all aria-label="Select all"></th>{{end}}
+    <th>#</th><th>Question</th><th>Ans</th><th>Status</th><th>Diff</th><th>Expl.</th><th class="num">Updated</th>
+  </tr></thead>
+  <tbody>
+  {{range $i, $r := .Rows}}
+  <tr class="rise" style="--i:{{$i}}">
+    {{if $.Bulk}}<td><input type="checkbox" name="ids" value="{{$r.ID}}" form="bulkform" aria-label="Select #{{$r.ID}}"></td>{{end}}
+    <td class="id">#{{$r.ID}}</td>
+    <td style="min-width:280px">
+      <a class="stem {{if eq $r.Lang "bn"}}bn{{end}}" href="/admin/questions/{{$r.ID}}">{{trunc $r.Stem 140}}</a>
+      <div class="meta">{{$r.Subject}} → {{$r.Topic}}{{with $r.Sources}} · {{.}}{{end}}{{if gt $r.Version 1}} · v{{$r.Version}}{{end}}</div>
+      {{with $r.ReviewNote}}<div class="meta" style="color:var(--omr)">{{icon "flag"}} {{trunc . 90}}</div>{{end}}
+    </td>
+    <td><span class="bubble sm filled is-green">{{$r.Correct}}</span></td>
+    <td><span class="chip tiny {{statusClass $r.Status}}">{{$r.Status}}</span></td>
+    <td><span class="dots" title="{{diffLabel $r.Difficulty}}">{{range seq 3}}<i class="{{if lt . $r.Difficulty}}on{{end}}"></i>{{end}}</span></td>
+    <td>{{if $r.HasExplanation}}<span style="color:var(--green)" title="Has explanation">{{icon "check"}}</span>{{else}}<span class="chip tiny red">none</span>{{end}}</td>
+    <td class="num tiny muted">{{ago $r.UpdatedAt}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{else}}
+<div class="empty"><span class="stamp blue" style="font-size:26px">Nothing here</span><p>No questions match.</p></div>
+{{end}}
+{{end}}
+
+{{define "attempts"}}
+{{if .}}
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>Student</th><th>Exam</th><th>Status</th><th class="num">Score</th><th class="num">✓ / ✗ / –</th><th class="num">Time</th><th class="num">When</th></tr></thead>
+  <tbody>
+  {{range $i, $a := .}}
+  <tr class="rise" style="--i:{{$i}}">
+    <td><b>{{$a.UserName}}</b></td>
+    <td><a href="/attempts/{{$a.ID}}">{{$a.Title}}</a>{{if $a.Practice}} <span class="chip tiny blue">practice</span>{{end}}</td>
+    <td><span class="chip tiny {{if eq $a.Status "running"}}hl{{else if eq $a.Status "expired"}}red{{else}}green{{end}}">{{$a.Status}}</span></td>
+    <td class="num">{{if ne $a.Status "running"}}<b>{{marks $a.Score}}</b>/{{marks $a.TotalMarks}} <span class="muted">({{$a.Pct}}%)</span>{{else}}—{{end}}</td>
+    <td class="num">{{$a.Correct}} / {{$a.Wrong}} / {{$a.Skipped}}</td>
+    <td class="num tiny">{{if $a.TimeSpentMs}}{{duration $a.TimeSpentMs}}{{else}}—{{end}}</td>
+    <td class="num tiny muted">{{ago $a.StartedAt}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}<p class="muted small">No attempts yet.</p>{{end}}
+{{end}}

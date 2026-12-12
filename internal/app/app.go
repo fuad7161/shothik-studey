@@ -1,0 +1,391 @@
+// Package app is the student-facing site: sign up / log in, home, exams,
+// the exam page, results and history.
+package app
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"shothik/internal/auth"
+	"shothik/internal/catalog"
+	"shothik/internal/exam"
+	"shothik/internal/platform/view"
+)
+
+type Handler struct {
+	DB    *pgxpool.Pool
+	Auth  *auth.Service
+	Exams *exam.Service
+	Log   *slog.Logger
+	View  *view.Renderer // templates root holds app/*.html
+}
+
+func (h *Handler) Mount(mux *http.ServeMux) {
+	mux.HandleFunc("GET /{$}", h.home)
+	mux.HandleFunc("GET /signup", h.signupPage)
+	mux.HandleFunc("POST /signup", h.signupSubmit)
+	mux.HandleFunc("GET /login", h.loginPage)
+	mux.HandleFunc("POST /login", h.loginSubmit)
+	mux.HandleFunc("POST /logout", h.logout)
+
+	mux.Handle("GET /exams/{id}", h.student(h.examIntro))
+	mux.Handle("POST /exams/{id}/start", h.student(h.examStart))
+	mux.Handle("POST /practice", h.student(h.practiceStart))
+	mux.Handle("GET /attempts/{id}", h.student(h.attemptShow))
+	mux.Handle("POST /attempts/{id}/answers", h.student(h.attemptSave))
+	mux.Handle("POST /attempts/{id}/submit", h.student(h.attemptSubmit))
+	mux.Handle("POST /attempts/{id}/abandon", h.student(h.attemptAbandon))
+	mux.Handle("GET /history", h.student(h.history))
+}
+
+// student requires any logged-in user.
+func (h *Handler) student(fn http.HandlerFunc) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if auth.FromContext(r.Context()) == nil {
+			if r.Method == http.MethodGet {
+				http.Redirect(w, r, "/login?next="+url.QueryEscape(r.URL.RequestURI()), http.StatusSeeOther)
+			} else {
+				http.Error(w, "please log in again", http.StatusUnauthorized)
+			}
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		fn(w, r)
+	})
+}
+
+// ── rendering ──────────────────────────────────────────────────────────
+
+type Page struct {
+	Title string
+	Nav   string
+	User  *auth.User
+	Flash *view.Flash
+	Data  any
+}
+
+func (h *Handler) render(w http.ResponseWriter, r *http.Request, status int, name, title, nav string, data any) {
+	files := []string{"app/layout.html", "app/head.html", "app/" + name + ".html"}
+	switch name { // full-screen pages with their own <html>
+	case "landing", "auth", "take":
+		files = []string{"app/" + name + ".html", "app/head.html"}
+	}
+	p := Page{Title: title, Nav: nav, User: auth.FromContext(r.Context()), Flash: view.TakeFlash(w, r), Data: data}
+	if err := h.View.Render(w, status, files, p); err != nil {
+		h.fail(w, r, err)
+	}
+}
+
+func (h *Handler) redirect(w http.ResponseWriter, r *http.Request, to, kind, msg string) {
+	if msg != "" {
+		view.SetFlash(w, h.Auth.Secure, kind, msg)
+	}
+	http.Redirect(w, r, to, http.StatusSeeOther)
+}
+
+func (h *Handler) fail(w http.ResponseWriter, r *http.Request, err error) {
+	h.Log.Error("app", "path", r.URL.Path, "err", err)
+	http.Error(w, "Something went wrong. Please try again.", http.StatusInternalServerError)
+}
+
+func (h *Handler) notFound(w http.ResponseWriter, r *http.Request) {
+	h.render(w, r, http.StatusNotFound, "error", "Not found", "", map[string]any{"Code": 404, "Message": "That page doesn't exist, or it isn't yours."})
+}
+
+func pathID(r *http.Request) (int64, bool) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	return id, err == nil && id > 0
+}
+
+func safeNext(s string) string {
+	if strings.HasPrefix(s, "/") && !strings.HasPrefix(s, "//") && !strings.HasPrefix(s, "/\\") {
+		return s
+	}
+	return "/"
+}
+
+// ── auth pages ─────────────────────────────────────────────────────────
+
+func (h *Handler) signupPage(w http.ResponseWriter, r *http.Request) {
+	if auth.FromContext(r.Context()) != nil {
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+		return
+	}
+	h.render(w, r, http.StatusOK, "auth", "Sign up", "", map[string]any{"Mode": "signup", "Next": r.FormValue("next")})
+}
+
+func (h *Handler) signupSubmit(w http.ResponseWriter, r *http.Request) {
+	name, email := r.FormValue("name"), r.FormValue("email")
+	u, err := h.Auth.SignUp(r.Context(), w, r, name, email, r.FormValue("password"))
+	if err != nil {
+		h.render(w, r, http.StatusUnprocessableEntity, "auth", "Sign up", "", map[string]any{
+			"Mode": "signup", "Next": r.FormValue("next"), "Name": name, "Email": email, "Error": err.Error()})
+		return
+	}
+	h.redirect(w, r, safeNext(r.FormValue("next")), "green", "স্বাগতম, "+u.FirstName()+"! Your account is ready.")
+}
+
+func (h *Handler) loginPage(w http.ResponseWriter, r *http.Request) {
+	if auth.FromContext(r.Context()) != nil {
+		http.Redirect(w, r, safeNext(r.URL.Query().Get("next")), http.StatusSeeOther)
+		return
+	}
+	h.render(w, r, http.StatusOK, "auth", "Log in", "", map[string]any{"Mode": "login", "Next": r.FormValue("next")})
+}
+
+func (h *Handler) loginSubmit(w http.ResponseWriter, r *http.Request) {
+	email := r.FormValue("email")
+	u, err := h.Auth.Login(r.Context(), w, r, email, r.FormValue("password"))
+	if err != nil {
+		h.render(w, r, http.StatusUnauthorized, "auth", "Log in", "", map[string]any{
+			"Mode": "login", "Next": r.FormValue("next"), "Email": email, "Error": err.Error()})
+		return
+	}
+	h.redirect(w, r, safeNext(r.FormValue("next")), "green", "Welcome back, "+u.FirstName()+".")
+}
+
+func (h *Handler) logout(w http.ResponseWriter, r *http.Request) {
+	h.Auth.Logout(w, r)
+	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+// ── home ───────────────────────────────────────────────────────────────
+
+func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
+	u := auth.FromContext(r.Context())
+	if u == nil {
+		var exams, questions int
+		_ = h.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM exams WHERE published AND mode <> 'custom'),
+			(SELECT count(*) FROM questions WHERE status = 'published')`).Scan(&exams, &questions)
+		h.render(w, r, http.StatusOK, "landing", "shothik. · সঠিক", "", map[string]any{"Exams": exams, "Questions": questions})
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	exams, err := h.Exams.ListForStudent(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	stats, err := h.Exams.Stats(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	recent, err := h.Exams.History(r.Context(), u.ID, 0, 5)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	subjects, err := catalog.Subjects(r.Context(), h.DB)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	var running []exam.HistoryRow
+	for _, a := range recent {
+		if a.Status == "running" {
+			running = append(running, a)
+		}
+	}
+	h.render(w, r, http.StatusOK, "home", "Home", "home", map[string]any{
+		"Exams": exams, "Stats": stats, "Recent": recent, "Running": running, "Subjects": subjects})
+}
+
+// ── exams ──────────────────────────────────────────────────────────────
+
+func (h *Handler) examIntro(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		h.notFound(w, r)
+		return
+	}
+	u := auth.FromContext(r.Context())
+	e, err := h.Exams.Get(r.Context(), id)
+	if err != nil || (!e.Published && !u.IsStaff()) || e.Mode == "custom" {
+		h.notFound(w, r)
+		return
+	}
+	mine, err := h.Exams.History(r.Context(), u.ID, id, 20)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	h.render(w, r, http.StatusOK, "exam_intro", e.Title, "home", map[string]any{"E": e, "Mine": mine})
+}
+
+func (h *Handler) examStart(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		h.notFound(w, r)
+		return
+	}
+	u := auth.FromContext(r.Context())
+	aid, err := h.Exams.Start(r.Context(), u.ID, id, r.FormValue("practice") == "1", u.IsStaff())
+	if errors.Is(err, exam.ErrNotFound) {
+		h.notFound(w, r)
+		return
+	}
+	if err != nil {
+		h.redirect(w, r, fmt.Sprintf("/exams/%d", id), "red", err.Error())
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/attempts/%d", aid), http.StatusSeeOther)
+}
+
+func (h *Handler) practiceStart(w http.ResponseWriter, r *http.Request) {
+	u := auth.FromContext(r.Context())
+	sid, _ := strconv.ParseInt(r.FormValue("subject_id"), 10, 64)
+	count, _ := strconv.Atoi(r.FormValue("count"))
+	title := "Quick practice · mixed"
+	if sid > 0 {
+		var name string
+		if err := h.DB.QueryRow(r.Context(), `SELECT name FROM subjects WHERE id = $1`, sid).Scan(&name); err == nil {
+			title = "Quick practice · " + name
+		}
+	}
+	eid, err := h.Exams.CreatePractice(r.Context(), u.ID, sid, 0, count, title)
+	if err != nil {
+		msg := err.Error()
+		if errors.Is(err, exam.ErrNoQuestns) {
+			msg = "No questions in that subject yet. Try another one."
+		}
+		h.redirect(w, r, "/#practice", "red", msg)
+		return
+	}
+	aid, err := h.Exams.Start(r.Context(), u.ID, eid, true, false)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	http.Redirect(w, r, fmt.Sprintf("/attempts/%d", aid), http.StatusSeeOther)
+}
+
+// ── attempts ───────────────────────────────────────────────────────────
+
+func (h *Handler) attemptShow(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		h.notFound(w, r)
+		return
+	}
+	u := auth.FromContext(r.Context())
+	who := u.ID
+	if u.IsStaff() {
+		who = -1 // staff can open any result
+	}
+	a, err := h.Exams.Load(r.Context(), id, who, false)
+	if errors.Is(err, exam.ErrNotFound) || errors.Is(err, exam.ErrNoAccess) {
+		h.notFound(w, r)
+		return
+	}
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	if a.Running() && a.UserID == u.ID {
+		h.render(w, r, http.StatusOK, "take", a.Title, "", map[string]any{"A": a, "JS": map[string]any{
+			"id": a.ID, "practice": a.Practice, "neg": a.NegativeMark, "total": a.TotalMarks,
+			"left": a.SecondsLeft(), "duration": a.DurationSec, "items": a.Items,
+		}})
+		return
+	}
+	if a.Running() { // staff peeking at someone's running attempt
+		h.render(w, r, http.StatusOK, "error", "In progress", "", map[string]any{"Code": "…", "Message": "This attempt is still in progress."})
+		return
+	}
+	h.render(w, r, http.StatusOK, "result", a.Title, "history", a)
+}
+
+func (h *Handler) attemptSave(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	var in struct {
+		Answers []exam.AnswerIn `json:"answers"`
+	}
+	body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+	if err == nil {
+		err = json.Unmarshal(body, &in)
+	}
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "bad request"})
+		return
+	}
+	reveals, err := h.Exams.Save(r.Context(), id, auth.FromContext(r.Context()).ID, in.Answers)
+	switch {
+	case errors.Is(err, exam.ErrFinished):
+		writeJSON(w, http.StatusConflict, map[string]any{"error": "finished", "redirect": fmt.Sprintf("/attempts/%d", id)})
+	case errors.Is(err, exam.ErrNoAccess), errors.Is(err, exam.ErrNotFound):
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "not found"})
+	case err != nil:
+		h.Log.Error("save answers", "attempt", id, "err", err)
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "could not save"})
+	default:
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "reveals": reveals})
+	}
+}
+
+func (h *Handler) attemptSubmit(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	err := h.Exams.Submit(r.Context(), id, auth.FromContext(r.Context()).ID)
+	if err != nil && !errors.Is(err, exam.ErrFinished) {
+		if errors.Is(err, exam.ErrNoAccess) || errors.Is(err, exam.ErrNotFound) {
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "not found"})
+			return
+		}
+		h.Log.Error("submit", "attempt", id, "err", err)
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "could not submit"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"redirect": fmt.Sprintf("/attempts/%d", id)})
+}
+
+func (h *Handler) attemptAbandon(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(r)
+	if !ok {
+		h.notFound(w, r)
+		return
+	}
+	if err := h.Exams.Abandon(r.Context(), id, auth.FromContext(r.Context()).ID); err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	h.redirect(w, r, "/", "", "Attempt discarded.")
+}
+
+func (h *Handler) history(w http.ResponseWriter, r *http.Request) {
+	u := auth.FromContext(r.Context())
+	list, err := h.Exams.History(r.Context(), u.ID, 0, 200)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	stats, err := h.Exams.Stats(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	h.render(w, r, http.StatusOK, "history", "My results", "history", map[string]any{"List": list, "Stats": stats})
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}

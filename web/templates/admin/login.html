@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · shothik. admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hind+Siliguri:wght@400;600&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+<script src="/static/js/theme.js"></script>
+<script defer src="/static/js/admin.js"></script>
+</head>
+<body>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="login-wrap">
+  <form class="card login timing rise" method="post" action="/admin/login">
+    <a class="logo" href="/admin" aria-label="shothik.">স<i></i></a>
+    <div class="eyebrow">Staff only</div>
+    <h1 style="margin:8px 0 6px">Sign in to <span class="hl-mark">admin</span></h1>
+    <p class="muted small">Manage the question bank, imports and users.</p>
+    {{with .Data.Error}}<div class="errs" style="margin:16px 0 0">{{.}}</div>{{end}}
+    {{if .Data.NoStaff}}
+    <div class="note" style="margin:20px 0 4px">
+      <b>No admin account yet.</b> Create one in a terminal:<br>
+      <code style="background:rgba(255,255,255,.6)">make admin EMAIL=you@example.com NAME="Your Name"</code>
+    </div>
+    {{end}}
+    <input type="hidden" name="next" value="{{.Data.Next}}">
+    <div class="fld"><label for="email">Email</label>
+      <input class="inp" id="email" name="email" type="email" autocomplete="username" required autofocus value="{{.Data.Email}}"></div>
+    <div class="fld"><label for="pw">Password</label>
+      <input class="inp" id="pw" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary lg" style="width:100%;margin-top:22px">Sign in {{icon "right"}}</button>
+  </form>
+</div>
+</body>
+</html>

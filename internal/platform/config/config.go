@@ -10,6 +10,7 @@ type Config struct {
 	Env             string // dev | prod
 	Addr            string // HTTP listen address
 	DatabaseURL     string
+	AutoMigrate     bool // apply pending migrations when the server starts
 	ShutdownTimeout time.Duration
 }
 
@@ -18,6 +19,7 @@ func Load() Config {
 		Env:             env("APP_ENV", "dev"),
 		Addr:            env("APP_ADDR", ":8080"),
 		DatabaseURL:     env("DATABASE_URL", "postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable"),
+		AutoMigrate:     env("AUTO_MIGRATE", "1") == "1",
 		ShutdownTimeout: 10 * time.Second,
 	}
 }

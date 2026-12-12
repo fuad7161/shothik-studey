@@ -42,9 +42,9 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [x] `git init` + `.gitignore`
 - [ ] Push to a remote (GitHub), conventional commits, branch protection on `main`
 - [ ] Install toolchain: `templ`, `sqlc`, `goose`, `tailwindcss` standalone CLI, `air` (live reload). Pin versions in `tools.go` / Makefile
-- [ ] `docker-compose.yml`: Postgres 16 (+ `pg_trgm`), MinIO. Redis later (see §0 #5)
+- [x] `docker-compose.yml`: Postgres 16 (+ `pg_trgm`), MinIO. Redis later (see §0 #5)
 - [ ] CI (GitHub Actions): `go vet`, `staticcheck`, `go test ./...`, `templ generate` diff check, `sqlc diff`, build binary
-- [ ] `.env.example` + config loader (`internal/platform/config`). Fail fast on missing vars
+- [x] `.env.example` + config loader (`internal/platform/config`). Fail fast on missing vars
 - **done when:** `make dev` boots web + worker against local Postgres and live-reloads on templ/Go change
 
 ### 0.2 Design system → production (port the prototype)
@@ -57,7 +57,7 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - **done when:** a `/styleguide` page renders every component in light and dark
 
 ### 0.3 Platform layer
-- [ ] `internal/platform/db`: pgxpool, health check, tx helper `WithTx(ctx, fn)`
+- [x] `internal/platform/db`: pgxpool, health check, tx helper `WithTx(ctx, fn)`
 - [ ] `internal/platform/httpx`: router (stdlib mux), middleware: request ID, slog logger, recover, gzip (or let Caddy do it), CSRF, security headers, `IsHTMX(r)`, `Render(w, r, full, partial)`
 - [ ] Error pages and the HTMX error toast contract (`HX-Retarget` / `response-targets`)
 - [ ] Static asset fingerprinting + `go:embed` + immutable cache headers
@@ -69,7 +69,7 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 ## Phase 1: MVP (weeks 1–10)
 
 ### 1.1 Database schema (P1)
-- [ ] Migration `00001_init.sql` (draft exists in `db/migrations/`): review, then apply
+- [x] Migration `00001_init.sql`: reviewed and applied (embedded in the binary, runs on server start)
   - [ ] `users`, `user_profiles` (target exams, exam date, education), `sessions`
   - [ ] `exam_categories` → `subjects` → `topics` → `subtopics` (with `sort_order`, `exam_weight`)
   - [ ] `questions` (identity, status, current_version_id) + `question_versions` (stem, stem_html, explanation, lang, difficulty) + `question_options` (per version, stable id, `is_correct`)
@@ -83,11 +83,12 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - **done when:** `make migrate && make seed` works from an empty DB
 
 ### 1.2 Auth (P1)
-- [ ] Phone + OTP: request → hashed OTP (5 min TTL) → verify → session cookie (`scs`, Postgres store)
+- [x] Email + password sign-up/login for students (free). Admin can reset passwords
+- [ ] Phone + OTP (later, needs a paid SMS gateway): request → hashed OTP (5 min TTL) → verify → session cookie (`scs`, Postgres store)
 - [ ] SMS provider adapter (interface + one BD gateway + a dev "log to console" sender)
 - [ ] Google OAuth (`golang.org/x/oauth2`)
 - [ ] Rate limits + Turnstile on OTP request
-- [ ] Roles: `student`, `editor`, `reviewer`, `admin`. Middleware `RequireRole`
+- [x] Roles: `student`, `editor`, `reviewer`, `admin`. Admin route guards (staff login with email + password)
 - [ ] Onboarding: pick target exam(s) + exam date (prototype: `login.html` step 2)
 - **done when:** a new phone number can sign up, onboard, log out, and log back in; the 6th OTP request in 10 min is blocked
 
@@ -101,12 +102,12 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [ ] River job `split_pdf` (`pdftoppm` → WebP via govips)
 - [ ] River job `extract_page`: vision LLM, strict JSON schema, Bangla-aware prompt, per-field confidence; log tokens and cost per page
 - [ ] Validation: 4–5 options, exactly one correct (or flagged), no empty stem
-- [ ] Duplicate check: `pg_trgm similarity > 0.6` on the normalized stem (see §0 #11). Suggest "merge" or "asked again in X"
+- [x] Duplicate check (import + manual form: exact stem + option set; "looks similar" via pg_trgm on the edit page): `pg_trgm similarity > 0.6` on the normalized stem (see §0 #11). Suggest "merge" or "asked again in X"
 - [ ] SSE progress: "Page 12/40 done" (in-process hub)
 - [ ] **Review screen** (prototype: `admin-review.html`): scan on the left, editor on the right, yellow low-confidence fields, keys `J/K` (next/prev), `1–5` (answer), `A` (approve), `S` (skip), `D` (mark duplicate), `E` (edit stem)
 - [ ] AI-drafted answer + explanation, clearly labelled "AI draft: verify". **Never auto-publish**
 - [ ] Publish: KaTeX render (§0 #1) → new `question_version` → cache invalidate
-- [ ] CSV/Excel import + manual single-question form
+- [x] CSV/JSON import (preview → commit, "asked again" linking) + manual single-question form with live preview and versioning
 - **done when:** 40 scanned pages become ~400 reviewed, published questions in one sitting, with < 2 s per approve
 
 ### 1.5 Question bank (P1)

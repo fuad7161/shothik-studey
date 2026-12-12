@@ -1,0 +1,62 @@
+{{define "content"}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">People</div>
+    <h1>Users &amp; <span class="hl-mark">roles</span>.</h1>
+    <p><b>Students</b> sign up themselves at <a href="/signup">/signup</a>. <b>Editors</b> add and import questions. <b>Reviewers</b> can only change status. <b>Admins</b> also manage users and reset passwords.</p>
+  </div>
+</header>
+
+<div class="grid g-3">
+  <section class="card span-2 rise" style="--i:1">
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>User</th><th>Role</th><th class="num">Questions</th><th class="num">Attempts</th><th class="num">Last seen</th><th></th></tr></thead>
+      <tbody>
+      {{range $i, $u := .Data.Users}}
+      <tr class="rise" style="--i:{{$i}};{{if $u.Disabled}}opacity:.5{{end}}">
+        <td><b>{{or $u.Name "—"}}</b><div class="meta">{{or $u.Email $u.Phone}}{{if $u.Disabled}} · disabled{{end}}</div></td>
+        <td>
+          {{if eq $u.ID $.User.ID}}<span class="chip tiny blue">{{$u.Role}} (you)</span>
+          {{else}}
+          <form method="post" action="/admin/users/{{$u.ID}}"><input type="hidden" name="action" value="role">
+            <select class="inp sm" name="role" onchange="this.form.requestSubmit()" aria-label="Role of {{$u.Email}}">
+              {{range $.Data.Roles}}<option value="{{.}}" {{if eq . $u.Role}}selected{{end}}>{{.}}</option>{{end}}
+            </select></form>
+          {{end}}
+        </td>
+        <td class="num">{{$u.Questions}}</td>
+        <td class="num">{{$u.Attempts}}</td>
+        <td class="num tiny muted">{{with $u.LastSeen}}{{ago .}}{{else}}never{{end}}</td>
+        <td class="nowrap">
+          <div class="topic-row" style="border:0;padding:0;gap:4px">
+          <details>
+            <summary class="btn sm ghost">Password</summary>
+            <div class="pop">
+              <form method="post" action="/admin/users/{{$u.ID}}" class="row">
+                <input type="hidden" name="action" value="password">
+                <input class="inp sm" name="password" type="text" minlength="8" required placeholder="new password (8+)" autocomplete="off" aria-label="New password for {{$u.Email}}">
+                <button class="btn sm">Set</button>
+              </form>
+            </div>
+          </details>
+          {{if ne $u.ID $.User.ID}}<form method="post" action="/admin/users/{{$u.ID}}" data-confirm="{{if $u.Disabled}}Enable{{else}}Disable{{end}} {{$u.Email}}?"><input type="hidden" name="action" value="disable"><button class="btn sm ghost">{{if $u.Disabled}}Enable{{else}}Disable{{end}}</button></form>{{end}}
+          </div>
+        </td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table></div>
+  </section>
+
+  <form class="card timing rise" style="--i:2;padding:20px 20px 20px 28px" method="post" action="/admin/users">
+    <h3>Add staff</h3>
+    <p class="small muted" style="margin-top:6px">Using an existing email resets that person's password and role.</p>
+    <div class="fld"><label>Name</label><input class="inp" name="name" required></div>
+    <div class="fld"><label>Email</label><input class="inp" name="email" type="email" required autocomplete="off"></div>
+    <div class="fld"><label>Password</label><input class="inp" name="password" type="password" minlength="10" required autocomplete="new-password"><p class="hint">10+ characters.</p></div>
+    <div class="fld"><label>Role</label>
+      <select class="inp" name="role"><option value="editor">editor</option><option value="reviewer">reviewer</option><option value="admin">admin</option></select></div>
+    <button class="btn primary" style="margin-top:16px">{{icon "plus"}}Save account</button>
+  </form>
+</div>
+{{end}}

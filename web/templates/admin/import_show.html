@@ -1,0 +1,84 @@
+{{define "content"}}
+{{$i := .Data.I}}{{$c := .Data.C}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Import #{{$i.ID}} · {{$i.Filename}} · {{ago $i.CreatedAt}}</div>
+    {{if eq $i.Status "preview"}}
+      <h1>Preview: <span class="hl-mark">{{index $c "new"}} new</span> of {{len $i.Results}} rows.</h1>
+      <p>Nothing has been saved yet. Check the rows below, then import.{{if index $c "error"}} Rows with errors are skipped: fix them in the file and import that file again.{{end}}</p>
+    {{else if eq $i.Status "committed"}}
+      <h1>Imported <span class="hl-mark">{{$i.Inserted}}</span> questions. <span class="stamp" style="font-size:22px;vertical-align:middle;margin-left:10px">Done</span></h1>
+      <p>{{$i.Linked}} linked as “asked again”, {{$i.Skipped}} duplicates skipped, {{$i.Failed}} rows with errors. {{if $c.to_review}}Some went to the review queue.{{end}}</p>
+    {{else}}
+      <h1>Discarded.</h1>
+    {{end}}
+  </div>
+  {{if eq $i.Status "committed"}}
+    {{if $i.Inserted}}<a class="btn primary" href="/admin/questions?import={{$i.ID}}&status=all">{{icon "layers"}}View these questions</a>{{end}}
+    <a class="btn" href="/admin/import">{{icon "upload"}}Import another</a>
+  {{end}}
+</header>
+
+
+<section class="tiles">
+  <a class="card tile timing rise good" style="--i:1" href="?show=new"><div class="k">{{icon "plus"}}New</div><div class="v mono">{{index $c "new"}}</div><div class="s">{{if eq $i.Status "preview"}}will be created{{else}}created{{end}}{{with index $c "to_review"}} · {{.}} to review{{end}}</div></a>
+  <a class="card tile timing rise" style="--i:2" href="?show=linked"><div class="k">{{icon "layers"}}Asked again</div><div class="v mono" style="color:var(--blue)">{{index $c "linked"}}</div><div class="s">existing question gets this source</div></a>
+  <a class="card tile timing rise" style="--i:3" href="?show=duplicate"><div class="k">{{icon "copy"}}Duplicates</div><div class="v mono">{{index $c "duplicate"}}</div><div class="s">already there, skipped</div></a>
+  <a class="card tile timing rise {{if index $c "error"}}warn{{end}}" style="--i:4" href="?show=error"><div class="k">{{icon "alert"}}Errors</div><div class="v mono">{{index $c "error"}}</div><div class="s">fix in the file</div></a>
+  <a class="card tile timing rise {{if index $c "no_expl"}}warn{{end}}" style="--i:5" href="?show=warn"><div class="k">{{icon "pen"}}No explanation</div><div class="v mono">{{index $c "no_expl"}}</div><div class="s">of the new questions</div></a>
+</section>
+
+{{if eq $i.Status "preview"}}
+<section class="card timing rise" style="--i:6;margin-bottom:18px;padding:18px 20px 18px 28px">
+  <div class="row wrap-r">
+    <div style="flex:1;min-width:240px">
+      <b>{{if $i.Publish}}Clean rows will be published.{{else}}Everything goes to the review queue.{{end}}</b>
+      {{with .Data.NewTopics}}<div class="small muted" style="margin-top:4px">New topics: {{range $k, $t := .}}{{if $k}}, {{end}}<span class="chip tiny dashed">{{$t}}</span>{{end}}</div>{{end}}
+    </div>
+    <form method="post" action="/admin/import/{{$i.ID}}/discard"><button class="btn ghost">{{icon "x"}}Discard</button></form>
+    <form method="post" action="/admin/import/{{$i.ID}}/commit">
+      <button class="btn green lg" {{if not (add (index $c "new") (index $c "linked"))}}disabled{{end}}>{{icon "check"}}Import {{index $c "new"}} new{{with index $c "linked"}} + link {{.}}{{end}}</button>
+    </form>
+  </div>
+</section>
+{{end}}
+
+<section class="card rise" style="--i:7">
+  <div class="card-h">
+    <h3 class="grow">Rows</h3>
+    <a class="chip {{if eq .Data.Show ""}}blue{{end}}" href="?">All</a>
+    <a class="chip {{if eq .Data.Show "error"}}red{{end}}" href="?show=error">Errors</a>
+    <a class="chip {{if eq .Data.Show "warn"}}hl{{end}}" href="?show=warn">Warnings</a>
+  </div>
+  {{if .Data.Rows}}
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Line</th><th>Result</th><th>Question</th><th>Subject → topic</th><th>Source</th></tr></thead>
+    <tbody>
+    {{range $k, $r := .Data.Rows}}
+    <tr class="res-{{$r.Status}}">
+      <td class="id">{{$r.Line}}</td>
+      <td class="nowrap">
+        <span class="chip tiny {{if eq $r.Status "new"}}green{{else if eq $r.Status "linked"}}blue{{else if eq $r.Status "error"}}red{{else}}dashed{{end}}">{{$r.Status}}</span>
+        {{if $r.ToReview}}<span class="chip tiny hl">review</span>{{end}}
+        {{if $r.QuestionID}}<div class="meta"><a href="/admin/questions/{{$r.QuestionID}}">#{{$r.QuestionID}}</a></div>{{end}}
+      </td>
+      <td style="min-width:300px">
+        <span class="{{if eq $r.Lang "bn"}}bn{{end}}">{{trunc $r.Stem 160}}</span>
+        {{if $r.Options}}<div class="miniopts">{{range $n, $o := $r.Options}}<span class="{{if eq $n $r.Answer}}ok{{end}}">{{letter $r.Lang $n}}) {{trunc $o 40}}{{if eq $n $r.Answer}} ✓{{end}}</span>{{end}}</div>{{end}}
+        {{if or $r.Errors $r.Warnings}}
+        <ul class="msgs">
+          {{range $r.Errors}}<li class="e">{{icon "alert"}}{{.}}</li>{{end}}
+          {{range $r.Warnings}}<li class="w">{{icon "flag"}}{{.}}</li>{{end}}
+        </ul>
+        {{end}}
+        {{if and (ne $r.Status "error") (not $r.HasExpl) (eq $r.Status "new")}}<div class="meta">no explanation</div>{{end}}
+      </td>
+      <td class="small">{{$r.Subject}} → {{$r.Topic}}{{if $r.NewTopic}} <span class="chip tiny dashed">new</span>{{end}}</td>
+      <td class="small nowrap">{{$r.Source}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  {{else}}<div class="empty">No rows in this view.</div>{{end}}
+</section>
+{{end}}

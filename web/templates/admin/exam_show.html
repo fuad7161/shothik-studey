@@ -1,0 +1,45 @@
+{{define "content"}}
+{{$e := .Data.E}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Exam #{{$e.ID}} · {{$e.ModeLabel}}</div>
+    <h1>{{$e.Title}}</h1>
+    {{with $e.Description}}<p>{{.}}</p>{{end}}
+  </div>
+  <a class="btn ghost" href="/admin/exams">{{icon "left"}}All exams</a>
+  {{if $.User.CanEdit}}
+  <form method="post" action="/admin/exams/{{$e.ID}}">
+    {{if $e.Published}}<button class="btn" name="action" value="unpublish">{{icon "eye"}}Unpublish</button>
+    {{else}}<button class="btn green" name="action" value="publish">{{icon "check"}}Publish</button>{{end}}
+  </form>
+  {{if not $e.Attempts}}<form method="post" action="/admin/exams/{{$e.ID}}" data-confirm="Delete this exam?"><button class="btn ghost" name="action" value="delete">{{icon "trash"}}Delete</button></form>{{end}}
+  {{end}}
+</header>
+
+<section class="tiles">
+  <div class="card tile timing rise" style="--i:1"><div class="k">{{icon "layers"}}Questions</div><div class="v mono">{{$e.Questions}}</div><div class="s">{{marks $e.TotalMarks}} marks</div></div>
+  <div class="card tile timing rise" style="--i:2"><div class="k">{{icon "clock"}}Time</div><div class="v mono">{{if $e.DurationSec}}{{mins $e.DurationSec}}{{else}}∞{{end}}</div><div class="s">−{{marks $e.NegativeMark}} per wrong answer</div></div>
+  <div class="card tile timing rise" style="--i:3"><div class="k">{{icon "users"}}Attempts</div><div class="v mono">{{$e.Attempts}}</div><div class="s">finished</div></div>
+  <div class="card tile timing rise {{if $e.Attempts}}good{{end}}" style="--i:4"><div class="k">{{icon "chart"}}Average</div><div class="v mono">{{if $e.Attempts}}{{printf "%.0f" $e.AvgPct}}%{{else}}—{{end}}</div><div class="s">{{if $e.PassMark}}pass mark {{marks $e.PassMark}}{{else}}no pass mark{{end}}</div></div>
+  <div class="card tile timing rise" style="--i:5"><div class="k">{{icon "eye"}}Status</div><div class="v" style="font-size:22px;margin-top:16px">{{if $e.Published}}<span class="chip green">published</span>{{else}}<span class="chip dashed">hidden</span>{{end}}</div></div>
+</section>
+
+<div class="grid g-2" style="align-items:start">
+  <section class="card rise" style="--i:6">
+    <div class="card-h"><h3 class="grow">Questions</h3><span class="tiny muted mono">% correct among finished attempts</span></div>
+    <div class="list">
+      {{range .Data.Questions}}
+      <a href="/admin/questions/{{.ID}}" style="text-decoration:none">
+        <span class="id mono tiny" style="width:28px">{{.Position}}</span>
+        <span style="flex:1;min-width:0"><span class="small {{if eq .Lang "bn"}}bn{{end}}">{{trunc .Stem 90}}</span><br><span class="tiny muted">{{.Subject}} → {{.Topic}}{{if ne .Status "published"}} · <b style="color:var(--omr)">{{.Status}}</b>{{end}}</span></span>
+        {{if .Answered}}<span class="chip tiny {{if lt (pct .Correct .Answered) 40}}red{{else if lt (pct .Correct .Answered) 70}}hl{{else}}green{{end}} mono">{{pct .Correct .Answered}}%</span>{{else}}<span class="tiny muted">—</span>{{end}}
+      </a>
+      {{end}}
+    </div>
+  </section>
+  <section class="card rise" style="--i:7">
+    <div class="card-h"><h3 class="grow">Attempts</h3></div>
+    {{template "attempts" .Data.Attempts}}
+  </section>
+</div>
+{{end}}

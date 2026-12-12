@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{{.Title}} · shothik. admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+<script src="/static/js/theme.js"></script>
+<script defer src="/static/vendor/htmx.min.js"></script>
+<script defer src="/static/js/admin.js"></script>
+{{block "head" .}}{{end}}
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 0.85 1"/></feComponentTransfer></filter>
+</svg>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+{{with .Flash}}<template id="flash" data-kind="{{.Kind}}" data-msg="{{.Msg}}"></template>{{end}}
+<div class="app">
+  <nav class="rail" aria-label="Admin">
+    <a class="logo" href="/admin" aria-label="shothik. admin home">স<i></i></a>
+    <div class="tag hide-m">ADMIN</div>
+    <a class="nav {{if eq .Nav "dashboard"}}on{{end}}" href="/admin" {{if eq .Nav "dashboard"}}aria-current="page"{{end}}>{{icon "chart"}}Dashboard</a>
+    <a class="nav {{if eq .Nav "questions"}}on{{end}}" href="/admin/questions">{{icon "layers"}}Questions</a>
+    <a class="nav {{if eq .Nav "review"}}on{{end}}" href="/admin/questions?status=review">{{icon "inbox"}}Review{{if .ReviewCount}}<span class="badge">{{.ReviewCount}}</span>{{end}}</a>
+    {{if .User.CanEdit}}
+    <a class="nav {{if eq .Nav "new"}}on{{end}}" href="/admin/questions/new">{{icon "plus"}}Add</a>
+    <a class="nav {{if eq .Nav "import"}}on{{end}}" href="/admin/import">{{icon "upload"}}Import</a>
+    {{end}}
+    <a class="nav {{if eq .Nav "exams"}}on{{end}}" href="/admin/exams">{{icon "target"}}Exams</a>
+    <a class="nav hide-m {{if eq .Nav "catalog"}}on{{end}}" href="/admin/catalog">{{icon "grid"}}Topics</a>
+    {{if .User.IsAdmin}}<a class="nav hide-m {{if eq .Nav "users"}}on{{end}}" href="/admin/users">{{icon "users"}}Users</a>{{end}}
+    <div class="spacer"></div>
+    <button class="btn ghost icon hide-m" type="button" onclick="Lite.toggle()" data-tip="Lite mode">{{icon "lite"}}</button>
+    <button class="btn ghost icon hide-m" type="button" onclick="Theme.toggle()" data-tip="Theme">{{icon "moon"}}</button>
+    <a class="btn ghost icon hide-m" href="/" data-tip="Student app">{{icon "home"}}</a>
+    <form method="post" action="/admin/logout" class="hide-m"><button class="btn ghost icon" data-tip="Sign out">{{icon "logout"}}</button></form>
+    <span class="avatar" data-tip="{{.User.Email}} · {{.User.Role}}" style="margin-top:8px">{{.User.Initials}}</span>
+  </nav>
+  <main class="main">
+    <div class="wrap">
+      {{template "content" .}}
+    </div>
+  </main>
+</div>
+</body>
+</html>

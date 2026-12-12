@@ -1,21 +1,39 @@
-// Command web runs the HTTP server.
+// Command web runs the shothik. server and its admin tasks.
 //
-// For now it serves the frontend prototype at / and production assets at
-// /static/. Module routes (auth, exam, report and so on) are mounted here as
-// they get built.
+//	web                     start the server (applies migrations first)
+//	web migrate             apply database migrations and exit
+//	web create-admin -email you@example.com -name "Your Name"
+//	web import [-publish=false] [-dry-run] content/bcs_44th.csv
 package main
 
 import (
+	"bufio"
 	"context"
 	"errors"
+	"flag"
+	"fmt"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
+	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/term"
+
+	"shothik/internal/admin"
+	"shothik/internal/app"
+	"shothik/internal/auth"
+	"shothik/internal/exam"
+	"shothik/internal/ingest"
 	"shothik/internal/platform/config"
+	"shothik/internal/platform/db"
 	"shothik/internal/platform/httpx"
+	"shothik/internal/platform/view"
 	"shothik/web"
 )
 
@@ -25,46 +43,272 @@ func main() {
 	if cfg.IsDev() {
 		log = slog.New(slog.NewTextHandler(os.Stdout, nil))
 	}
+	cmd := "serve"
+	args := os.Args[1:]
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		cmd, args = args[0], args[1:]
+	}
+	var err error
+	switch cmd {
+	case "serve":
+		err = serve(cfg, log)
+	case "migrate":
+		err = withDB(cfg, func(ctx context.Context, pool *pgxpool.Pool) error {
+			if err := db.Migrate(pool); err != nil {
+				return err
+			}
+			v, _ := db.MigrateStatus(pool)
+			fmt.Println("database is at migration", v)
+			return nil
+		})
+	case "create-admin":
+		err = createAdmin(cfg, args)
+	case "import":
+		err = importFile(cfg, args)
+	default:
+		err = fmt.Errorf("unknown command %q (use serve, migrate, create-admin or import)", cmd)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func withDB(cfg config.Config, fn func(context.Context, *pgxpool.Pool) error) error {
+	ctx := context.Background()
+	pool, err := db.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	return fn(ctx, pool)
+}
+
+func serve(cfg config.Config, log *slog.Logger) error {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	pool, err := db.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	if cfg.AutoMigrate {
+		if err := db.Migrate(pool); err != nil {
+			return fmt.Errorf("migrate: %w", err)
+		}
+	}
+
+	authSvc := auth.NewService(pool, !cfg.IsDev())
+	templates, reload := web.Templates(), false
+	if cfg.IsDev() {
+		// read templates from disk so edits show on refresh
+		if st, err := os.Stat("web/templates"); err == nil && st.IsDir() {
+			templates, reload = os.DirFS("web/templates"), true
+		}
+	}
+	exams := &exam.Service{DB: pool}
+	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Log: log,
+		View: &view.Renderer{FS: templates, Reload: reload, Funcs: admin.Funcs}}
+	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Log: log,
+		View: &view.Renderer{FS: templates, Reload: reload}}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
-	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(web.Static())))
-	mux.Handle("GET /", noCacheInDev(cfg, http.FileServerFS(web.Prototype())))
-
-	// TODO(phase1): mount module routes here, e.g.
-	//   auth.Mount(mux, deps); exam.Mount(mux, deps); analytics.Mount(mux, deps)
+	mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, r *http.Request) {
+		if err := pool.Ping(r.Context()); err != nil {
+			http.Error(w, "db down", http.StatusServiceUnavailable)
+			return
+		}
+		_, _ = w.Write([]byte("ok"))
+	})
+	mux.Handle("GET /static/", http.StripPrefix("/static/", cacheStatic(cfg, staticFS(cfg))))
+	mux.Handle("GET /demo/", http.StripPrefix("/demo/", noCache(http.FileServerFS(web.Prototype()))))
+	adm.Mount(mux)
+	site.Mount(mux)
 
 	var h http.Handler = mux
+	h = authSvc.Middleware(h)
+	h = http.NewCrossOriginProtection().Handler(h) // rejects cross-site POSTs (CSRF)
 	h = httpx.SecurityHeaders(h)
 	h = httpx.Recover(log, h)
 	h = httpx.Logger(log, h)
 
-	srv := &http.Server{Addr: cfg.Addr, Handler: h}
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
-
+	srv := &http.Server{Addr: cfg.Addr, Handler: h, ReadHeaderTimeout: 10 * time.Second}
 	go func() {
-		log.Info("web listening", "addr", "http://localhost"+cfg.Addr, "env", cfg.Env)
-		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			log.Error("listen", "err", err)
-			os.Exit(1)
+		t := time.NewTicker(6 * time.Hour)
+		defer t.Stop()
+		for {
+			authSvc.PurgeExpired(ctx)
+			select {
+			case <-ctx.Done():
+				return
+			case <-t.C:
+			}
 		}
 	}()
-
-	<-ctx.Done()
+	errc := make(chan error, 1)
+	go func() {
+		log.Info("web listening", "site", "http://localhost"+cfg.Addr, "admin", "http://localhost"+cfg.Addr+"/admin", "env", cfg.Env)
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			errc <- err
+		}
+	}()
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+	}
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.ShutdownTimeout)
 	defer cancel()
 	_ = srv.Shutdown(shutdownCtx)
 	log.Info("web stopped")
+	return nil
 }
 
-func noCacheInDev(cfg config.Config, next http.Handler) http.Handler {
-	if !cfg.IsDev() {
-		return next
+func staticFS(cfg config.Config) http.Handler {
+	var fsys fs.FS = web.Static()
+	if cfg.IsDev() {
+		if st, err := os.Stat("web/static"); err == nil && st.IsDir() {
+			fsys = os.DirFS("web/static")
+		}
 	}
+	return http.FileServerFS(fsys)
+}
+
+func cacheStatic(cfg config.Config, next http.Handler) http.Handler {
+	if cfg.IsDev() {
+		return noCache(next)
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		next.ServeHTTP(w, r)
+	})
+}
+
+func noCache(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		next.ServeHTTP(w, r)
+	})
+}
+
+// ── create-admin ───────────────────────────────────────────────────────
+
+func createAdmin(cfg config.Config, args []string) error {
+	fl := flag.NewFlagSet("create-admin", flag.ContinueOnError)
+	email := fl.String("email", "", "login email")
+	name := fl.String("name", "", "display name")
+	role := fl.String("role", "admin", "admin, editor or reviewer")
+	if err := fl.Parse(args); err != nil {
+		return err
+	}
+	if *email == "" {
+		return errors.New("usage: web create-admin -email you@example.com -name \"Your Name\"")
+	}
+	pw := os.Getenv("SHOTHIK_PASSWORD")
+	if pw == "" {
+		var err error
+		if pw, err = askPassword(); err != nil {
+			return err
+		}
+	}
+	return withDB(cfg, func(ctx context.Context, pool *pgxpool.Pool) error {
+		if err := db.Migrate(pool); err != nil {
+			return err
+		}
+		u, err := auth.NewService(pool, false).CreateStaff(ctx, *email, *name, pw, *role)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("✓ %s account ready: %s (id %d). Sign in at http://localhost%s/admin\n", u.Role, u.Email, u.ID, cfg.Addr)
+		return nil
+	})
+}
+
+func askPassword() (string, error) {
+	fd := int(os.Stdin.Fd())
+	if !term.IsTerminal(fd) {
+		line, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		return strings.TrimSpace(line), err
+	}
+	fmt.Print("Password (10+ characters): ")
+	a, err := term.ReadPassword(fd)
+	fmt.Println()
+	if err != nil {
+		return "", err
+	}
+	fmt.Print("Repeat password: ")
+	b, err := term.ReadPassword(fd)
+	fmt.Println()
+	if err != nil {
+		return "", err
+	}
+	if string(a) != string(b) {
+		return "", errors.New("passwords don't match")
+	}
+	return string(a), nil
+}
+
+// ── import ─────────────────────────────────────────────────────────────
+
+func importFile(cfg config.Config, args []string) error {
+	fl := flag.NewFlagSet("import", flag.ContinueOnError)
+	publish := fl.Bool("publish", true, "publish clean rows (rows with a note always go to review)")
+	dry := fl.Bool("dry-run", false, "only validate; don't import")
+	if err := fl.Parse(args); err != nil {
+		return err
+	}
+	if fl.NArg() != 1 {
+		return errors.New("usage: web import [-publish=false] [-dry-run] path/to/questions.csv")
+	}
+	path := fl.Arg(0)
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	format := ""
+	if strings.EqualFold(filepath.Ext(path), ".json") {
+		format = "json"
+	}
+	return withDB(cfg, func(ctx context.Context, pool *pgxpool.Pool) error {
+		if err := db.Migrate(pool); err != nil {
+			return err
+		}
+		svc := &ingest.Service{DB: pool}
+		id, err := svc.Preview(ctx, filepath.Base(path), format, raw, *publish, 0)
+		if err != nil {
+			return err
+		}
+		im, err := svc.Get(ctx, id)
+		if err != nil {
+			return err
+		}
+		if !*dry {
+			if im, err = svc.Commit(ctx, id, 0); err != nil {
+				return err
+			}
+		} else {
+			_ = svc.Discard(ctx, id)
+		}
+		for _, r := range im.Results {
+			for _, e := range r.Errors {
+				fmt.Printf("  line %d  ERROR  %s\n", r.Line, e)
+			}
+			for _, w := range r.Warnings {
+				fmt.Printf("  line %d  note   %s\n", r.Line, w)
+			}
+		}
+		c := im.Counts()
+		verb := "imported"
+		if *dry {
+			verb = "would import"
+		}
+		fmt.Printf("%s: %d rows → %s %d new, %d linked (asked again), %d duplicates skipped, %d errors\n",
+			path, len(im.Results), verb, c[ingest.StatusNew], c[ingest.StatusLinked], c[ingest.StatusDuplicate], c[ingest.StatusError])
+		if !*dry {
+			fmt.Printf("see it at http://localhost%s/admin/import/%d\n", cfg.Addr, id)
+		}
+		return nil
 	})
 }

@@ -1,0 +1,183 @@
+{{define "head"}}
+<script>
+function qedit(init) {
+  const L = { bn: ["ক", "খ", "গ", "ঘ"], en: ["A", "B", "C", "D"] };
+  return Object.assign({ dirty: false }, init, {
+    letter(i) { return (L[this.lang] || L.en)[i]; },
+    isBn(s) { return /[ঀ-৿]/.test(s || ""); },
+  });
+}
+</script>
+<script defer src="/static/vendor/alpine.min.js"></script>
+{{end}}
+
+{{define "content"}}
+{{$f := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">{{if $f.ID}}Question #{{$f.ID}} · v{{$f.Q.Version}}{{else}}New question{{end}}</div>
+    <h1>{{if $f.ID}}Edit and <span class="hl-mark">check</span>.{{else}}Write a <span class="hl-mark">new</span> question.{{end}}</h1>
+  </div>
+  {{if $f.ID}}
+    {{if $f.NextReview}}<a class="btn" href="/admin/questions/{{$f.NextReview}}">Next in review {{icon "right"}}</a>{{end}}
+    <a class="btn ghost" href="/admin/questions">{{icon "left"}}All questions</a>
+  {{end}}
+</header>
+
+<div class="formgrid" x-data="qedit({{json $f.Live}})">
+  <form id="qform" class="card timing rise" style="--i:1;padding:22px 22px 20px 30px" method="post"
+        action="{{if $f.ID}}/admin/questions/{{$f.ID}}{{else}}/admin/questions/new{{end}}" @input="dirty = true">
+    {{with $f.Errors}}
+    <div class="errs" role="alert"><b>Can't save yet:</b><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>
+    {{end}}
+
+    <div class="grid g-2" style="gap:12px">
+      <div class="fld" style="margin-top:0"><label for="subject_id">Subject</label>
+        <select class="inp" id="subject_id" name="subject_id" hx-get="/admin/topics" hx-target="#topic_id" hx-trigger="change">
+          {{range $f.Subjects}}<option value="{{.ID}}" {{if eq64 .ID $f.SubjectID}}selected{{end}}>{{.Name}}{{with .NameBn}} · {{.}}{{end}}</option>{{end}}
+        </select>
+      </div>
+      <div class="fld" style="margin-top:0"><label for="topic_id">Topic</label>
+        <select class="inp" id="topic_id" name="topic_id">
+          {{if not $f.Topics}}<option value="">No topics yet: type a new one ↓</option>{{end}}
+          {{range $f.Topics}}<option value="{{.ID}}" {{if eq64 .ID $f.TopicID}}selected{{end}}>{{.Name}}</option>{{end}}
+        </select>
+      </div>
+    </div>
+    <div class="fld"><label for="new_topic">…or a new topic <span class="tiny" style="text-transform:none;letter-spacing:0">(leave empty to use the one above)</span></label>
+      <input class="inp sm" id="new_topic" name="new_topic" value="{{$f.NewTopic}}" placeholder="e.g. Liberation War"></div>
+
+    <div class="fld"><label>Language</label>
+      <div class="seg" role="radiogroup">
+        <input type="radio" id="lang_bn" name="lang" value="bn" x-model="lang" {{if eq $f.Lang "bn"}}checked{{end}}><label for="lang_bn" class="bn">বাংলা</label>
+        <input type="radio" id="lang_en" name="lang" value="en" x-model="lang" {{if eq $f.Lang "en"}}checked{{end}}><label for="lang_en">English</label>
+      </div>
+    </div>
+
+    <div class="fld"><label for="stem">Question</label>
+      <textarea class="inp" id="stem" name="stem" rows="3" required x-model="stem" placeholder="Type the question exactly as in the paper">{{$f.Stem}}</textarea></div>
+
+    <div class="fld">
+      <label>Options · tap a bubble (or press 1–4) to mark the answer</label>
+      <div role="radiogroup" aria-label="Correct answer">
+      {{range $i, $o := $f.Options}}
+      <div class="optrow">
+        <input type="radio" id="correct{{$i}}" name="correct" value="{{$i}}" x-model.number="correct" {{if eq $i $f.Correct}}checked{{end}}>
+        <label class="bubble" for="correct{{$i}}" aria-label="Option {{$i}} is correct"><span x-text="letter({{$i}})">{{letter $f.Lang $i}}</span></label>
+        <input class="inp" name="opt{{$i}}" value="{{$o}}" required x-model="opts[{{$i}}]" aria-label="Option {{letter "en" $i}}">
+      </div>
+      {{end}}
+      </div>
+    </div>
+
+    <div class="fld"><label for="explanation">Explanation <span class="tiny" style="text-transform:none;letter-spacing:0">· why the answer is right (shown after the exam)</span></label>
+      <textarea class="inp" id="explanation" name="explanation" rows="4" x-model="expl">{{$f.Explanation}}</textarea></div>
+
+    <div class="grid g-2" style="gap:12px">
+      <div class="fld"><label>Difficulty</label>
+        <div class="seg">
+          {{range $d := seq 4}}
+          <input type="radio" id="diff{{$d}}" name="difficulty" value="{{$d}}" {{if eq $d $f.Difficulty}}checked{{end}}><label for="diff{{$d}}">{{if eq $d 0}}Not set{{else}}{{diffLabel $d}}{{end}}</label>
+          {{end}}
+        </div>
+      </div>
+      <div class="fld"><label for="status">Status</label>
+        <select class="inp" id="status" name="status">
+          {{range $f.Statuses}}<option value="{{.}}" {{if eq . $f.Status}}selected{{end}}>{{.}}</option>{{end}}
+        </select>
+      </div>
+    </div>
+
+    <div class="fld"><label>Source(s) · exam and year it appeared in</label>
+      {{range $f.Sources}}
+      <div class="row" style="margin-top:8px">
+        <input class="inp sm" name="src_exam" value="{{.Exam}}" placeholder="BCS Prelim / Model test" list="exams">
+        <input class="inp sm" name="src_year" value="{{.Year}}" placeholder="44th / 2023" style="max-width:140px">
+      </div>
+      {{end}}
+      <datalist id="exams"><option value="BCS Prelim"><option value="Bank Officer (Sonali)"><option value="Primary Asst. Teacher"><option value="NTRCA"><option value="Model test"></datalist>
+      <p class="hint">Same question in several papers? Add each one: students see “asked N times”.</p>
+    </div>
+
+    <div class="fld"><label for="review_note">Review note <span class="tiny" style="text-transform:none;letter-spacing:0">· staff only</span></label>
+      <input class="inp sm" id="review_note" name="review_note" value="{{$f.ReviewNote}}" placeholder="e.g. answer key may be wrong"></div>
+
+    {{if and (not $f.ID) $f.Errors}}
+    <label class="row small" style="margin-top:12px"><input type="checkbox" name="allow_dup" value="1"> Save anyway, even if it looks like a duplicate</label>
+    {{end}}
+
+    <div class="actions">
+      <span class="tiny muted"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves</span>
+      <span class="grow"></span>
+      <span class="tiny muted" x-show="dirty" x-cloak>unsaved changes</span>
+      {{if $f.ID}}
+        {{if eq $f.Status "review"}}<button class="btn" name="then" value="next">Save &amp; next {{icon "right"}}</button>{{end}}
+        <button class="btn primary">{{icon "check"}}Save</button>
+      {{else}}
+        <button class="btn" name="then" value="new">{{icon "plus"}}Save &amp; add another</button>
+        <button class="btn primary">{{icon "check"}}Save</button>
+      {{end}}
+    </div>
+  </form>
+
+  <aside class="sticky stack" style="gap:18px">
+    <section class="card preview rise" style="--i:2">
+      <div class="card-h"><span class="eyebrow grow">Student view · live</span>{{icon "eye"}}</div>
+      <p class="qtext" :class="isBn(stem) && 'bn'" x-text="stem || 'Your question appears here…'">{{$f.Stem}}</p>
+      <div class="stack">
+        <template x-for="(o, i) in opts" :key="i">
+          <div class="opt" :class="i === correct ? 'right' : ''">
+            <span class="bubble" :class="i === correct ? 'filled is-green' : ''" x-text="letter(i)"></span>
+            <span class="txt" :class="isBn(o) && 'bn'" x-text="o || '—'"></span>
+            <span x-show="i === correct" class="tiny mono" style="color:var(--green)">CORRECT</span>
+          </div>
+        </template>
+      </div>
+      <div class="note expl" :class="!expl && 'empty'"><b class="small">ব্যাখ্যা · Explanation</b><br>
+        <span x-text="expl || 'No explanation yet. Students will only see the answer.'" :class="isBn(expl) && 'bn'"></span></div>
+      <noscript><p class="muted small">Turn on JavaScript for the live preview.</p></noscript>
+    </section>
+
+    {{if $f.ID}}
+    <section class="card rise" style="--i:3">
+      <div class="card-h"><h3 class="grow">Status</h3><span class="chip {{statusClass $f.Q.Status}}">{{$f.Q.Status}}</span></div>
+      <div class="row wrap-r">
+        {{if ne $f.Q.Status "published"}}<form method="post" action="/admin/questions/{{$f.ID}}/status"><button class="btn sm green" name="status" value="published">{{icon "check"}}Publish</button></form>{{end}}
+        {{if ne $f.Q.Status "review"}}<form method="post" action="/admin/questions/{{$f.ID}}/status"><button class="btn sm" name="status" value="review">{{icon "inbox"}}Send to review</button></form>{{end}}
+        {{if ne $f.Q.Status "retired"}}<form method="post" action="/admin/questions/{{$f.ID}}/status" data-confirm="Retire this question? Students won't see it, but old results stay."><button class="btn sm" name="status" value="retired">{{icon "trash"}}Retire</button></form>{{end}}
+      </div>
+      <hr class="hr">
+      <dl class="kv">
+        <dt>Created</dt><dd>{{date $f.Q.CreatedAt}}{{with $f.Q.CreatedBy}} · {{.}}{{end}}</dd>
+        <dt>Updated</dt><dd>{{ago $f.Q.UpdatedAt}}</dd>
+        {{with $f.Q.ImportID}}<dt>Import</dt><dd><a href="/admin/import/{{.}}">#{{.}}</a></dd>{{end}}
+        <dt>Sources</dt><dd>{{range $i, $s := $f.Q.Sources}}{{if $i}}, {{end}}{{$s.Label}}{{else}}—{{end}}</dd>
+      </dl>
+    </section>
+
+    {{if gt (len $f.Versions) 1}}
+    <section class="card rise" style="--i:4">
+      <div class="card-h"><h3 class="grow">History</h3><span class="tiny muted mono">{{len $f.Versions}} versions</span></div>
+      <div class="list">
+        {{range $f.Versions}}
+        <div><span class="chip tiny mono">v{{.Version}}</span><span class="small" style="flex:1;min-width:0">{{trunc .Stem 60}}</span><span class="tiny muted nowrap">{{ago .CreatedAt}}</span></div>
+        {{end}}
+      </div>
+      <p class="hint">Old exam attempts keep pointing at the version the student saw.</p>
+    </section>
+    {{end}}
+
+    {{if $f.Similar}}
+    <section class="card rise" style="--i:5">
+      <div class="card-h"><h3 class="grow">Looks similar</h3>{{icon "copy"}}</div>
+      <div class="list">
+        {{range $f.Similar}}
+        <a href="/admin/questions/{{.ID}}" style="text-decoration:none"><span class="id mono tiny">#{{.ID}}</span><span class="small" style="flex:1;min-width:0">{{trunc .Stem 70}}</span><span class="chip tiny {{statusClass .Status}}">{{.Status}}</span></a>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+    {{end}}
+  </aside>
+</div>
+{{end}}
