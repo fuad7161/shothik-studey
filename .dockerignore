@@ -1,0 +1,12 @@
+.git
+.env
+*.log
+bin/
+tmp/
+backups/
+node_modules/
+.idea/
+.vscode/
+content/
+docs/
+*.md

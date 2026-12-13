@@ -1,4 +1,4 @@
-.PHONY: dev run worker build test vet fmt db-up db-down migrate admin import import-check
+.PHONY: dev run worker build test vet fmt db-up db-down migrate admin import import-check docker-build docker-run backup restore
 
 # Start Postgres, then the server → http://localhost:8080/admin  (demo: /demo/)
 dev: db-up run
@@ -43,3 +43,19 @@ import:
 # make import-check FILE=content/bcs_44th.csv  only validate, save nothing
 import-check:
 	go run ./cmd/web import -dry-run "$(FILE)"
+
+# ── deploy & backups (see docs/deploy.md) ───────────────────────────────
+docker-build:
+	docker build -t shothik:latest .
+
+# run the production image against your local Postgres → http://localhost:8080
+docker-run:
+	docker run --rm --network host -e DATABASE_URL="$${DATABASE_URL:-postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable}" -e PORT=8080 shothik:latest
+
+# make backup BACKUP_DATABASE_URL='postgresql://...'   (defaults to the local db)
+backup:
+	scripts/backup.sh
+
+# make restore FILE=backups/shothik-....dump [RESTORE_DATABASE_URL=...]
+restore:
+	scripts/restore.sh "$(FILE)"

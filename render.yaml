@@ -1,0 +1,17 @@
+# Render Blueprint: New → Blueprint → pick this repo. Render reads this file.
+services:
+  - type: web
+    name: shothik
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to Bangladesh
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true           # redeploy on every push to the branch
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DB_MAX_CONNS
+        value: "5"
+      - key: DATABASE_URL
+        sync: false            # you paste the Supabase URL in the dashboard; never commit it

@@ -18,6 +18,8 @@ make run                                          # student site → http://loca
 
 The server applies database migrations when it starts.
 
+**Going live for free** (Supabase + Render + Backblaze, Docker, backups and restore): see [`docs/deploy.md`](docs/deploy.md).
+
 ### Student site (`/`)
 
 | Page | What it does |
