@@ -551,7 +551,7 @@ func (h *Handler) importDiscard(w http.ResponseWriter, r *http.Request) {
 }
 
 const templateCSV = "\ufeffsubject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note,explanation\n" +
-	"GK,Bangladesh Affairs,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,,\n" +
+	"GK,National Symbols & Firsts,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,,\n" +
 	"Math,Percentage,en,Model test,,\"If 15% of a number is 45, what is the number?\",250,300,350,675,B,1,,\n"
 
 func (h *Handler) importTemplate(w http.ResponseWriter, r *http.Request) {

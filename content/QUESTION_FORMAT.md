@@ -16,7 +16,7 @@ subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
 | Column | Required | Allowed values / what to write |
 |---|---|---|
 | subject | yes | Bangla, English, Math, GK, Science, ICT, Mental Ability, Geography, Ethics |
-| topic | yes | Topic inside the subject, e.g. Bangladesh Affairs, Profit & Loss, Synonym |
+| topic | yes | Exact name from [`TOPICS.md`](TOPICS.md), e.g. National Symbols & Firsts, Profit & Loss, Synonym |
 | lang | yes | `bn` (Bangla) or `en` (English) |
 | source | yes | BCS Prelim, Bank Officer (Sonali), Primary Asst. Teacher, NTRCA, Model test |
 | year | past papers | Exam number or year: `44th`, `2023`. Leave blank for model tests |
@@ -39,10 +39,10 @@ subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
 
 ```
 subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
-GK,Bangladesh Affairs,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,
+GK,National Symbols & Firsts,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,
 Math,Profit & Loss,en,Bank Officer (Sonali),2023,"A shopkeeper buys an item for ৳800 and sells it for ৳920. What is the profit percentage?",12%,15%,18%,20%,B,2,
 English,Synonym,en,BCS Prelim,43rd,"Choose the word closest in meaning to ""Candid"".",Frank,Secretive,Cautious,Rude,A,,
-Bangla,Bangla Literature,bn,Primary Asst. Teacher,2022,‘গীতাঞ্জলি’ কাব্যগ্রন্থের রচয়িতা কে?,কাজী নজরুল ইসলাম,রবীন্দ্রনাথ ঠাকুর,জীবনানন্দ দাশ,মাইকেল মধুসূদন দত্ত,B,,
+Bangla,Rabindranath Tagore,bn,Primary Asst. Teacher,2022,‘গীতাঞ্জলি’ কাব্যগ্রন্থের রচয়িতা কে?,কাজী নজরুল ইসলাম,রবীন্দ্রনাথ ঠাকুর,জীবনানন্দ দাশ,মাইকেল মধুসূদন দত্ত,B,,
 Math,Percentage,en,Model test,,"If 15% of a number is 45, what is the number?",250,300,350,675,B,1,
 ```
 
@@ -68,9 +68,9 @@ content/bcs_44th/
 
 ```
 subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note,image
-Math,Geometry,bn,BCS Prelim,44th,চিত্রে ABC ত্রিভুজের ∠C এর মান কত?,30°,45°,60°,90°,C,2,,q07.png
-Mental Ability,Pattern,en,BCS Prelim,44th,Which figure comes next in the series?,img:q12_a.png,img:q12_b.png,img:q12_c.png,img:q12_d.png,B,3,,q12.png
-GK,Bangladesh Affairs,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,,
+Math,Triangles,bn,BCS Prelim,44th,চিত্রে ABC ত্রিভুজের ∠C এর মান কত?,30°,45°,60°,90°,C,2,,q07.png
+Mental Ability,Figure Series & Patterns,en,BCS Prelim,44th,Which figure comes next in the series?,img:q12_a.png,img:q12_b.png,img:q12_c.png,img:q12_d.png,B,3,,q12.png
+GK,National Symbols & Firsts,bn,BCS Prelim,44th,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,,
 ```
 
 Image rules:
@@ -88,7 +88,7 @@ Image rules:
 Generate [NUMBER] multiple-choice questions for Bangladesh government job exam preparation.
 
 Subject: [SUBJECT, e.g. GK]
-Topic: [TOPIC, e.g. Bangladesh Affairs]
+Topic: [TOPIC, exact name from TOPICS.md, e.g. Liberation War 1971]
 Language: [bn or en]
 Difficulty: [1 = easy, 2 = medium, 3 = hard, or "mixed"]
 Exam style: [e.g. BCS Prelim]
@@ -113,7 +113,7 @@ subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
 
 Example of correct output:
 subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
-GK,Bangladesh Affairs,bn,Model test,,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,
+GK,National Symbols & Firsts,bn,Model test,,বাংলাদেশের জাতীয় ফুল কোনটি?,শাপলা,গোলাপ,শিমুল,পদ্ম,A,1,
 Math,Percentage,en,Model test,,"If 15% of a number is 45, what is the number?",250,300,350,675,B,1,
 ```
 
