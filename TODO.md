@@ -149,7 +149,31 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [ ] Nightly job: recompute difficulty (§0 #8)
 
 ### 1.10 Content target (P1, non-code)
-- [ ] **3,000–5,000 verified questions** before launch
+Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md). Full topic list (298 topics, High/Medium/Low priority):
+[`content/TOPICS.md`](content/TOPICS.md), built from [`content/topics.csv`](content/topics.csv).
+**Goal: 50,000** (all High topics = 44,000 + the most-asked Medium). Every topic at target = 64,260.
+
+| Section | Subjects | High | Full |
+|---|---|---|---|
+| Bangla | Bangla | 6,850 | 10,510 |
+| English | English | 8,150 | 11,030 |
+| General Knowledge | GK | 11,000 | 15,700 |
+| Math & Reasoning | Math + Mental Ability | 7,250 | 11,760 |
+| Science & Others | Science + ICT + Geography + Ethics | 10,750 | 15,260 |
+
+- [ ] **Launch: 5,000 verified questions**, ≥ 25 in every High topic
+- [ ] Stage 2: 20,000, every High topic ≥ 40% of its target, every Medium topic ≥ 25
+- [ ] Stage 3: 50,000, all High topics at target, Medium ≥ 60%
+- [ ] Stage 4: 64,260, every topic at target
+- [ ] All available real past papers (BCS, Bank, Primary, NTRCA) imported and tagged with source + year
+- [ ] Every topic: difficulty mix ~30% easy / 50% medium / 20% hard
+- [ ] Current-affairs topics: review and retire questions older than ~2 years
+- [ ] Seed the subject/topic tree from `content/topics.csv` (topic group, priority, target; `exam_weight` from BCS marks) so imports don't create stray topics
+- [ ] Student topic selection: show High and Medium topics first, Low topics under "All topics" (needs a `priority` column on `topics`)
+- [ ] Import preview: treat an unknown topic name as an error by default (allow it only with an explicit "create topic" tick)
+- [ ] Require `difficulty` for publishing (CSV still allows blank for drafts)
+- [ ] Optional `subtopic` CSV column (the schema already supports it via `topics.parent_id`)
+- [ ] Admin "coverage" page: published count per topic vs target, difficulty mix, past-paper share
 - [ ] Write original explanations (copyright, PLAN risk #2)
 - [ ] Two-person check for every previous-year answer key
 

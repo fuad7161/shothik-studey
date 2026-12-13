@@ -9,6 +9,8 @@ Use this format every time you send questions. One question per line, CSV (UTF-8
 subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
 ```
 
+**Topic names (use exactly):** [`TOPICS.md`](TOPICS.md). **Targets and writing rules:** [`QUESTION_PLAN.md`](QUESTION_PLAN.md).
+
 ## Columns
 
 | Column | Required | Allowed values / what to write |

@@ -1,0 +1,299 @@
+subject,group,topic,priority,target,exams,covers
+Bangla,Literature,Charyapada,High,250,"BCS, Primary, NTRCA, Govt","চর্যাপদ: discovery, poets, language, era"
+Bangla,Literature,Middle Age Literature,High,350,"BCS, NTRCA, Govt","শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, অন্ধকার যুগ"
+Bangla,Literature,"Arakan Court, Translation & Puthi Literature",Medium,200,"BCS, NTRCA","আরাকান রাজসভা, অনুবাদ সাহিত্য, পুথি, রোমান্টিক প্রণয়োপাখ্যান"
+Bangla,Literature,Fort William College & Early Prose,Medium,150,"BCS, NTRCA","ফোর্ট উইলিয়াম কলেজ, উইলিয়াম কেরি, প্রথম গদ্য"
+Bangla,Literature,Michael Madhusudan Dutt,High,200,"BCS, Primary, NTRCA, Govt","মেঘনাদবধ কাব্য, সনেট, নাটক, প্রহসন"
+Bangla,Literature,Ishwar Chandra Vidyasagar,Medium,120,"BCS, NTRCA, Govt","গদ্যের জনক, বিরামচিহ্ন, রচনাবলি"
+Bangla,Literature,Bankim Chandra Chattopadhyay,High,200,"BCS, NTRCA, Govt","উপন্যাস, বঙ্গদর্শন, প্রবন্ধ"
+Bangla,Literature,Mir Mosharraf Hossain,Medium,120,"BCS, NTRCA, Govt","বিষাদ-সিন্ধু, জমিদার দর্পণ"
+Bangla,Literature,Rabindranath Tagore,High,450,"BCS, Bank, Primary, NTRCA, Govt","কাব্য, উপন্যাস, ছোটগল্প, নাটক, নোবেল, গান"
+Bangla,Literature,Kazi Nazrul Islam,High,400,"BCS, Bank, Primary, NTRCA, Govt","কাব্য, পত্রিকা, উপাধি, কারাবাস, গান"
+Bangla,Literature,Sarat Chandra Chattopadhyay,Medium,120,"BCS, NTRCA, Govt",উপন্যাস ও চরিত্র
+Bangla,Literature,Begum Rokeya & Women Writers,Medium,120,"BCS, Primary, NTRCA, Govt","সুলতানার স্বপ্ন, অবরোধবাসিনী, সুফিয়া কামাল"
+Bangla,Literature,Thirties Poets & Jibanananda Das,Medium,200,"BCS, NTRCA","তিরিশের পঞ্চকবি, রূপসী বাংলা, কল্লোল যুগ"
+Bangla,Literature,Jasimuddin & Folk-life Poets,Medium,150,"BCS, Primary, NTRCA, Govt","পল্লীকবি, নকশী কাঁথার মাঠ, বন্দে আলী মিয়া"
+Bangla,Literature,Other Pre-1947 Writers,Medium,300,"BCS, NTRCA","প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, তারাশঙ্কর, কায়কোবাদ, সুকান্ত, ফররুখ"
+Bangla,Literature,Bangladesh-era Poets,High,350,"BCS, Primary, NTRCA, Govt","শামসুর রাহমান, আল মাহমুদ, শহীদ কাদরী, নির্মলেন্দু গুণ, হেলাল হাফিজ"
+Bangla,Literature,Bangladesh-era Novelists & Story Writers,High,400,"BCS, NTRCA, Govt","সৈয়দ ওয়ালীউল্লাহ, শওকত ওসমান, জহির রায়হান, হুমায়ূন আহমেদ, আখতারুজ্জামান ইলিয়াস"
+Bangla,Literature,Bangladesh-era Dramatists,Medium,150,"BCS, NTRCA","মুনীর চৌধুরী, সৈয়দ শামসুল হক, সেলিম আল দীন"
+Bangla,Literature,Language Movement & Liberation War Literature,High,250,"BCS, Primary, NTRCA, Govt",একুশের সংকলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য
+Bangla,Literature,"Essays, Autobiography & Travel Writing",Low,100,"BCS, NTRCA","প্রবন্ধ, আত্মজীবনী, ভ্রমণকাহিনি"
+Bangla,Literature,Pen Names & Titles,High,250,"BCS, Bank, Primary, NTRCA, Govt","ছদ্মনাম, উপাধি"
+Bangla,Literature,Famous Lines & Quotations,High,250,"BCS, Primary, NTRCA, Govt",বিখ্যাত পঙ্‌ক্তি ও উক্তি: কার রচনা
+Bangla,Literature,Periodicals & Magazines,Medium,150,"BCS, NTRCA","সমাচার দর্পণ, সবুজপত্র, কল্লোল, ধূমকেতু, সওগাত"
+Bangla,Literature,Literary Firsts & Movements,Medium,150,"BCS, NTRCA, Govt","প্রথম উপন্যাস/নাটক/সনেট, সাহিত্য আন্দোলন"
+Bangla,Literature,Folk Literature,Medium,120,"BCS, NTRCA","মৈমনসিংহ গীতিকা, লোকগীতি, ছড়া, ধাঁধা"
+Bangla,Literature,Literary Characters,Medium,150,"BCS, NTRCA, Govt",বিখ্যাত চরিত্র: কোন রচনার
+Bangla,Literature,Literary Forms,Low,80,"BCS, NTRCA","মহাকাব্য, গীতিকবিতা, সনেট, ছোটগল্পের বৈশিষ্ট্য"
+Bangla,Grammar,Bangla Language & Dialects,High,200,"BCS, Primary, NTRCA, Govt","ভাষার উৎপত্তি, উপভাষা, সাধু-চলিত রীতি"
+Bangla,Grammar,Phonetics & Letters,High,250,"BCS, Bank, Primary, NTRCA, Govt","ধ্বনি, বর্ণ, উচ্চারণস্থান, ণত্ব-ষত্ব বিধান"
+Bangla,Grammar,Sandhi,High,250,"BCS, Bank, Primary, NTRCA, Govt","স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি, নিপাতনে সিদ্ধ"
+Bangla,Grammar,Word Origin,High,250,"BCS, Primary, NTRCA, Govt","তৎসম, তদ্ভব, অর্ধ-তৎসম, দেশি, বিদেশি শব্দ"
+Bangla,Grammar,Samas,High,300,"BCS, Bank, Primary, NTRCA, Govt",সমাস ও ব্যাসবাক্য
+Bangla,Grammar,Prakriti & Pratyay,Medium,200,"BCS, NTRCA",কৃৎ ও তদ্ধিত প্রত্যয়
+Bangla,Grammar,Upasarga,High,200,"BCS, Primary, NTRCA, Govt","বাংলা, তৎসম ও বিদেশি উপসর্গ"
+Bangla,Grammar,Parts of Speech,High,250,"BCS, Bank, Primary, NTRCA, Govt","পদ প্রকরণ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া"
+Bangla,Grammar,Karak & Bibhakti,High,250,"BCS, Bank, Primary, NTRCA, Govt",কারক ও বিভক্তি
+Bangla,Grammar,"Verb, Tense & Mood",Medium,150,"BCS, NTRCA, Govt","ক্রিয়ার কাল, ভাব, ধাতু"
+Bangla,Grammar,Gender & Number,Medium,150,"BCS, Primary, NTRCA, Govt","লিঙ্গ, বচন"
+Bangla,Grammar,Spelling,High,300,"BCS, Bank, Primary, NTRCA, Govt","শুদ্ধ বানান, প্রমিত বানানের নিয়ম"
+Bangla,Grammar,Correct Sentence,High,250,"BCS, Bank, Primary, NTRCA, Govt","শুদ্ধ বাক্য, অপপ্রয়োগ, বাহুল্য দোষ"
+Bangla,Grammar,Synonyms,High,250,"BCS, Bank, Primary, NTRCA, Govt",সমার্থক শব্দ
+Bangla,Grammar,Antonyms,High,200,"BCS, Bank, Primary, NTRCA, Govt",বিপরীতার্থক শব্দ
+Bangla,Grammar,One-word Substitution,High,250,"BCS, Bank, Primary, NTRCA, Govt",এক কথায় প্রকাশ
+Bangla,Grammar,Idioms,High,300,"BCS, Bank, Primary, NTRCA, Govt",বাগধারা
+Bangla,Grammar,Proverbs,Medium,100,"Primary, NTRCA, Govt",প্রবাদ-প্রবচন
+Bangla,Grammar,Sentence Types & Transformation,Medium,150,"BCS, Primary, NTRCA","সরল, জটিল, যৌগিক বাক্য, বাচ্য"
+Bangla,Grammar,Punctuation,Medium,100,"BCS, Primary, NTRCA, Govt",যতিচিহ্ন ও বিরামকাল
+Bangla,Grammar,Similar-sounding Words,Medium,100,"BCS, NTRCA, Govt",সমোচ্চারিত ভিন্নার্থক শব্দ
+Bangla,Grammar,Terminology,Medium,150,"BCS, Bank, NTRCA, Govt",পারিভাষিক শব্দ (English → বাংলা)
+Bangla,Grammar,Prosody & Figures of Speech,Low,100,"BCS, NTRCA","ছন্দ, অলংকার"
+Bangla,Grammar,Word Doubling & Onomatopoeia,Low,80,"BCS, NTRCA","দ্বিরুক্ত শব্দ, ধ্বন্যাত্মক শব্দ"
+English,Grammar,Noun & Number,High,250,"BCS, Bank, Primary, NTRCA, Govt","Kinds of noun, plural forms, collective nouns"
+English,Grammar,Pronoun,High,250,"BCS, Bank, Primary, NTRCA, Govt","Case, reflexive, relative pronouns"
+English,Grammar,Adjective & Degree,High,250,"BCS, Bank, Primary, NTRCA, Govt","Degrees of comparison, order of adjectives"
+English,Grammar,Adverb,Medium,150,"BCS, Bank, NTRCA, Govt",Kinds and position of adverbs
+English,Grammar,Article,High,250,"BCS, Bank, Primary, NTRCA, Govt","a, an, the, omission"
+English,Grammar,Preposition,High,350,"BCS, Bank, Primary, NTRCA, Govt",Appropriate prepositions
+English,Grammar,Conjunction,Medium,150,"BCS, Bank, NTRCA, Govt",Coordinating and correlative conjunctions
+English,Grammar,"Verb Forms: Gerund, Participle & Infinitive",High,350,"BCS, Bank, NTRCA, Govt","Non-finite verbs, causative verbs"
+English,Grammar,Tense & Right Form of Verbs,High,350,"BCS, Bank, Primary, NTRCA, Govt","All tenses, sequence of tense"
+English,Grammar,Modals,Medium,150,"BCS, Bank, NTRCA","can, may, must, should, used to"
+English,Grammar,Subject-Verb Agreement,High,300,"BCS, Bank, NTRCA, Govt",
+English,Grammar,Voice,High,250,"BCS, Bank, Primary, NTRCA, Govt",Active and passive
+English,Grammar,Narration,High,250,"BCS, Bank, Primary, NTRCA, Govt",Direct and indirect speech
+English,Grammar,Conditional Sentences,High,200,"BCS, Bank, NTRCA, Govt","If-clauses, wish, as if, it is time"
+English,Grammar,Sentence Types & Transformation,Medium,200,"BCS, Bank, NTRCA","Simple, complex, compound"
+English,Grammar,Question Tag,Medium,100,"Primary, NTRCA, Govt",
+English,Grammar,Parts of Speech Identification,High,200,"BCS, Bank, Primary, NTRCA, Govt",Same word as different parts of speech
+English,Grammar,Sentence Correction,High,400,"BCS, Bank, NTRCA, Govt","Error detection, correct sentence"
+English,Grammar,Phrasal & Group Verbs,High,300,"BCS, Bank, NTRCA, Govt","look after, put off, give in…"
+English,Grammar,Punctuation & Capitalization,Low,80,"Primary, NTRCA",
+English,Vocabulary,Synonym,High,500,"BCS, Bank, Primary, NTRCA, Govt",
+English,Vocabulary,Antonym,High,400,"BCS, Bank, Primary, NTRCA, Govt",
+English,Vocabulary,Idioms & Phrases,High,350,"BCS, Bank, Primary, NTRCA, Govt",
+English,Vocabulary,One-word Substitution,High,350,"BCS, Bank, NTRCA, Govt",
+English,Vocabulary,Spelling,High,300,"BCS, Bank, Primary, NTRCA, Govt",Correctly or wrongly spelt words
+English,Vocabulary,Sentence Completion,High,300,"BCS, Bank, NTRCA, Govt",Fill in the blank with the right word
+English,Vocabulary,Word Analogy,Medium,150,"Bank, Govt",
+English,Vocabulary,Foreign Words & Phrases,Medium,150,"BCS, Bank, NTRCA","Latin and French phrases: bona fide, de facto…"
+English,Vocabulary,Confusing Words,Medium,150,"BCS, Bank, NTRCA","Homonyms, homophones, affect/effect"
+English,Vocabulary,Proverbs,Medium,100,"Primary, NTRCA, Govt",
+English,Vocabulary,Translation,Medium,200,"BCS, Primary, NTRCA, Govt",Bangla → English and English → Bangla
+English,Vocabulary,Reading Comprehension,Medium,200,"Bank, Govt",Short passage with questions
+English,Literature,English Literature: Ages & Periods,High,300,"BCS, NTRCA",Names and dates of literary ages and movements
+English,Literature,Old & Middle English Period,Medium,150,"BCS, NTRCA","Beowulf, Chaucer"
+English,Literature,Elizabethan Age & Shakespeare,High,400,"BCS, NTRCA, Govt","Shakespeare's plays and sonnets, Marlowe, Spenser"
+English,Literature,Puritan & Restoration Age,Medium,200,"BCS, NTRCA","Milton, Dryden, Bunyan"
+English,Literature,18th Century Literature,Medium,200,"BCS, NTRCA","Pope, Swift, Johnson, Defoe, rise of the novel"
+English,Literature,Romantic Age,High,400,"BCS, NTRCA","Wordsworth, Coleridge, Byron, Shelley, Keats"
+English,Literature,Victorian Age,High,350,"BCS, NTRCA","Tennyson, Browning, Dickens, Hardy, the Brontës"
+English,Literature,Modern & Postmodern Literature,High,300,"BCS, NTRCA","Eliot, Yeats, Joyce, Woolf, Shaw, Beckett"
+English,Literature,American Literature,Medium,200,"BCS, NTRCA","Whitman, Hemingway, Frost, Faulkner"
+English,Literature,World Literature in English,Low,150,"BCS, NTRCA","Greek classics, Irish, Indian and Commonwealth writers"
+English,Literature,Literary Terms & Devices,High,250,"BCS, NTRCA","Sonnet, elegy, satire, metaphor, irony"
+English,Literature,Famous Lines & Quotations,Medium,200,"BCS, NTRCA",Who wrote this line
+GK,Bangladesh Affairs,Ancient Bengal,High,350,"BCS, Primary, NTRCA, Govt","জনপদ, মৌর্য, গুপ্ত, শশাঙ্ক, পাল, সেন"
+GK,Bangladesh Affairs,Sultanate & Mughal Bengal,High,350,"BCS, NTRCA, Govt","Ilyas Shahi, Hussain Shahi, Subah Bangla"
+GK,Bangladesh Affairs,Baro Bhuiyan & Nawabi Period,Medium,200,"BCS, NTRCA, Govt","Isa Khan, Murshid Quli Khan, Siraj-ud-Daulah"
+GK,Bangladesh Affairs,British Rule in Bengal,High,300,"BCS, Primary, NTRCA, Govt","Plassey, Buxar, Permanent Settlement, Governors-General"
+GK,Bangladesh Affairs,Reform & Anti-British Movements,High,300,"BCS, NTRCA, Govt","Fakir-Sannyasi, Titumir, Faraizi, Sepoy Mutiny, 1905 partition, Khilafat"
+GK,Bangladesh Affairs,Lahore Resolution & Partition of 1947,High,200,"BCS, Primary, NTRCA, Govt",
+GK,Bangladesh Affairs,Language Movement 1952,High,300,"BCS, Bank, Primary, NTRCA, Govt",
+GK,Bangladesh Affairs,Pakistan-era Politics (1947–1970),High,400,"BCS, Bank, Primary, NTRCA, Govt","1954 election, 6 points, Agartala case, 1969 uprising, 1970 election"
+GK,Bangladesh Affairs,Liberation War 1971,High,700,"BCS, Bank, Primary, NTRCA, Govt","Events, sectors, Mujibnagar govt, gallantry awards, surrender"
+GK,Bangladesh Affairs,Political History since 1972,Medium,300,"BCS, NTRCA, Govt","Governments, major events, 1990 and 2024 uprisings"
+GK,Bangladesh Affairs,Constitution: Making & Features,High,250,"BCS, Bank, Primary, NTRCA, Govt","Drafting committee, adoption, preamble, state principles"
+GK,Bangladesh Affairs,Constitution: Articles & Parts,High,400,"BCS, Bank, NTRCA, Govt","Fundamental rights, parts, schedules, important articles"
+GK,Bangladesh Affairs,Constitutional Amendments,High,250,"BCS, NTRCA, Govt",
+GK,Bangladesh Affairs,Parliament,High,250,"BCS, Primary, NTRCA, Govt","Jatiya Sangsad, Speaker, standing committees, sessions"
+GK,Bangladesh Affairs,"President, Prime Minister & Executive",Medium,200,"BCS, NTRCA, Govt","Powers, cabinet, ministries"
+GK,Bangladesh Affairs,Judiciary & Law,Medium,200,"BCS, NTRCA, Govt","Supreme Court, lower courts, important laws"
+GK,Bangladesh Affairs,Constitutional Bodies,High,200,"BCS, Bank, NTRCA, Govt","Election Commission, PSC, Comptroller & Auditor General, Attorney General, Ombudsman"
+GK,Bangladesh Affairs,Local Government & Administration,High,250,"BCS, Primary, NTRCA, Govt","Divisions, districts, upazilas, union parishad, city corporations"
+GK,Bangladesh Affairs,Elections in Bangladesh,Medium,150,"BCS, NTRCA, Govt",
+GK,Bangladesh Affairs,Population & Census,High,200,"BCS, Bank, NTRCA, Govt","Census results, density, literacy, BBS"
+GK,Bangladesh Affairs,"Budget, GDP & Economic Indicators",High,300,"BCS, Bank, NTRCA, Govt","Budget, GDP, per-capita income, inflation, Economic Review"
+GK,Bangladesh Affairs,Agriculture & Food,High,250,"BCS, Bank, Primary, NTRCA, Govt","Crops, research institutes, fisheries, livestock"
+GK,Bangladesh Affairs,Industry & Trade,High,250,"BCS, Bank, NTRCA, Govt","RMG, export and import, EPZs, remittance"
+GK,Bangladesh Affairs,Mineral & Energy Resources,High,250,"BCS, Bank, NTRCA, Govt","Gas fields, coal, power plants, Rooppur"
+GK,Bangladesh Affairs,Transport & Communication,High,250,"BCS, Bank, Primary, NTRCA, Govt","Padma Bridge, metro rail, ports, airports, Karnaphuli tunnel"
+GK,Bangladesh Affairs,Development Plans & Mega Projects,Medium,200,"BCS, Bank, NTRCA","Five-year plans, Delta Plan 2100, SDG progress"
+GK,Bangladesh Affairs,Banking & Finance,Medium,250,"Bank, BCS","Bangladesh Bank, banks, stock exchanges, monetary policy, mobile banking"
+GK,Bangladesh Affairs,Education & Health,Medium,150,"BCS, Primary, NTRCA, Govt","Universities, education policy, health indicators"
+GK,Bangladesh Affairs,"Culture, Festivals & Arts",Medium,200,"BCS, Primary, NTRCA, Govt","Festivals, music, film, painting, crafts"
+GK,Bangladesh Affairs,Archaeological Sites & Heritage,High,250,"BCS, Primary, NTRCA, Govt","Paharpur, Mahasthangarh, Mainamati, Sixty Dome Mosque, World Heritage"
+GK,Bangladesh Affairs,Ethnic Communities,Medium,150,"BCS, NTRCA, Govt",Small ethnic groups and where they live
+GK,Bangladesh Affairs,National Symbols & Firsts,High,250,"BCS, Bank, Primary, NTRCA, Govt","National symbols, anthem, first in Bangladesh"
+GK,Bangladesh Affairs,Notable Persons & National Awards,Medium,200,"BCS, Primary, NTRCA, Govt","Ekushey Padak, Independence Award, famous personalities"
+GK,Bangladesh Affairs,Sports in Bangladesh,Medium,150,"BCS, Bank, NTRCA, Govt",
+GK,Bangladesh Affairs,Media & Press,Low,100,"BCS, NTRCA","Newspapers, BTV, Bangladesh Betar, BSS"
+GK,Bangladesh Affairs,Foreign Relations of Bangladesh,High,300,"BCS, Bank, NTRCA, Govt","Ganges Treaty, maritime boundary, Rohingya, CHT Accord, enclaves"
+GK,Bangladesh Affairs,Defence & Security,Low,100,"BCS, Govt","Armed forces, BGB, Coast Guard, UN peacekeeping"
+GK,Bangladesh Affairs,Organizations & Institutions,Medium,150,"BCS, Bank, NTRCA, Govt","Govt bodies, NGOs, research institutes"
+GK,Bangladesh Affairs,Bangladesh Current Affairs,High,600,"BCS, Bank, Primary, NTRCA, Govt",Last ~2 years: review and retire older ones
+GK,International Affairs,Ancient Civilizations,Medium,200,"BCS, NTRCA, Govt","Mesopotamia, Egypt, Indus, Greek, Roman, Chinese"
+GK,International Affairs,Medieval & Modern World History,Medium,250,"BCS, NTRCA, Govt","Renaissance, French and Russian revolutions, empires"
+GK,International Affairs,World War I & II,High,300,"BCS, Bank, NTRCA, Govt",
+GK,International Affairs,Cold War & After,Medium,150,"BCS, NTRCA","Cold War, Soviet collapse, unipolar world"
+GK,International Affairs,Subcontinent History & Independence Movements,Medium,200,"BCS, NTRCA, Govt","Indian National Congress, Muslim League, leaders"
+GK,International Affairs,United Nations: Structure & Charter,High,350,"BCS, Bank, Primary, NTRCA, Govt","Main organs, Secretary-General, veto, charter"
+GK,International Affairs,UN Specialized Agencies,High,300,"BCS, Bank, NTRCA, Govt","UNESCO, WHO, ILO, FAO, UNICEF, UNHCR: HQs and heads"
+GK,International Affairs,UN Peacekeeping,Medium,150,"BCS, Govt",Missions and Bangladesh's role
+GK,International Affairs,Regional Organizations,High,350,"BCS, Bank, NTRCA, Govt","SAARC, ASEAN, BIMSTEC, EU, AU, GCC"
+GK,International Affairs,Political & Military Alliances,High,300,"BCS, Bank, NTRCA, Govt","NATO, OIC, Commonwealth, NAM, G7, G20, BRICS, SCO, QUAD"
+GK,International Affairs,International Financial Institutions,High,250,"BCS, Bank, NTRCA","IMF, World Bank, ADB, AIIB, WTO, IsDB"
+GK,International Affairs,"Countries, Capitals & Currencies",High,400,"BCS, Bank, Primary, NTRCA, Govt","Capitals, currencies, parliaments, news agencies"
+GK,International Affairs,"Treaties, Agreements & Conferences",High,300,"BCS, Bank, NTRCA, Govt",
+GK,International Affairs,International Conflicts,High,300,"BCS, Bank, NTRCA, Govt","Palestine, Ukraine, Kashmir, Myanmar, Korea"
+GK,International Affairs,World Leaders,Medium,200,"BCS, Bank, NTRCA, Govt",Heads of state and government
+GK,International Affairs,Nobel Prize & International Awards,High,250,"BCS, Bank, Primary, NTRCA, Govt","Nobel, Oscar, Booker, Magsaysay"
+GK,International Affairs,International Sports,Medium,200,"BCS, Bank, NTRCA, Govt","Olympics, football and cricket World Cups"
+GK,International Affairs,"Famous Books, People & Discoveries",Medium,150,"BCS, NTRCA, Govt",
+GK,International Affairs,World Economy & Trade,Medium,150,"BCS, Bank",Trade blocs and global economic indicators
+GK,International Affairs,International Days & Years,Medium,150,"BCS, Bank, Primary, NTRCA, Govt",
+GK,International Affairs,"World Firsts, Largest & Nicknames",Medium,200,"BCS, Bank, Primary, NTRCA, Govt","Largest, smallest, first, nicknames of places"
+GK,International Affairs,International Current Affairs,High,500,"BCS, Bank, Primary, NTRCA, Govt",Last ~2 years: review and retire older ones
+Math,Arithmetic,Number System & Divisibility,High,400,"BCS, Bank, Primary, NTRCA, Govt","Natural, prime, rational numbers, remainders, digits"
+Math,Arithmetic,LCM & HCF,High,250,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Fractions & Decimals,Medium,200,"Bank, Primary, Govt",
+Math,Arithmetic,Square & Cube Roots,Medium,150,"Bank, Primary, Govt",Including surds
+Math,Arithmetic,Simplification,Medium,150,"Bank, Primary, Govt",BODMAS
+Math,Arithmetic,Percentage,High,350,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Profit & Loss,High,350,"BCS, Bank, Primary, NTRCA, Govt",Including discount
+Math,Arithmetic,Ratio & Proportion,High,300,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Partnership,Medium,100,"Bank, Govt",
+Math,Arithmetic,Mixture & Alligation,Medium,100,"Bank, Govt",
+Math,Arithmetic,Average,High,250,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Ages,Medium,150,"Bank, Primary, Govt",
+Math,Arithmetic,Simple Interest,High,200,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Compound Interest,High,150,"BCS, Bank, Govt",
+Math,Arithmetic,Time & Work,High,250,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Pipes & Cisterns,Medium,100,"Bank, Govt",
+Math,Arithmetic,"Speed, Time & Distance",High,250,"BCS, Bank, Primary, NTRCA, Govt",
+Math,Arithmetic,Trains & Boats,Medium,150,"Bank, Govt",Trains and boats and streams
+Math,Algebra,Algebraic Expressions & Identities,High,300,"BCS, Bank, Primary, NTRCA, Govt","(a+b)², a³+b³, finding values"
+Math,Algebra,Factorization,High,200,"BCS, Primary, NTRCA, Govt",
+Math,Algebra,Linear Equations,High,250,"BCS, Bank, Primary, NTRCA, Govt",Including word problems
+Math,Algebra,Quadratic Equations,Medium,200,"BCS, Bank, NTRCA",
+Math,Algebra,Inequalities,Medium,100,"BCS, Bank",
+Math,Algebra,Indices,High,200,"BCS, Bank, NTRCA, Govt",
+Math,Algebra,Logarithms,High,200,"BCS, Bank, NTRCA",
+Math,Algebra,Series & Sequences,High,250,"BCS, Bank, NTRCA, Govt",Arithmetic and geometric series
+Math,Algebra,Sets & Venn Diagrams,High,200,"BCS, Bank, NTRCA, Govt",
+Math,Algebra,Functions & Relations,Low,100,BCS,
+Math,Algebra,Permutation & Combination,Medium,150,"BCS, Bank",
+Math,Algebra,Probability,Medium,150,"BCS, Bank",
+Math,Algebra,Statistics,Medium,150,"BCS, Bank, NTRCA","Mean, median, mode"
+Math,Geometry,Lines & Angles,High,200,"BCS, Primary, NTRCA, Govt",
+Math,Geometry,Triangles,High,350,"BCS, Bank, Primary, NTRCA, Govt","Properties, Pythagoras, congruence, similarity"
+Math,Geometry,Quadrilaterals & Polygons,High,250,"BCS, Primary, NTRCA, Govt",
+Math,Geometry,Circles,High,200,"BCS, Bank, NTRCA, Govt",
+Math,Geometry,Coordinate Geometry,Low,100,"BCS, Bank",
+Math,Geometry,Area & Perimeter,High,250,"BCS, Bank, Primary, NTRCA, Govt",Plane figures
+Math,Geometry,Volume & Surface Area,Medium,200,"BCS, Bank, Govt","Cube, cuboid, cylinder, cone, sphere"
+Math,Geometry,Trigonometric Ratios & Identities,Medium,200,"BCS, NTRCA",
+Math,Geometry,Heights & Distances,Medium,100,"BCS, Bank",
+Math,Data,Data Interpretation,Medium,200,"Bank, BCS","Tables, bar charts, pie charts"
+Mental Ability,Verbal Reasoning,Verbal Analogy,High,250,"BCS, Bank, Govt",
+Mental Ability,Verbal Reasoning,Classification & Odd One Out,High,250,"BCS, Bank, Govt",
+Mental Ability,Verbal Reasoning,Coding-Decoding,High,250,"BCS, Bank, Govt",
+Mental Ability,Verbal Reasoning,Blood Relations,High,200,"BCS, Bank, Govt",
+Mental Ability,Verbal Reasoning,Direction Sense,High,200,"BCS, Bank, Govt",
+Mental Ability,Verbal Reasoning,Seating Arrangement & Ranking,Medium,250,"BCS, Bank",
+Mental Ability,Verbal Reasoning,Syllogism,Medium,200,"BCS, Bank",
+Mental Ability,Verbal Reasoning,Statements & Conclusions,Medium,150,"BCS, Bank","Assumptions, arguments, courses of action"
+Mental Ability,Numerical Reasoning,Number Series,High,300,"BCS, Bank, Govt",
+Mental Ability,Numerical Reasoning,Letter & Alphanumeric Series,High,200,"BCS, Bank, Govt",
+Mental Ability,Numerical Reasoning,Clock,Medium,150,"BCS, Bank, Govt",
+Mental Ability,Numerical Reasoning,Calendar,Medium,150,"BCS, Bank, Govt",
+Mental Ability,Numerical Reasoning,Mathematical Operations & Symbols,Medium,100,"BCS, Bank",
+Mental Ability,Problem Solving,Logical Puzzles,Medium,150,"BCS, Bank",
+Mental Ability,Problem Solving,Mechanical Reasoning,Medium,120,BCS,"Gears, levers, pulleys, simple machines"
+Mental Ability,Spatial Ability,Figure Series & Patterns,Medium,150,"BCS, Bank",Needs images
+Mental Ability,Spatial Ability,Cubes & Dice,Low,100,"BCS, Bank",Needs images
+Mental Ability,Spatial Ability,Mirror & Water Images,Low,80,"BCS, Bank",Needs images
+Mental Ability,Spatial Ability,Counting Figures,Low,80,"BCS, Bank",Needs images
+Mental Ability,Spatial Ability,Paper Folding & Embedded Figures,Low,80,BCS,Needs images
+Science,Physics,Units & Measurement,Medium,150,"BCS, Primary, NTRCA, Govt","SI units, instruments"
+Science,Physics,Motion & Force,High,200,"BCS, Primary, NTRCA, Govt","Newton's laws, friction, momentum"
+Science,Physics,"Work, Energy & Power",Medium,150,"BCS, NTRCA, Govt",
+Science,Physics,Gravitation,Medium,120,"BCS, NTRCA, Govt",
+Science,Physics,Properties of Matter,Medium,120,"BCS, NTRCA, Govt","Pressure, density, buoyancy, surface tension"
+Science,Physics,Heat & Temperature,High,200,"BCS, Primary, NTRCA, Govt",
+Science,Physics,Light & Optics,High,250,"BCS, Primary, NTRCA, Govt","Reflection, refraction, lenses, colours"
+Science,Physics,Sound & Waves,High,200,"BCS, Primary, NTRCA, Govt",
+Science,Physics,Electricity,High,250,"BCS, Primary, NTRCA, Govt","Current, resistance, circuits, units"
+Science,Physics,Magnetism & Electromagnetism,Medium,150,"BCS, NTRCA, Govt",
+Science,Physics,Modern Physics,Medium,150,"BCS, NTRCA","Atom, radioactivity, nuclear energy, semiconductors"
+Science,Physics,Astronomy & Solar System,High,200,"BCS, Primary, NTRCA, Govt","Planets, satellites, space missions"
+Science,Chemistry,States of Matter,Medium,120,"BCS, Primary, NTRCA",
+Science,Chemistry,Atomic Structure & Periodic Table,High,200,"BCS, NTRCA, Govt",
+Science,Chemistry,"Elements, Compounds & Gases",High,250,"BCS, Primary, NTRCA, Govt","Metals, non-metals, alloys, important gases"
+Science,Chemistry,"Chemical Reactions, Acids, Bases & Salts",High,200,"BCS, NTRCA, Govt","pH, oxidation, chemical changes"
+Science,Chemistry,Everyday Chemistry,High,250,"BCS, Primary, NTRCA, Govt","Fertilizers, soap, fuels, plastics, food additives"
+Science,Chemistry,Organic Chemistry Basics,Low,80,"BCS, NTRCA",
+Science,Biology,Cells & Classification of Life,High,200,"BCS, Primary, NTRCA, Govt",
+Science,Biology,Plant Life,High,250,"BCS, Primary, NTRCA, Govt","Photosynthesis, plant parts, scientific names"
+Science,Biology,Animal Life,High,200,"BCS, Primary, NTRCA, Govt","Classification, scientific names, characteristics"
+Science,Biology,Microorganisms,High,150,"BCS, NTRCA, Govt","Bacteria, viruses, fungi"
+Science,Biology,Genetics & Evolution,Medium,150,"BCS, NTRCA","DNA, heredity, blood groups"
+Science,Biology,Human Body Systems,High,350,"BCS, Primary, NTRCA, Govt","Digestion, blood, heart, nervous system, glands"
+Science,Biology,"Nutrition, Vitamins & Minerals",High,200,"BCS, Primary, NTRCA, Govt",
+Science,Biology,Diseases & Health,High,250,"BCS, Primary, NTRCA, Govt","Causes, vaccines, epidemics"
+Science,Biology,Biotechnology,Low,80,"BCS, NTRCA",
+Science,General,Inventions & Discoveries,High,200,"BCS, Bank, Primary, NTRCA, Govt",Inventors and scientists
+Science,General,Everyday Science,Medium,150,"BCS, Primary, NTRCA, Govt",Science behind daily-life things
+ICT,Fundamentals,Computer Basics & History,High,300,"BCS, Bank, Primary, NTRCA, Govt",
+ICT,Fundamentals,Generations & Types of Computers,Medium,150,"BCS, Bank, NTRCA, Govt",
+ICT,Hardware,Input & Output Devices,High,250,"BCS, Bank, Primary, NTRCA, Govt",
+ICT,Hardware,"CPU, Memory & Storage",High,350,"BCS, Bank, NTRCA, Govt","Processor, RAM, ROM, cache, storage units"
+ICT,Fundamentals,Number Systems & Codes,High,300,"BCS, Bank, NTRCA, Govt","Binary, octal, hex, ASCII, Unicode"
+ICT,Fundamentals,Logic Gates & Boolean Algebra,High,200,"BCS, Bank, NTRCA",
+ICT,Software,Software Basics,High,200,"BCS, Bank, NTRCA, Govt","System vs application software, licences"
+ICT,Software,Operating Systems,Medium,200,"BCS, Bank, NTRCA, Govt",
+ICT,Software,MS Office & Productivity Tools,High,300,"Bank, Primary, Govt","Word, Excel, PowerPoint, shortcuts"
+ICT,Software,Programming Languages & Concepts,Medium,200,"BCS, Bank, NTRCA",
+ICT,Software,Database & SQL,Medium,200,"BCS, Bank, NTRCA",
+ICT,Networking,Data Communication,Medium,200,"BCS, Bank, NTRCA","Transmission modes, media, bandwidth"
+ICT,Networking,Network Types & Topology,High,250,"BCS, Bank, NTRCA, Govt","LAN, MAN, WAN, topologies, devices"
+ICT,Networking,Internet & Web,High,300,"BCS, Bank, Primary, NTRCA, Govt","Protocols, IP, DNS, browsers, HTML"
+ICT,Networking,Email & Social Media,Medium,100,"Bank, Primary, Govt",
+ICT,Networking,Mobile & Wireless Technology,Medium,150,"BCS, Bank, NTRCA","2G–5G, Wi-Fi, Bluetooth, satellites"
+ICT,Modern ICT,Cyber Security & Cyber Crime,High,250,"BCS, Bank, NTRCA, Govt","Virus, malware, phishing, encryption"
+ICT,Modern ICT,Emerging Technologies,High,250,"BCS, Bank, NTRCA, Govt","AI, IoT, blockchain, cloud, robotics"
+ICT,Modern ICT,E-Governance & Digital Services,Medium,150,"BCS, Bank, Govt","Digital Bangladesh, a2i, online services"
+ICT,Modern ICT,ICT Laws & Ethics,Medium,100,"BCS, Govt","ICT Act, cyber security law, intellectual property"
+ICT,Fundamentals,ICT Abbreviations & Terms,High,200,"BCS, Bank, Primary, NTRCA, Govt",Full forms and meanings
+Geography,Physical Geography,Earth & Universe,High,200,"BCS, Primary, NTRCA, Govt","Earth's layers, latitude and longitude, time zones"
+Geography,Physical Geography,"Landforms, Rocks & Soils",Medium,150,"BCS, NTRCA",
+Geography,Physical Geography,Atmosphere & Weather,High,200,"BCS, NTRCA, Govt","Layers of the atmosphere, winds, rainfall"
+Geography,Physical Geography,Climate Zones,Medium,150,"BCS, NTRCA",
+Geography,Physical Geography,"Oceans, Seas & Currents",Medium,150,"BCS, NTRCA, Govt",
+Geography,World Geography,"Continents, Rivers, Mountains & Straits",High,300,"BCS, Bank, Primary, NTRCA, Govt","World physical features, borders"
+Geography,World Geography,Population & Urbanization,Low,100,BCS,
+Geography,World Geography,World Natural Resources,Low,100,BCS,"Oil, minerals, major producers"
+Geography,Bangladesh Geography,"Bangladesh: Location, Area & Borders",High,200,"BCS, Bank, Primary, NTRCA, Govt",
+Geography,Bangladesh Geography,"Bangladesh: Rivers, Haors & Wetlands",High,250,"BCS, Bank, Primary, NTRCA, Govt",
+Geography,Bangladesh Geography,"Bangladesh: Hills, Islands & Forests",High,200,"BCS, Primary, NTRCA, Govt","Natural regions, Sundarbans, Saint Martin's"
+Geography,Bangladesh Geography,Bangladesh: Climate & Seasons,Medium,100,"BCS, Primary, NTRCA",
+Geography,Environment,Environment & Pollution,High,200,"BCS, Primary, NTRCA, Govt","Air, water, soil and noise pollution, ozone layer"
+Geography,Environment,Climate Change & Global Warming,High,250,"BCS, Bank, NTRCA, Govt","Greenhouse gases, sea-level rise, impact on Bangladesh"
+Geography,Environment,International Climate Agreements,High,200,"BCS, Bank, NTRCA, Govt","COP, Kyoto, Paris, IPCC, UNFCCC"
+Geography,Environment,Biodiversity & Conservation,Medium,150,"BCS, NTRCA","Protected areas, Ramsar sites, endangered species"
+Geography,Disaster Management,Natural Disasters,High,250,"BCS, Primary, NTRCA, Govt","Cyclone, flood, earthquake, tsunami, drought"
+Geography,Disaster Management,Disaster Management in Bangladesh,High,200,"BCS, NTRCA, Govt","Policy, Standing Orders on Disaster, warning signals, shelters"
+Geography,Physical Geography,"Maps, GIS & Remote Sensing",Low,80,BCS,
+Ethics,Ethics & Values,Ethics: Concepts & Philosophers,High,200,"BCS, NTRCA","Branches of ethics, Plato, Aristotle, Kant"
+Ethics,Ethics & Values,Values & Morality,High,200,"BCS, NTRCA","Types of values, sources of morality"
+Ethics,Ethics & Values,"Religion, Culture & Values",Medium,100,BCS,
+Ethics,Ethics & Values,Family & Social Values,Low,80,BCS,Socialization and the family's role
+Ethics,Ethics & Values,Emotional Intelligence & Leadership,Low,80,BCS,
+Ethics,Good Governance,Good Governance: Concepts & Elements,High,250,"BCS, NTRCA, Govt",
+Ethics,Good Governance,"Rule of Law, Human Rights & Democracy",High,200,"BCS, NTRCA, Govt",
+Ethics,Good Governance,"Accountability, Transparency & RTI",High,150,"BCS, Govt",Right to Information Act
+Ethics,Good Governance,National Integrity Strategy,High,150,BCS,
+Ethics,Good Governance,Corruption & Anti-Corruption,Medium,150,"BCS, Govt",Anti-Corruption Commission
+Ethics,Good Governance,Public Service Ethics,Medium,150,"BCS, Govt","Code of conduct, civil service values"
+Ethics,Good Governance,E-Governance & Citizen Charter,Medium,100,"BCS, Govt",
