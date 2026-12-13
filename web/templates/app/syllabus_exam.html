@@ -1,0 +1,52 @@
+{{define "content"}}{{$e := .Data.E}}{{$back := printf "/syllabus/%s" $e.Key}}
+<a class="syl-back rise" href="/syllabus">{{icon "left"}}{{t "All exams"}}</a>
+<header class="syl-head rise" style="--i:1">
+  <h1>{{$e.Title $.Lang}}</h1>
+  <p>{{$e.Intro $.Lang}}</p>
+  <div class="syl-facts">
+    {{template "examfacts" $e}}
+    {{if eq $e.Tag "official"}}<span class="tag ok">{{icon "check"}}{{t "official pattern"}}</span>{{else}}<span class="tag">{{t (printf "%s pattern" $e.Tag)}}</span>{{end}}
+  </div>
+  <p class="syl-note">{{$e.Note $.Lang}}</p>
+</header>
+
+<section class="card syl-marks rise" style="--i:2">
+  <h2 class="syl-h3">{{t "Marks per section"}}</h2>
+  <ol>
+    {{range $i, $s := .Data.Sections}}
+    <li><a href="#s{{$i}}">
+      <span class="mname">{{$s.Name}}</span>
+      <span class="mtrack"><i style="--w:{{$s.Bar}}%;--i:{{$i}}"></i></span>
+      <span class="mnum">{{$s.Marks}}</span>
+    </a></li>
+    {{end}}
+  </ol>
+</section>
+
+<div class="tabbox rise" style="--i:3" data-tabs>
+<div class="tabbar" role="tablist" aria-label="{{t "Sections"}}">
+  {{range $i, $s := .Data.Sections}}<button type="button" role="tab" id="tab-s{{$i}}" aria-controls="s{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{$s.Marks}}</span></button>{{end}}
+</div>
+{{range $i, $s := .Data.Sections}}
+<section class="card syl-sec" id="s{{$i}}" role="tabpanel" aria-labelledby="tab-s{{$i}}">
+  <header>
+    <h2 class="syl-h3">{{$s.Name}}</h2>
+    <span class="mpill">{{tf "%d marks" $s.Marks}}</span>
+  </header>
+  {{range $s.Buckets}}
+    {{if eq .Level.Code "L"}}
+    <details class="bucket lo">
+      <summary><i class="ldot lo"></i>{{t .Level.Label}} <span class="bcount">{{len .Topics}}</span></summary>
+      <div class="tlist">{{range .Topics}}{{template "topicrow" dict "T" . "Back" $back}}{{end}}</div>
+    </details>
+    {{else}}
+    <div class="bucket">
+      <h3 class="bhead"><i class="ldot {{.Level.Class}}"></i>{{t .Level.Label}} <span class="bcount">{{len .Topics}}</span></h3>
+      <div class="tlist">{{range .Topics}}{{template "topicrow" dict "T" . "Back" $back}}{{end}}</div>
+    </div>
+    {{end}}
+  {{end}}
+</section>
+{{end}}
+</div>
+{{end}}

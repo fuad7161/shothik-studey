@@ -1,7 +1,7 @@
 # shothik. question bank plan
 
 **Goal: 50,000 questions** for the general part of every govt job exam (BCS, bank, Primary, NTRCA, other 9th–20th grade posts).
-Full coverage of every topic is **64,260** (see [`TOPICS.md`](TOPICS.md)). Format for sending questions: [`QUESTION_FORMAT.md`](QUESTION_FORMAT.md).
+Full coverage of every topic is **64,960** (see [`TOPICS.md`](TOPICS.md)). Format for sending questions: [`QUESTION_FORMAT.md`](QUESTION_FORMAT.md).
 
 The `subject` and `topic` columns in every CSV **must use the names in `TOPICS.md` exactly**.
 The importer creates a new topic for any name it doesn't know, so `Profit and Loss` and `Profit & Loss`
@@ -11,14 +11,14 @@ would become two topics and split a student's analytics.
 
 | # | Section | Subjects (CSV `subject`) | High | Full coverage | BCS Prelim marks* |
 |---|---|---|---|---|---|
-| 1 | Bangla | Bangla | 6,850 | 10,510 | 35 |
-| 2 | English | English | 8,150 | 11,030 | 35 |
-| 3 | General Knowledge | GK (Bangladesh Affairs + International Affairs) | 11,000 | 15,700 | 30 + 20 |
-| 4 | Math & Reasoning | Math + Mental Ability | 7,250 | 11,760 | 15 + 15 |
-| 5 | Science & Others | Science + ICT + Geography + Ethics | 10,750 | 15,260 | 15 + 15 + 10 + 10 |
-| | **Total** | | **44,000** | **64,260** | 200 |
+| 1 | Bangla | Bangla | 6,850 | 10,510 | 30 |
+| 2 | English | English | 8,150 | 11,030 | 30 |
+| 3 | General Knowledge | GK (Bangladesh, International, Economy & Banking) | 11,000 | 16,150 | 25 + 25 |
+| 4 | Math & Reasoning | Math + Mental Ability | 7,250 | 11,760 | 20 + 15 |
+| 5 | Science & Others | Science + ICT + Geography + Ethics | 11,000 | 15,510 | 15 + 15 + 10 + 15 |
+| | **Total** | | **44,250** | **64,960** | 200 |
 
-\* 200-mark BCS Prelim pattern. Check it against the latest circular. The marks set each topic's `exam_weight`.
+\* 50th BCS circular (Nov 2025). The patterns of all 12 exams (BPSC, banks, teaching, police & uniformed, ministries & state bodies) are in [`exams.json`](exams.json), and each topic's importance per exam is in `topics.csv`. Students see both on the Syllabus page (`/syllabus`).
 
 Priority levels (High / Medium / Low) are defined in `TOPICS.md`. Students' topic selection shows High and Medium
 topics first, and Low topics only under "All topics".
@@ -29,7 +29,7 @@ topics first, and Low topics only under "All topics".
 | Launch | 5,000 | ≥ 25 in every High topic |
 | Stage 2 | 20,000 | ≥ 40% of every High topic, ≥ 25 in every Medium topic |
 | Stage 3 | 50,000 | All High topics at target, Medium topics ≥ 60% |
-| Stage 4 | 64,260 | Every topic at target (includes Low) |
+| Stage 4 | 64,960 | Every topic at target (includes Low) |
 
 Add all real past-paper questions first (BCS, Bank, Primary, NTRCA). They are the most valuable and count toward the topic targets.
 
@@ -37,7 +37,7 @@ Add all real past-paper questions first (BCS, Bank, Primary, NTRCA). They are th
 
 ## Topic list
 
-The full list of **298 topics** (with priority, question count, which exams ask it and what it covers)
+The full list of **301 topics** (with priority, question count, which exams ask it and what it covers)
 is in [`TOPICS.md`](TOPICS.md), built from [`topics.csv`](topics.csv). Topic names there are the exact
 names to use in the CSV `topic` column. Edit `topics.csv`, then run `python3 scripts/topics_md.py`.
 
@@ -83,7 +83,7 @@ Update after each import batch (or replace with the admin page, see TODO 1.10).
 |---|---|---|
 | Bangla | 10,510 | 0 |
 | English | 11,030 | 0 |
-| GK | 15,700 | 0 |
+| GK | 16,150 | 0 |
 | Math & Reasoning | 11,760 | 0 |
-| Science & Others | 15,260 | 0 |
-| **Total** | **64,260** | **0** |
+| Science & Others | 15,510 | 0 |
+| **Total** | **64,960** | **0** |

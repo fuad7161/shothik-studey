@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="{{.Lang}}">
 <head>
-<title>{{.Title}} · shothik.</title>
+<title>{{t .Title}} · shothik.</title>
 {{template "headcommon" .}}
 {{block "head" .}}{{end}}
 </head>
@@ -9,15 +9,17 @@
 {{template "chrome" .}}
 <div class="app">
   <nav class="rail" aria-label="Main">
-    <a class="logo" href="/" aria-label="shothik. home">স<i></i></a>
-    <a class="nav {{if eq .Nav "home"}}on{{end}}" href="/">{{icon "home"}}Home</a>
-    <a class="nav" href="/#practice">{{icon "target"}}Practice</a>
-    <a class="nav {{if eq .Nav "history"}}on{{end}}" href="/history">{{icon "chart"}}Results</a>
-    {{if .User.IsStaff}}<a class="nav" href="/admin">{{icon "settings"}}Admin</a>{{end}}
+    <a class="logo" href="/" aria-label="{{t "shothik. home"}}">স<i></i></a>
+    <a class="nav {{if eq .Nav "home"}}on{{end}}" href="/">{{icon "home"}}{{t "Home"}}</a>
+    <a class="nav" href="/#practice">{{icon "target"}}{{t "Practice"}}</a>
+    <a class="nav {{if eq .Nav "syllabus"}}on{{end}}" href="/syllabus">{{icon "book"}}{{t "Syllabus"}}</a>
+    <a class="nav {{if eq .Nav "history"}}on{{end}}" href="/history">{{icon "chart"}}{{t "Results"}}</a>
+    {{if .User.IsStaff}}<a class="nav" href="/admin">{{icon "settings"}}{{t "Admin"}}</a>{{end}}
+    {{template "langswitch" .}}
     <div class="spacer"></div>
-    <button class="btn ghost icon hide-m" type="button" onclick="Lite.toggle()" data-tip="Lite mode">{{icon "lite"}}</button>
-    <button class="btn ghost icon hide-m" type="button" onclick="Theme.toggle()" data-tip="Theme">{{icon "moon"}}</button>
-    <form method="post" action="/logout" class="hide-m"><button class="btn ghost icon" data-tip="Log out">{{icon "logout"}}</button></form>
+    <button class="btn ghost icon hide-m" type="button" onclick="Lite.toggle()" data-tip="{{t "Lite mode"}}">{{icon "lite"}}</button>
+    <button class="btn ghost icon hide-m" type="button" onclick="Theme.toggle()" data-tip="{{t "Theme"}}">{{icon "moon"}}</button>
+    <form method="post" action="/logout" class="hide-m"><button class="btn ghost icon" data-tip="{{t "Log out"}}">{{icon "logout"}}</button></form>
     <span class="avatar" data-tip="{{.User.Name}} · {{.User.Email}}" style="margin-top:8px">{{.User.Initials}}</span>
   </nav>
   <main class="main">

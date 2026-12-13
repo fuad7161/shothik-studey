@@ -2,51 +2,51 @@
 {{$e := .Data.E}}
 <header class="page-h rise">
   <div class="grow">
-    <div class="eyebrow">{{$e.ModeLabel}}{{if not $e.Published}} · hidden (staff preview){{end}}</div>
+    <div class="eyebrow">{{t $e.ModeLabel}}{{if not $e.Published}} · {{t "hidden (staff preview)"}}{{end}}</div>
     <h1>{{$e.Title}}</h1>
     {{with $e.Description}}<p>{{.}}</p>{{end}}
   </div>
-  <a class="btn ghost" href="/">{{icon "left"}}Home</a>
+  <a class="btn ghost" href="/">{{icon "left"}}{{t "Home"}}</a>
 </header>
 
 <div class="grid g-3" style="align-items:start">
   <section class="card timing rise span-2" style="--i:1;padding:24px 24px 22px 32px">
     <div class="tiles" style="margin-bottom:6px">
-      <div><div class="lbl">Questions</div><div class="big-score" style="font-size:40px">{{$e.Questions}}</div></div>
-      <div><div class="lbl">Time</div><div class="big-score" style="font-size:40px">{{if $e.DurationSec}}{{mins $e.DurationSec}}{{else}}∞{{end}}</div></div>
-      <div><div class="lbl">Marks</div><div class="big-score" style="font-size:40px">{{marks $e.TotalMarks}}</div></div>
-      <div><div class="lbl">Wrong answer</div><div class="big-score" style="font-size:40px;color:var(--red)">−{{marks $e.NegativeMark}}</div></div>
+      <div><div class="lbl">{{t "Questions"}}</div><div class="big-score" style="font-size:40px">{{$e.Questions}}</div></div>
+      <div><div class="lbl">{{t "Time"}}</div><div class="big-score" style="font-size:40px">{{if $e.DurationSec}}{{mins $e.DurationSec}}{{else}}∞{{end}}</div></div>
+      <div><div class="lbl">{{t "Marks"}}</div><div class="big-score" style="font-size:40px">{{marks $e.TotalMarks}}</div></div>
+      <div><div class="lbl">{{t "Wrong answer"}}</div><div class="big-score" style="font-size:40px;color:var(--red)">−{{marks $e.NegativeMark}}</div></div>
     </div>
     <hr class="hr">
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.9">
-      <li>{{if $e.DurationSec}}The timer starts when you press <b>Start</b>, and it keeps running even if you close the page.{{else}}There's no time limit.{{end}}</li>
-      <li>Each correct answer earns its marks.{{if $e.NegativeMark}} Each <b>wrong</b> answer costs <b>{{marks $e.NegativeMark}}</b>. A blank costs nothing.{{end}}</li>
-      <li>Answers save automatically. If your connection drops, they're kept on your phone and sent when you're back online.</li>
-      {{if $e.PassMark}}<li>Pass mark: <b>{{marks $e.PassMark}}</b>.</li>{{end}}
+      <li>{{if $e.DurationSec}}{{if isbn}}<b>শুরু</b> চাপলেই সময় গোনা শুরু হয়, পেজ বন্ধ করলেও সময় চলতে থাকে।{{else}}The timer starts when you press <b>Start</b>, and it keeps running even if you close the page.{{end}}{{else}}{{t "There's no time limit."}}{{end}}</li>
+      <li>{{t "Each correct answer earns its marks."}}{{if $e.NegativeMark}} {{if isbn}}প্রতিটি <b>ভুল</b> উত্তরে কাটা যাবে <b>{{marks $e.NegativeMark}}</b>। উত্তর না দিলে কিছু কাটা যায় না।{{else}}Each <b>wrong</b> answer costs <b>{{marks $e.NegativeMark}}</b>. A blank costs nothing.{{end}}{{end}}</li>
+      <li>{{t "Answers save automatically. If your connection drops, they're kept on your phone and sent when you're back online."}}</li>
+      {{if $e.PassMark}}<li>{{t "Pass mark:"}} <b>{{marks $e.PassMark}}</b>.</li>{{end}}
     </ul>
     <div class="actions">
       <form method="post" action="/exams/{{$e.ID}}/start" style="display:contents">
-        <button class="btn ghost" name="practice" value="1" data-tip="No timer, answers shown right away">{{icon "target"}}Practice mode</button>
+        <button class="btn ghost" name="practice" value="1" data-tip="{{t "No timer, answers shown right away"}}">{{icon "target"}}{{t "Practice mode"}}</button>
       </form>
       <span class="grow"></span>
       <form method="post" action="/exams/{{$e.ID}}/start">
-        <button class="btn omr lg">{{icon "play"}}Start exam</button>
+        <button class="btn omr lg">{{icon "play"}}{{t "Start exam"}}</button>
       </form>
     </div>
   </section>
 
   <section class="card rise" style="--i:2">
-    <div class="card-h"><h3 class="grow">Your attempts</h3></div>
+    <div class="card-h"><h3 class="grow">{{t "Your attempts"}}</h3></div>
     {{if .Data.Mine}}
     <div class="list">
       {{range .Data.Mine}}
       <a href="/attempts/{{.ID}}" style="text-decoration:none">
-        <span style="flex:1"><b class="small">{{ago .StartedAt}}</b><br><span class="tiny muted">{{if .Practice}}practice{{else}}exam{{end}} · {{.Correct}}✓ {{.Wrong}}✗ {{.Skipped}}–</span></span>
-        {{if eq .Status "running"}}<span class="chip tiny hl">continue</span>{{else}}<b class="mono">{{marks .Score}}<span class="muted tiny">/{{marks .TotalMarks}}</span></b>{{end}}
+        <span style="flex:1"><b class="small">{{ago .StartedAt}}</b><br><span class="tiny muted">{{if .Practice}}{{t "practice"}}{{else}}{{t "exam"}}{{end}} · {{.Correct}}✓ {{.Wrong}}✗ {{.Skipped}}–</span></span>
+        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{marks .Score}}<span class="muted tiny">/{{marks .TotalMarks}}</span></b>{{end}}
       </a>
       {{end}}
     </div>
-    {{else}}<p class="muted small">Not taken yet. Good luck!</p>{{end}}
+    {{else}}<p class="muted small">{{t "Not taken yet. Good luck!"}}</p>{{end}}
   </section>
 </div>
 {{end}}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="{{.Lang}}">
 <head>
 <title>{{.Data.A.Title}} · shothik.</title>
 {{template "headcommon" .}}
@@ -13,14 +13,14 @@
 <div x-data="exam(window.ATTEMPT)" x-init="init()" @keydown.window="key($event)" :style="`--fs:${fs}`" x-cloak>
 
   <header class="ex-top">
-    <a class="exit" href="/" aria-label="Leave exam" data-tip="Leave: answers are saved" @click="flush(true)">×</a>
+    <a class="exit" href="/" aria-label="{{t "Leave exam"}}" data-tip="{{t "Leave: answers are saved"}}" @click="flush(true)">×</a>
     <div class="ex-title">
       <h1>{{$a.Title}}</h1>
-      <div class="meta"><span x-text="qs.length"></span> Q · <span x-text="practice ? 'practice: answers shown right away' : (A.neg ? '−' + A.neg + ' per wrong' : 'no negative marking')"></span></div>
+      <div class="meta"><span x-text="trf('{0} Q', qs.length)"></span> · <span x-text="practice ? tr('practice: answers shown right away') : (A.neg ? trf('−{0} per wrong', A.neg) : tr('no negative marking'))"></span></div>
     </div>
 
     <template x-if="timed">
-      <div class="timer" :class="{ warn: left <= 300, crit: left <= 60 }" role="timer" :aria-label="`Time left ${fmt(left)}`">
+      <div class="timer" :class="{ warn: left <= 300, crit: left <= 60 }" role="timer" :aria-label="trf('Time left {0}', fmt(left))">
         <svg viewBox="0 0 36 36" class="ring" style="--c: var(--omr)">
           <circle class="track" cx="18" cy="18" r="15" stroke-width="4"/>
           <circle cx="18" cy="18" r="15" stroke-width="4" fill="none" stroke="var(--omr)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" :stroke-dashoffset="100 - (left / A.duration) * 100" style="transition: stroke-dashoffset 1s linear"/>
@@ -29,21 +29,21 @@
       </div>
     </template>
     <template x-if="practice">
-      <div class="combo" data-tip="Correct in a row">{{icon "flame"}}<span x-text="combo"></span></div>
+      <div class="combo" data-tip="{{t "Correct in a row"}}">{{icon "flame"}}<span x-text="combo"></span></div>
     </template>
 
     <div class="save hide-sm" :class="save" aria-live="polite">
       <span x-show="save === 'offline'">{{icon "offline"}}</span><span x-show="save !== 'offline'">{{icon "cloud"}}</span>
-      <span x-text="save === 'saving' ? 'saving…' : save === 'offline' ? 'offline · kept' : save === 'error' ? 'retrying…' : 'saved'"></span>
+      <span x-text="tr(save === 'saving' ? 'saving…' : save === 'offline' ? 'offline · kept' : save === 'error' ? 'retrying…' : 'saved')"></span>
     </div>
     <div class="row hide-sm" style="gap:4px">
-      <button class="btn sm icon ghost" type="button" @click="font(-1)" data-tip="Smaller text">{{icon "minus"}}</button>
-      <button class="btn sm icon ghost" type="button" @click="font(1)" data-tip="Bigger text">{{icon "plus"}}</button>
-      <button class="btn sm icon ghost" type="button" @click="Theme.toggle()" data-tip="Theme">{{icon "moon"}}</button>
-      <button class="btn sm icon ghost" type="button" @click="help = true" data-tip="Shortcuts (?)">{{icon "keyboard"}}</button>
+      <button class="btn sm icon ghost" type="button" @click="font(-1)" data-tip="{{t "Smaller text"}}">{{icon "minus"}}</button>
+      <button class="btn sm icon ghost" type="button" @click="font(1)" data-tip="{{t "Bigger text"}}">{{icon "plus"}}</button>
+      <button class="btn sm icon ghost" type="button" @click="Theme.toggle()" data-tip="{{t "Theme"}}">{{icon "moon"}}</button>
+      <button class="btn sm icon ghost" type="button" @click="help = true" data-tip="{{t "Shortcuts (?)"}}">{{icon "keyboard"}}</button>
     </div>
-    <button class="btn omr" type="button" @click="confirm = true" x-show="!practice">{{icon "send"}}<span class="hide-sm">Submit</span></button>
-    <button class="btn green" type="button" @click="confirm = true" x-show="practice">{{icon "check"}}<span class="hide-sm">Finish</span></button>
+    <button class="btn omr" type="button" @click="confirm = true" x-show="!practice">{{icon "send"}}<span class="hide-sm">{{t "Submit"}}</span></button>
+    <button class="btn green" type="button" @click="confirm = true" x-show="practice">{{icon "check"}}<span class="hide-sm">{{t "Finish"}}</span></button>
   </header>
 
   <main class="ex-body">
@@ -58,14 +58,14 @@
                 <span class="chip dashed" x-text="q.topic"></span>
                 <span class="chip omr" x-show="q.source">{{icon "sparkle"}}<span x-text="q.source"></span></span>
               </div>
-              <div class="row tiny muted" x-show="q.diff">Difficulty <span class="diff"><template x-for="d in [1,2,3]"><i :class="{ f: d <= q.diff }"></i></template></span></div>
+              <div class="row tiny muted" x-show="q.diff">{{t "Difficulty"}} <span class="diff"><template x-for="d in [1,2,3]"><i :class="{ f: d <= q.diff }"></i></template></span></div>
             </div>
-            <button class="btn sm" type="button" :class="{ marked: marked[q.pos] }" @click="toggleMark()" x-show="!practice">{{icon "flag"}}<span x-text="marked[q.pos] ? 'Marked' : 'Mark'"></span></button>
+            <button class="btn sm" type="button" :class="{ marked: marked[q.pos] }" @click="toggleMark()" x-show="!practice">{{icon "flag"}}<span x-text="marked[q.pos] ? tr('Marked') : tr('Mark')"></span></button>
           </div>
 
           <p class="stem" :class="q.lang" x-text="q.stem"></p>
 
-          <div class="opts" role="radiogroup" :aria-label="`Options for question ${i + 1}`">
+          <div class="opts" role="radiogroup" :aria-label="trf('Options for question {0}', i + 1)">
             <template x-for="(o, k) in q.options" :key="o.id">
               <button class="opt" type="button" role="radio" :class="optClass(q, o)" :aria-checked="ans[q.pos] === o.id" :disabled="!!(practice && reveal[q.pos])"
                       :style="`--i:${k}`" @click="pick(o.id)">
@@ -78,49 +78,49 @@
           <template x-if="practice && reveal[q.pos]">
             <div class="feedback rise">
               <div class="row wrap-r">
-                <span class="stamp sm" :class="ans[q.pos] === reveal[q.pos].correct ? '' : 'red'" x-text="ans[q.pos] === reveal[q.pos].correct ? 'Correct' : 'Not quite'"></span>
-                <span class="hand" style="color:var(--omr)" x-text="ans[q.pos] === reveal[q.pos].correct ? (combo >= 3 ? combo + ' in a row!' : 'nice, keep going') : 'correct answer: ' + L(q)[q.options.findIndex(o => o.id === reveal[q.pos].correct)]"></span>
+                <span class="stamp sm" :class="ans[q.pos] === reveal[q.pos].correct ? '' : 'red'" x-text="ans[q.pos] === reveal[q.pos].correct ? tr('Correct') : tr('Not quite')"></span>
+                <span class="hand" style="color:var(--omr)" x-text="ans[q.pos] === reveal[q.pos].correct ? (combo >= 3 ? trf('{0} in a row!', combo) : tr('nice, keep going')) : trf('correct answer: {0}', L(q)[q.options.findIndex(o => o.id === reveal[q.pos].correct)])"></span>
               </div>
-              <p class="expl" :class="q.lang === 'bn' ? 'bn' : ''" x-text="reveal[q.pos].expl || 'No explanation for this one yet.'"></p>
+              <p class="expl" :class="q.lang === 'bn' ? 'bn' : ''" x-text="reveal[q.pos].expl || tr('No explanation for this one yet.')"></p>
             </div>
           </template>
 
           <div class="actions">
-            <button class="btn" type="button" @click="prev()" :disabled="i === 0">{{icon "left"}}<span class="desk">Prev</span></button>
-            <button class="btn ghost" type="button" @click="clear()" x-show="!practice && ans[q.pos]">Clear</button>
+            <button class="btn" type="button" @click="prev()" :disabled="i === 0">{{icon "left"}}<span class="desk">{{t "Prev"}}</span></button>
+            <button class="btn ghost" type="button" @click="clear()" x-show="!practice && ans[q.pos]">{{t "Clear"}}</button>
             <span class="grow"></span>
-            <span class="tiny muted desk hide-sm"><kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>←</kbd><kbd>→</kbd> move{{/* */}}<span x-show="!practice"> · <kbd>M</kbd> mark</span></span>
-            <button class="btn primary" type="button" @click="next()" x-show="i < qs.length - 1">Next {{icon "right"}}</button>
-            <button class="btn omr" type="button" @click="confirm = true" x-show="i === qs.length - 1">Finish {{icon "send"}}</button>
+            <span class="tiny muted desk hide-sm"><kbd>1</kbd>–<kbd>4</kbd> {{t "answer"}} · <kbd>←</kbd><kbd>→</kbd> {{t "move"}}{{/* */}}<span x-show="!practice"> · <kbd>M</kbd> {{t "mark"}}</span></span>
+            <button class="btn primary" type="button" @click="next()" x-show="i < qs.length - 1">{{t "Next"}} {{icon "right"}}</button>
+            <button class="btn omr" type="button" @click="confirm = true" x-show="i === qs.length - 1">{{t "Finish"}} {{icon "send"}}</button>
           </div>
         </article>
       </template>
     </section>
 
     <div class="sheet-scrim" x-show="sheetOpen" x-transition.opacity @click="sheetOpen = false"></div>
-    <aside class="card omr-sheet timing" :class="{ open: sheetOpen }" aria-label="Answer sheet">
+    <aside class="card omr-sheet timing" :class="{ open: sheetOpen }" aria-label="{{t "Answer sheet"}}">
       <div class="row">
         <div class="grow" style="flex:1">
-          <div class="eyebrow">Answer sheet</div>
-          <div class="tiny muted" style="margin-top:4px">tap a number to jump</div>
+          <div class="eyebrow">{{t "Answer sheet"}}</div>
+          <div class="tiny muted" style="margin-top:4px">{{t "tap a number to jump"}}</div>
         </div>
-        <div class="roll" aria-label="Sheet number"><template x-for="c in String(A.id).padStart(6, '0').split('')"><span x-text="c"></span></template></div>
+        <div class="roll" aria-label="{{t "Sheet number"}}"><template x-for="c in String(A.id).padStart(6, '0').split('')"><span x-text="c"></span></template></div>
       </div>
       <div class="omr-grid">
         <template x-for="(q, n) in qs" :key="q.pos">
           <div class="orow" :class="{ cur: n === i, mk: marked[q.pos], seen: visited[q.pos] && !ans[q.pos] && n !== i }">
-            <button class="n" type="button" @click="go(n); sheetOpen = false" x-text="String(n + 1).padStart(2, '0')" :aria-label="`Go to question ${n + 1}`"></button>
+            <button class="n" type="button" @click="go(n); sheetOpen = false" x-text="String(n + 1).padStart(2, '0')" :aria-label="trf('Go to question {0}', n + 1)"></button>
             <template x-for="(o, k) in q.options" :key="o.id">
-              <button class="bubble sm" type="button" :class="omrBubble(q, o)" @click="go(n); pick(o.id)" :aria-label="`Q${n + 1} option ${L(q)[k]}`"><span x-text="L(q)[k]"></span></button>
+              <button class="bubble sm" type="button" :class="omrBubble(q, o)" @click="go(n); pick(o.id)" :aria-label="trf('Q{0} option {1}', n + 1, L(q)[k])"><span x-text="L(q)[k]"></span></button>
             </template>
           </div>
         </template>
       </div>
       <div class="stats">
-        <div class="stat"><span class="swatch" style="background:var(--graphite);border-color:var(--graphite)"></span>Answered<b x-text="count.answered"></b></div>
-        <div class="stat"><span class="swatch" style="background:var(--hl);border-color:var(--ink)"></span>Marked<b x-text="count.marked"></b></div>
-        <div class="stat"><span class="swatch" style="border-color:var(--red);border-width:2px"></span>Skipped<b x-text="count.skipped"></b></div>
-        <div class="stat"><span class="swatch"></span>Not seen<b x-text="count.unseen"></b></div>
+        <div class="stat"><span class="swatch" style="background:var(--graphite);border-color:var(--graphite)"></span>{{t "Answered"}}<b x-text="count.answered"></b></div>
+        <div class="stat"><span class="swatch" style="background:var(--hl);border-color:var(--ink)"></span>{{t "Marked"}}<b x-text="count.marked"></b></div>
+        <div class="stat"><span class="swatch" style="border-color:var(--red);border-width:2px"></span>{{t "Skipped"}}<b x-text="count.skipped"></b></div>
+        <div class="stat"><span class="swatch"></span>{{t "Not seen"}}<b x-text="count.unseen"></b></div>
       </div>
       <div class="meter" style="margin-top:14px"><i :style="`--v:${count.answered / qs.length * 100}%; --c: var(--blue); animation:none; transition: width .5s var(--ease-out)`"></i></div>
     </aside>
@@ -136,21 +136,21 @@
   <div class="scrim" x-show="confirm" @click.self="confirm = false"
        x-transition:enter="fade-enter" x-transition:enter-start="fade-from" x-transition:leave="fade-enter" x-transition:leave-end="fade-from">
     <div class="slip" x-show="confirm" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" x-transition:leave="slip-leave" x-transition:leave-end="slip-to" role="dialog" aria-modal="true" aria-labelledby="sub-h">
-      <div class="eyebrow" x-text="practice ? 'Finish practice?' : 'Hand in your sheet?'"></div>
-      <h2 id="sub-h" style="margin:8px 0 16px">You answered <span class="hl-mark" x-text="`${count.answered} of ${qs.length}`"></span></h2>
+      <div class="eyebrow" x-text="practice ? tr('Finish practice?') : tr('Hand in your sheet?')"></div>
+      <h2 id="sub-h" style="margin:8px 0 16px">{{t "You answered"}} <span class="hl-mark" x-text="trf('{0} of {1}', count.answered, qs.length)"></span></h2>
       <div class="stats" style="margin-bottom:14px">
-        <div class="stat">Answered<b x-text="count.answered"></b></div>
-        <div class="stat">Marked<b x-text="count.marked"></b></div>
-        <div class="stat">Skipped<b x-text="count.skipped + count.unseen"></b></div>
-        <div class="stat" x-show="timed">Time left<b x-text="fmt(left)"></b></div>
+        <div class="stat">{{t "Answered"}}<b x-text="count.answered"></b></div>
+        <div class="stat">{{t "Marked"}}<b x-text="count.marked"></b></div>
+        <div class="stat">{{t "Skipped"}}<b x-text="count.skipped + count.unseen"></b></div>
+        <div class="stat" x-show="timed">{{t "Time left"}}<b x-text="fmt(left)"></b></div>
       </div>
       <div class="note" x-show="count.marked > 0" style="margin:18px 6px 6px">
-        <b x-text="count.marked"></b> question(s) still marked for review. <span class="hand">worth a second look?</span>
+        <b x-text="count.marked"></b> {{t "question(s) still marked for review."}} <span class="hand">{{t "worth a second look?"}}</span>
       </div>
-      <p class="small muted" style="margin-top:14px" x-show="!practice && A.neg">Negative marking is −<span x-text="A.neg"></span> per wrong answer. If you're truly guessing, a blank costs nothing.</p>
+      <p class="small muted" style="margin-top:14px" x-show="!practice && A.neg" x-text="trf('Negative marking is −{0} per wrong answer. If you\'re truly guessing, a blank costs nothing.', A.neg)"></p>
       <div class="row" style="margin-top:20px; justify-content:flex-end">
-        <button class="btn" type="button" @click="confirm = false">Keep going</button>
-        <button class="btn omr" type="button" @click="submit()">{{icon "send"}}<span x-text="practice ? 'Finish' : 'Submit sheet'"></span></button>
+        <button class="btn" type="button" @click="confirm = false">{{t "Keep going"}}</button>
+        <button class="btn omr" type="button" @click="submit()">{{icon "send"}}<span x-text="practice ? tr('Finish') : tr('Submit sheet')"></span></button>
       </div>
     </div>
   </div>
@@ -158,7 +158,7 @@
   <div class="scan" x-show="scanning" x-transition.opacity>
     <div class="scan-card timing">
       <div class="beam"></div>
-      <div class="eyebrow">Scanning answer sheet</div>
+      <div class="eyebrow">{{t "Scanning answer sheet"}}</div>
       <div class="mini">
         <template x-for="(q, n) in qs.slice(0, 24)" :key="q.pos">
           <div class="r"><span x-text="String(n + 1).padStart(2, '0')"></span>
@@ -167,26 +167,26 @@
         </template>
       </div>
       <div class="steps">
-        <div :class="{ done: step >= 1 }">{{icon "check"}}<span>Answers locked: <b x-text="count.answered"></b> filled</span></div>
-        <div :class="{ done: step >= 2 }">{{icon "check"}}<span x-text="A.neg ? 'Scoring with −' + A.neg + ' negative marking' : 'Scoring'"></span></div>
-        <div :class="{ done: step >= 3 }">{{icon "check"}}<span>Preparing your result</span></div>
+        <div :class="{ done: step >= 1 }">{{icon "check"}}<span x-text="trf('Answers locked: {0} filled', count.answered)"></span></div>
+        <div :class="{ done: step >= 2 }">{{icon "check"}}<span x-text="A.neg ? trf('Scoring with −{0} negative marking', A.neg) : tr('Scoring')"></span></div>
+        <div :class="{ done: step >= 3 }">{{icon "check"}}<span>{{t "Preparing your result"}}</span></div>
       </div>
     </div>
   </div>
 
   <div class="scrim" x-show="help" @click.self="help = false" x-transition.opacity>
     <div class="slip" x-show="help" x-transition:enter="slip-enter" x-transition:enter-start="slip-from" role="dialog" aria-modal="true">
-      <h2 style="margin-bottom:14px">Keyboard</h2>
+      <h2 style="margin-bottom:14px">{{t "Keyboard"}}</h2>
       <div class="list small">
-        <div><span style="flex:1">Choose option</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></div>
-        <div><span style="flex:1">Previous / next</span><kbd>←</kbd><kbd>→</kbd></div>
-        <div><span style="flex:1">Mark for review</span><kbd>M</kbd></div>
-        <div><span style="flex:1">Clear answer</span><kbd>X</kbd></div>
-        <div><span style="flex:1">Answer sheet (mobile)</span><kbd>S</kbd></div>
-        <div><span style="flex:1">This help</span><kbd>?</kbd></div>
+        <div><span style="flex:1">{{t "Choose option"}}</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></div>
+        <div><span style="flex:1">{{t "Previous / next"}}</span><kbd>←</kbd><kbd>→</kbd></div>
+        <div><span style="flex:1">{{t "Mark for review"}}</span><kbd>M</kbd></div>
+        <div><span style="flex:1">{{t "Clear answer"}}</span><kbd>X</kbd></div>
+        <div><span style="flex:1">{{t "Answer sheet (mobile)"}}</span><kbd>S</kbd></div>
+        <div><span style="flex:1">{{t "This help"}}</span><kbd>?</kbd></div>
       </div>
-      <form method="post" action="/attempts/{{$a.ID}}/abandon" style="margin-top:18px" data-confirm="Throw away this attempt and its answers? It won't count.">
-        <button class="btn sm ghost">{{icon "trash"}}Discard this attempt</button>
+      <form method="post" action="/attempts/{{$a.ID}}/abandon" style="margin-top:18px" data-confirm="{{t "Throw away this attempt and its answers? It won't count."}}">
+        <button class="btn sm ghost">{{icon "trash"}}{{t "Discard this attempt"}}</button>
       </form>
     </div>
   </div>

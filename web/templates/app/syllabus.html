@@ -1,0 +1,50 @@
+{{define "content"}}
+<header class="syl-head rise">
+  <div class="eyebrow">{{t "Syllabus"}}</div>
+  <h1>{{t "What to study for your exam"}}</h1>
+  <p>{{t "Pick your exam to see its marks and which topics to study first."}}</p>
+</header>
+
+<h2 class="syl-h2 rise" style="--i:1">{{t "Choose your exam"}}</h2>
+<div class="syl-cats">
+  {{range $i, $c := .Data.Categories}}
+  <section class="card syl-cat rise" style="--i:{{add $i 2}}">
+    <h3>{{$c.Name}}</h3>
+    {{range $c.Exams}}
+    <a class="exrow" href="/syllabus/{{.Key}}">
+      <span class="exname">{{.Title $.Lang}}</span>
+      <span class="exfacts">{{template "examfacts" .}}</span>
+      <span class="chev" aria-hidden="true">{{icon "right"}}</span>
+    </a>
+    {{end}}
+  </section>
+  {{end}}
+</div>
+
+<div class="syl-subhead rise">
+  <h2 class="syl-h2">{{t "All subjects & topics"}}</h2>
+  <div class="syl-legend">
+    <span><i class="ldot hi"></i>{{t "Study first"}}</span>
+    <span><i class="ldot mid"></i>{{t "Study next"}}</span>
+    <span><i class="ldot lo"></i>{{t "If time allows"}}</span>
+  </div>
+</div>
+<p class="syl-note">{{tf "%d topics. The dot shows how often a topic is asked across all exams. Open an exam above for its own order." .Data.Total}}</p>
+
+<div class="tabbox" data-tabs>
+<div class="tabbar" role="tablist" aria-label="{{t "Subjects"}}">
+  {{range $i, $s := .Data.Subjects}}<button type="button" role="tab" id="tab-sub{{$i}}" aria-controls="sub{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{$s.Count}}</span></button>{{end}}
+</div>
+{{range $i, $s := .Data.Subjects}}
+<section class="card subj" id="sub{{$i}}" role="tabpanel" aria-labelledby="tab-sub{{$i}}">
+  <header><h3 class="sname">{{$s.Name}}</h3><span class="scount">{{tf "%d topics" $s.Count}}</span></header>
+  {{range $s.Groups}}
+  <h4 class="gname">{{.Name}}</h4>
+  <div class="tlist">
+    {{range .Topics}}{{template "topicrow" dict "T" . "Back" "/syllabus" "Dot" true}}{{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}
+</div>
+{{end}}

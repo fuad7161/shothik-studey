@@ -3,12 +3,12 @@
 {{$a := .Data}}
 <header class="page-h rise">
   <div class="grow">
-    <div class="eyebrow">Result{{if $a.Practice}} · practice{{end}}{{if eq $a.Status "expired"}} · time ran out{{end}}{{if ne $a.UserID $.User.ID}} · {{$a.UserName}}{{end}}</div>
+    <div class="eyebrow">{{t "Result"}}{{if $a.Practice}} · {{t "practice"}}{{end}}{{if eq $a.Status "expired"}} · {{t "time ran out"}}{{end}}{{if ne $a.UserID $.User.ID}} · {{$a.UserName}}{{end}}</div>
     <h1>{{$a.Title}}</h1>
   </div>
-  <a class="btn ghost" href="/">{{icon "home"}}Home</a>
-  {{if eq $a.Mode "custom"}}<a class="btn primary" href="/#practice">{{icon "retry"}}Practise more</a>
-  {{else}}<a class="btn primary" href="/exams/{{$a.ExamID}}">{{icon "retry"}}Try again</a>{{end}}
+  <a class="btn ghost" href="/">{{icon "home"}}{{t "Home"}}</a>
+  {{if eq $a.Mode "custom"}}<a class="btn primary" href="/#practice">{{icon "retry"}}{{t "Practise more"}}</a>
+  {{else}}<a class="btn primary" href="/exams/{{$a.ExamID}}">{{icon "retry"}}{{t "Try again"}}</a>{{end}}
 </header>
 
 <section class="card score-card timing rise" style="--i:1">
@@ -17,35 +17,35 @@
       <circle class="track" cx="18" cy="18" r="15.9" stroke-width="3.4"/>
       <circle class="val" cx="18" cy="18" r="15.9" stroke-width="3.4" pathLength="100"/>
     </svg>
-    <div class="mid"><b>{{printf "%.0f" $a.Pct}}%</b><span>score</span></div>
+    <div class="mid"><b>{{printf "%.0f" $a.Pct}}%</b><span>{{t "score"}}</span></div>
   </div>
   <div>
     <div class="big-score mono">{{marks $a.Score}}<small> / {{marks $a.TotalMarks}}</small></div>
     <div class="row wrap-r" style="margin-top:12px;gap:8px">
-      <span class="chip green">{{icon "check"}}{{$a.Correct}} correct</span>
-      <span class="chip red">{{icon "x"}}{{$a.Wrong}} wrong</span>
-      <span class="chip dashed">{{$a.Skipped}} skipped</span>
-      {{if $a.NegativeLost}}<span class="chip omr">−{{marks $a.NegativeLost}} negative</span>{{end}}
+      <span class="chip green">{{icon "check"}}{{tf "%d correct" $a.Correct}}</span>
+      <span class="chip red">{{icon "x"}}{{tf "%d wrong" $a.Wrong}}</span>
+      <span class="chip dashed">{{tf "%d skipped" $a.Skipped}}</span>
+      {{if $a.NegativeLost}}<span class="chip omr">{{tf "−%s negative" (marks $a.NegativeLost)}}</span>{{end}}
       <span class="chip">{{icon "clock"}}{{duration $a.TimeSpentMs}}</span>
-      <span class="chip">{{icon "target"}}{{$a.Accuracy}}% accuracy</span>
+      <span class="chip">{{icon "target"}}{{tf "%d%% accuracy" $a.Accuracy}}</span>
     </div>
   </div>
   <div>
-    {{if $a.PassMark}}{{if $a.Passed}}<span class="stamp">Passed</span>{{else}}<span class="stamp red">Not yet</span>{{end}}
-    {{else if ge $a.Pct 80.0}}<span class="stamp">Excellent</span>
-    {{else if ge $a.Pct 60.0}}<span class="stamp blue">Good</span>
-    {{else if ge $a.Pct 40.0}}<span class="stamp omr">Keep going</span>
-    {{else}}<span class="stamp red">Practise more</span>{{end}}
+    {{if $a.PassMark}}{{if $a.Passed}}<span class="stamp">{{t "Passed"}}</span>{{else}}<span class="stamp red">{{t "Not yet"}}</span>{{end}}
+    {{else if ge $a.Pct 80.0}}<span class="stamp">{{t "Excellent"}}</span>
+    {{else if ge $a.Pct 60.0}}<span class="stamp blue">{{t "Good"}}</span>
+    {{else if ge $a.Pct 40.0}}<span class="stamp omr">{{t "Keep going"}}</span>
+    {{else}}<span class="stamp red">{{t "Practise more"}}</span>{{end}}
   </div>
 </section>
 
 {{$subs := $a.BySubject}}
 {{if gt (len $subs) 1}}
 <section class="card rise" style="--i:2;margin-top:18px">
-  <div class="card-h"><h3 class="grow">By subject</h3><span class="tiny muted mono">% correct</span></div>
+  <div class="card-h"><h3 class="grow">{{t "By subject"}}</h3><span class="tiny muted mono">{{t "% correct"}}</span></div>
   <div class="sbars">
     {{range $i, $s := $subs}}
-    <div class="sbar"><span class="name">{{$s.Subject}}<small>{{$s.Correct}}/{{$s.Total}} correct · {{$s.Wrong}} wrong</small></span>
+    <div class="sbar"><span class="name">{{$s.Subject}}<small>{{tf "%d/%d correct" $s.Correct $s.Total}} · {{tf "%d wrong" $s.Wrong}}</small></span>
       <span class="stack-bar"><i class="pub" style="width:{{$s.Pct}}%;--i:{{$i}};background:{{if ge $s.Pct 70}}var(--green){{else if ge $s.Pct 40}}var(--hl){{else}}var(--red){{end}}"></i></span>
       <span class="n">{{$s.Pct}}%</span></div>
     {{end}}
@@ -55,11 +55,11 @@
 
 <div x-data="{ f: '{{if $a.Wrong}}wrong{{else}}all{{end}}' }">
   <div class="filters-row rise" style="--i:3">
-    <h2 style="flex:1">Answers</h2>
-    <button type="button" class="chip" :class="f === 'all' && 'on'" @click="f = 'all'" style="cursor:pointer">All {{len $a.Items}}</button>
-    <button type="button" class="chip" :class="f === 'wrong' && 'on'" @click="f = 'wrong'" style="cursor:pointer">Wrong {{$a.Wrong}}</button>
-    <button type="button" class="chip" :class="f === 'skipped' && 'on'" @click="f = 'skipped'" style="cursor:pointer">Skipped {{$a.Skipped}}</button>
-    <button type="button" class="chip" :class="f === 'correct' && 'on'" @click="f = 'correct'" style="cursor:pointer">Correct {{$a.Correct}}</button>
+    <h2 style="flex:1">{{t "Answers"}}</h2>
+    <button type="button" class="chip" :class="f === 'all' && 'on'" @click="f = 'all'" style="cursor:pointer">{{t "All"}} {{len $a.Items}}</button>
+    <button type="button" class="chip" :class="f === 'wrong' && 'on'" @click="f = 'wrong'" style="cursor:pointer">{{t "Wrong"}} {{$a.Wrong}}</button>
+    <button type="button" class="chip" :class="f === 'skipped' && 'on'" @click="f = 'skipped'" style="cursor:pointer">{{t "Skipped"}} {{$a.Skipped}}</button>
+    <button type="button" class="chip" :class="f === 'correct' && 'on'" @click="f = 'correct'" style="cursor:pointer">{{t "Correct"}} {{$a.Correct}}</button>
   </div>
   <div class="stack" style="gap:14px">
     {{range $it := $a.Items}}
@@ -67,7 +67,7 @@
     <article class="card qa timing" x-show="f === 'all' || f === '{{$res}}'" x-transition.opacity>
       <div class="qhead">
         <span class="chip mono">Q{{add $it.Pos 1}}</span>
-        <span class="chip tiny {{if eq $res "correct"}}green{{else if eq $res "wrong"}}red{{else}}dashed{{end}}">{{$res}}</span>
+        <span class="chip tiny {{if eq $res "correct"}}green{{else if eq $res "wrong"}}red{{else}}dashed{{end}}">{{t $res}}</span>
         <span class="tiny muted">{{$it.Subject}} → {{$it.Topic}}{{with $it.Source}} · {{.}}{{end}}</span>
       </div>
       <p class="qtext {{if eq $it.Lang "bn"}}bn{{end}}">{{$it.Stem}}</p>
@@ -77,13 +77,13 @@
         <div class="opt {{if $right}}right{{else if $mine}}mine{{end}}">
           <span class="bubble {{if $right}}filled is-green{{else if $mine}}filled is-red{{end}}">{{letter $it.Lang $k}}</span>
           <span class="txt {{if eq $it.Lang "bn"}}bn{{end}}">{{$o.Body}}</span>
-          {{if and $right $mine}}<span class="tag" style="color:var(--green)">your answer ✓</span>
-          {{else if $right}}<span class="tag" style="color:var(--green)">correct</span>
-          {{else if $mine}}<span class="tag" style="color:var(--red)">your answer</span>{{end}}
+          {{if and $right $mine}}<span class="tag" style="color:var(--green)">{{t "your answer ✓"}}</span>
+          {{else if $right}}<span class="tag" style="color:var(--green)">{{t "correct"}}</span>
+          {{else if $mine}}<span class="tag" style="color:var(--red)">{{t "your answer"}}</span>{{end}}
         </div>
         {{end}}
       </div>
-      {{with $it.Explanation}}<div class="note expl"><b class="small">ব্যাখ্যা · Explanation</b><p class="small {{if bn .}}bn{{end}}" style="margin-top:6px;white-space:pre-wrap">{{.}}</p></div>{{end}}
+      {{with $it.Explanation}}<div class="note expl"><b class="small">{{if isbn}}ব্যাখ্যা{{else}}ব্যাখ্যা · Explanation{{end}}</b><p class="small {{if bn .}}bn{{end}}" style="margin-top:6px;white-space:pre-wrap">{{.}}</p></div>{{end}}
     </article>
     {{end}}
   </div>

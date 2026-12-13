@@ -2,79 +2,80 @@
 {{$st := .Data.Stats}}
 <header class="app-top rise">
   <div class="hello" style="flex:1;min-width:260px">
-    <div class="eyebrow">{{if $st.Streak}}🔥 {{$st.Streak}}-day streak{{else}}Let's begin{{end}}</div>
-    <h1 style="margin-top:8px">Hi {{.User.FirstName}}, <span class="hand">ready?</span></h1>
+    <div class="eyebrow">{{if $st.Streak}}🔥 {{tf "%d-day streak" $st.Streak}}{{else}}{{t "Let's begin"}}{{end}}</div>
+    <h1 style="margin-top:8px">{{tf "Hi %s," .User.FirstName}} <span class="hand">{{t "ready?"}}</span></h1>
   </div>
-  <a class="btn" href="/history">{{icon "chart"}}My results</a>
+  <a class="btn ghost" href="/syllabus">{{icon "book"}}{{t "Syllabus"}}</a>
+  <a class="btn" href="/history">{{icon "chart"}}{{t "My results"}}</a>
 </header>
 
 {{range .Data.Running}}
 <a class="card resume timing rise" href="/attempts/{{.ID}}" style="text-decoration:none;color:inherit">
   <span class="pulse-dot"></span>
-  <div class="grow"><b>Unfinished: {{.Title}}</b><div class="small muted">{{if .Practice}}practice{{else}}timed exam: the clock keeps running{{end}} · started {{ago .StartedAt}}</div></div>
-  <span class="btn primary sm">Continue {{icon "right"}}</span>
+  <div class="grow"><b>{{t "Unfinished:"}} {{.Title}}</b><div class="small muted">{{if .Practice}}{{t "practice"}}{{else}}{{t "timed exam: the clock keeps running"}}{{end}} · {{t "started"}} {{ago .StartedAt}}</div></div>
+  <span class="btn primary sm">{{t "Continue"}} {{icon "right"}}</span>
 </a>
 {{end}}
 
 <section class="tiles">
-  <div class="card tile timing rise" style="--i:1"><div class="k">{{icon "check"}}Exams done</div><div class="v mono" data-count="{{$st.Finished}}">{{$st.Finished}}</div><div class="s">practice included</div></div>
-  <div class="card tile timing rise {{if ge $st.Accuracy 70}}good{{end}}" style="--i:2"><div class="k">{{icon "target"}}Accuracy</div><div class="v mono">{{$st.Accuracy}}%</div><div class="s">{{num $st.Correct}} correct of {{num $st.Answered}} answered</div></div>
-  <div class="card tile timing rise" style="--i:3"><div class="k">{{icon "chart"}}Average score</div><div class="v mono">{{$st.AvgPct}}%</div><div class="s">after negative marking</div></div>
-  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "flame"}}Streak</div><div class="v mono">{{$st.Streak}}</div><div class="s">{{if $st.Streak}}days in a row{{else}}finish one today{{end}}</div></div>
+  <div class="card tile timing rise" style="--i:1"><div class="k">{{icon "check"}}{{t "Exams done"}}</div><div class="v mono" data-count="{{$st.Finished}}">{{$st.Finished}}</div><div class="s">{{t "practice included"}}</div></div>
+  <div class="card tile timing rise {{if ge $st.Accuracy 70}}good{{end}}" style="--i:2"><div class="k">{{icon "target"}}{{t "Accuracy"}}</div><div class="v mono">{{$st.Accuracy}}%</div><div class="s">{{tf "%s correct of %s answered" (num $st.Correct) (num $st.Answered)}}</div></div>
+  <div class="card tile timing rise" style="--i:3"><div class="k">{{icon "chart"}}{{t "Average score"}}</div><div class="v mono">{{$st.AvgPct}}%</div><div class="s">{{t "after negative marking"}}</div></div>
+  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "flame"}}{{t "Streak"}}</div><div class="v mono">{{$st.Streak}}</div><div class="s">{{if $st.Streak}}{{t "days in a row"}}{{else}}{{t "finish one today"}}{{end}}</div></div>
 </section>
 
 <div class="grid g-3" style="align-items:start">
   <form class="card qp rise span-2" id="practice" style="--i:5" method="post" action="/practice">
-    <div class="eyebrow">Quick practice</div>
-    <h3>Pick a subject: get questions you haven't seen.</h3>
-    <div class="subjects" role="radiogroup" aria-label="Subject">
-      <input type="radio" id="sub0" name="subject_id" value="0" checked><label for="sub0">Mixed</label>
-      {{range .Data.Subjects}}{{if .Published}}<input type="radio" id="sub{{.ID}}" name="subject_id" value="{{.ID}}"><label for="sub{{.ID}}">{{.Name}}{{with .NameBn}} · <span class="bn">{{.}}</span>{{end}}</label>{{end}}{{end}}
+    <div class="eyebrow">{{t "Quick practice"}}</div>
+    <h3>{{t "Pick a subject: get questions you haven't seen."}}</h3>
+    <div class="subjects" role="radiogroup" aria-label="{{t "Subject"}}">
+      <input type="radio" id="sub0" name="subject_id" value="0" checked><label for="sub0">{{t "Mixed"}}</label>
+      {{range .Data.Subjects}}{{if .Published}}<input type="radio" id="sub{{.ID}}" name="subject_id" value="{{.ID}}"><label for="sub{{.ID}}">{{if isbn}}<span class="bn">{{subj .Name}}</span>{{else}}{{.Name}}{{with .NameBn}} · <span class="bn">{{.}}</span>{{end}}{{end}}</label>{{end}}{{end}}
     </div>
     <div class="row wrap-r" style="gap:14px">
-      <div class="seg" role="radiogroup" aria-label="How many">
+      <div class="seg" role="radiogroup" aria-label="{{t "How many"}}">
         <input type="radio" id="c10" name="count" value="10"><label for="c10">10</label>
         <input type="radio" id="c20" name="count" value="20" checked><label for="c20">20</label>
         <input type="radio" id="c50" name="count" value="50"><label for="c50">50</label>
       </div>
-      <span class="small" style="opacity:.75;flex:1;min-width:160px">No timer. See the answer and the explanation as soon as you choose.</span>
-      <button class="btn lg">{{icon "play"}}Start</button>
+      <span class="small" style="opacity:.75;flex:1;min-width:160px">{{t "No timer. See the answer and the explanation as soon as you choose."}}</span>
+      <button class="btn lg">{{icon "play"}}{{t "Start"}}</button>
     </div>
   </form>
 
   <section class="card rise" style="--i:6">
-    <div class="card-h"><h3 class="grow">Recent results</h3><a class="btn sm ghost" href="/history">All {{icon "right"}}</a></div>
+    <div class="card-h"><h3 class="grow">{{t "Recent results"}}</h3><a class="btn sm ghost" href="/history">{{t "All"}} {{icon "right"}}</a></div>
     {{if .Data.Recent}}
     <div class="list">
       {{range .Data.Recent}}
       <a href="/attempts/{{.ID}}" style="text-decoration:none">
-        <span style="flex:1;min-width:0"><b class="small">{{trunc .Title 40}}</b><br><span class="tiny muted">{{ago .StartedAt}}{{if .Practice}} · practice{{end}}</span></span>
-        {{if eq .Status "running"}}<span class="chip tiny hl">in progress</span>
+        <span style="flex:1;min-width:0"><b class="small">{{trunc .Title 40}}</b><br><span class="tiny muted">{{ago .StartedAt}}{{if .Practice}} · {{t "practice"}}{{end}}</span></span>
+        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "in progress"}}</span>
         {{else}}<span class="chip tiny mono {{if ge .Pct 70}}green{{else if ge .Pct 40}}hl{{else}}red{{end}}">{{.Pct}}%</span>{{end}}
       </a>
       {{end}}
     </div>
-    {{else}}<p class="muted small">Your scores will show up here.</p>{{end}}
+    {{else}}<p class="muted small">{{t "Your scores will show up here."}}</p>{{end}}
   </section>
 </div>
 
-<div class="card-h rise" style="margin:34px 0 14px;--i:7"><h2 class="grow">Exams</h2><span class="tiny muted mono">{{len .Data.Exams}} available</span></div>
+<div class="card-h rise" style="margin:34px 0 14px;--i:7"><h2 class="grow">{{t "Exams"}}</h2><span class="tiny muted mono">{{tf "%d available" (len .Data.Exams)}}</span></div>
 {{if .Data.Exams}}
 <section class="exams">
   {{range $i, $e := .Data.Exams}}
   <a class="card ecard timing rise" style="--i:{{add $i 8}}" href="/exams/{{$e.ID}}">
-    <div class="facts"><span class="chip tiny {{if eq $e.Mode "previous_year"}}omr{{else}}blue{{end}}">{{$e.ModeLabel}}</span>{{if $e.MyRunningID}}<span class="chip tiny hl">in progress</span>{{end}}</div>
+    <div class="facts"><span class="chip tiny {{if eq $e.Mode "previous_year"}}omr{{else}}blue{{end}}">{{t $e.ModeLabel}}</span>{{if $e.MyRunningID}}<span class="chip tiny hl">{{t "in progress"}}</span>{{end}}</div>
     <h3>{{$e.Title}}</h3>
     {{with $e.Description}}<p class="small muted">{{.}}</p>{{end}}
-    <div class="facts small muted mono"><span>{{$e.Questions}} Q</span>·<span>{{mins $e.DurationSec}}</span>{{if $e.NegativeMark}}·<span>−{{marks $e.NegativeMark}}</span>{{end}}</div>
+    <div class="facts small muted mono"><span>{{tf "%d Q" $e.Questions}}</span>·<span>{{mins $e.DurationSec}}</span>{{if $e.NegativeMark}}·<span>−{{marks $e.NegativeMark}}</span>{{end}}</div>
     <div class="foot">
-      {{if $e.MyAttempts}}<span class="best">best {{printf "%.0f" $e.MyBestPct}}%</span><span class="tiny muted">· {{$e.MyAttempts}}×</span>{{else}}<span class="tiny muted">not taken yet</span>{{end}}
-      <span style="flex:1"></span><span class="btn sm {{if $e.MyRunningID}}hl{{else}}primary{{end}}">{{if $e.MyRunningID}}Continue{{else}}Open{{end}} {{icon "right"}}</span>
+      {{if $e.MyAttempts}}<span class="best">{{tf "best %.0f%%" $e.MyBestPct}}</span><span class="tiny muted">· {{$e.MyAttempts}}×</span>{{else}}<span class="tiny muted">{{t "not taken yet"}}</span>{{end}}
+      <span style="flex:1"></span><span class="btn sm {{if $e.MyRunningID}}hl{{else}}primary{{end}}">{{if $e.MyRunningID}}{{t "Continue"}}{{else}}{{t "Open"}}{{end}} {{icon "right"}}</span>
     </div>
   </a>
   {{end}}
 </section>
 {{else}}
-<div class="card empty rise"><span class="stamp blue" style="font-size:24px">Coming soon</span><p>No exams are published yet. Quick practice works as soon as questions exist.</p></div>
+<div class="card empty rise"><span class="stamp blue" style="font-size:24px">{{t "Coming soon"}}</span><p>{{t "No exams are published yet. Quick practice works as soon as questions exist."}}</p></div>
 {{end}}
 {{end}}

@@ -15,9 +15,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"shothik/content"
 	"shothik/internal/auth"
 	"shothik/internal/catalog"
 	"shothik/internal/exam"
+	"shothik/internal/i18n"
 	"shothik/internal/platform/view"
 )
 
@@ -36,6 +38,7 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.HandleFunc("GET /login", h.loginPage)
 	mux.HandleFunc("POST /login", h.loginSubmit)
 	mux.HandleFunc("POST /logout", h.logout)
+	mux.HandleFunc("GET /lang/{code}", h.setLang)
 
 	mux.Handle("GET /exams/{id}", h.student(h.examIntro))
 	mux.Handle("POST /exams/{id}/start", h.student(h.examStart))
@@ -45,6 +48,8 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("POST /attempts/{id}/submit", h.student(h.attemptSubmit))
 	mux.Handle("POST /attempts/{id}/abandon", h.student(h.attemptAbandon))
 	mux.Handle("GET /history", h.student(h.history))
+	mux.Handle("GET /syllabus", h.student(h.syllabus))
+	mux.Handle("GET /syllabus/{exam}", h.student(h.syllabusExam))
 }
 
 // student requires any logged-in user.
@@ -68,21 +73,41 @@ func (h *Handler) student(fn http.HandlerFunc) http.Handler {
 type Page struct {
 	Title string
 	Nav   string
+	Lang  string            // "en" or "bn": the site's own text, not the questions
+	Path  string            // current URL, for the language switch to come back to
+	I18N  map[string]string // strings for the browser scripts (nil in English)
 	User  *auth.User
 	Flash *view.Flash
 	Data  any
 }
+
+func (h *Handler) lang(r *http.Request) string { return i18n.FromRequest(r) }
+
+// t translates the site's own text for this visitor.
+func (h *Handler) t(r *http.Request, s string) string { return i18n.T(h.lang(r), s) }
 
 func (h *Handler) render(w http.ResponseWriter, r *http.Request, status int, name, title, nav string, data any) {
 	files := []string{"app/layout.html", "app/head.html", "app/" + name + ".html"}
 	switch name { // full-screen pages with their own <html>
 	case "landing", "auth", "take":
 		files = []string{"app/" + name + ".html", "app/head.html"}
+	case "syllabus", "syllabus_exam":
+		files = append(files, "app/syllabus_parts.html")
 	}
-	p := Page{Title: title, Nav: nav, User: auth.FromContext(r.Context()), Flash: view.TakeFlash(w, r), Data: data}
-	if err := h.View.Render(w, status, files, p); err != nil {
+	lang := h.lang(r)
+	p := Page{Title: title, Nav: nav, Lang: lang, Path: r.URL.RequestURI(), I18N: i18n.JS(lang),
+		User: auth.FromContext(r.Context()), Flash: view.TakeFlash(w, r), Data: data}
+	funcs := i18n.Funcs(lang)
+	funcs["subj"] = func(s string) string { return content.SubjectName(s, lang) }
+	if err := h.View.RenderWith(w, status, files, p, funcs); err != nil {
 		h.fail(w, r, err)
 	}
+}
+
+// setLang switches the site language and goes back to the page the visitor was on.
+func (h *Handler) setLang(w http.ResponseWriter, r *http.Request) {
+	i18n.Set(w, r.PathValue("code"), h.Auth.Secure)
+	http.Redirect(w, r, safeNext(r.URL.Query().Get("next")), http.StatusSeeOther)
 }
 
 func (h *Handler) redirect(w http.ResponseWriter, r *http.Request, to, kind, msg string) {
@@ -94,11 +119,11 @@ func (h *Handler) redirect(w http.ResponseWriter, r *http.Request, to, kind, msg
 
 func (h *Handler) fail(w http.ResponseWriter, r *http.Request, err error) {
 	h.Log.Error("app", "path", r.URL.Path, "err", err)
-	http.Error(w, "Something went wrong. Please try again.", http.StatusInternalServerError)
+	http.Error(w, h.t(r, "Something went wrong. Please try again."), http.StatusInternalServerError)
 }
 
 func (h *Handler) notFound(w http.ResponseWriter, r *http.Request) {
-	h.render(w, r, http.StatusNotFound, "error", "Not found", "", map[string]any{"Code": 404, "Message": "That page doesn't exist, or it isn't yours."})
+	h.render(w, r, http.StatusNotFound, "error", "Not found", "", map[string]any{"Code": 404, "Message": h.t(r, "That page doesn't exist, or it isn't yours.")})
 }
 
 func pathID(r *http.Request) (int64, bool) {
@@ -128,10 +153,10 @@ func (h *Handler) signupSubmit(w http.ResponseWriter, r *http.Request) {
 	u, err := h.Auth.SignUp(r.Context(), w, r, name, email, r.FormValue("password"))
 	if err != nil {
 		h.render(w, r, http.StatusUnprocessableEntity, "auth", "Sign up", "", map[string]any{
-			"Mode": "signup", "Next": r.FormValue("next"), "Name": name, "Email": email, "Error": err.Error()})
+			"Mode": "signup", "Next": r.FormValue("next"), "Name": name, "Email": email, "Error": h.t(r, err.Error())})
 		return
 	}
-	h.redirect(w, r, safeNext(r.FormValue("next")), "green", "স্বাগতম, "+u.FirstName()+"! Your account is ready.")
+	h.redirect(w, r, safeNext(r.FormValue("next")), "green", i18n.Tf(h.lang(r), "Welcome, %s! Your account is ready.", u.FirstName()))
 }
 
 func (h *Handler) loginPage(w http.ResponseWriter, r *http.Request) {
@@ -147,10 +172,10 @@ func (h *Handler) loginSubmit(w http.ResponseWriter, r *http.Request) {
 	u, err := h.Auth.Login(r.Context(), w, r, email, r.FormValue("password"))
 	if err != nil {
 		h.render(w, r, http.StatusUnauthorized, "auth", "Log in", "", map[string]any{
-			"Mode": "login", "Next": r.FormValue("next"), "Email": email, "Error": err.Error()})
+			"Mode": "login", "Next": r.FormValue("next"), "Email": email, "Error": h.t(r, err.Error())})
 		return
 	}
-	h.redirect(w, r, safeNext(r.FormValue("next")), "green", "Welcome back, "+u.FirstName()+".")
+	h.redirect(w, r, safeNext(r.FormValue("next")), "green", i18n.Tf(h.lang(r), "Welcome back, %s.", u.FirstName()))
 }
 
 func (h *Handler) logout(w http.ResponseWriter, r *http.Request) {
@@ -235,7 +260,7 @@ func (h *Handler) examStart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		h.redirect(w, r, fmt.Sprintf("/exams/%d", id), "red", err.Error())
+		h.redirect(w, r, fmt.Sprintf("/exams/%d", id), "red", h.t(r, err.Error()))
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/attempts/%d", aid), http.StatusSeeOther)
@@ -244,21 +269,35 @@ func (h *Handler) examStart(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) practiceStart(w http.ResponseWriter, r *http.Request) {
 	u := auth.FromContext(r.Context())
 	sid, _ := strconv.ParseInt(r.FormValue("subject_id"), 10, 64)
+	tid, _ := strconv.ParseInt(r.FormValue("topic_id"), 10, 64)
 	count, _ := strconv.Atoi(r.FormValue("count"))
-	title := "Quick practice · mixed"
-	if sid > 0 {
+	back := "/#practice"
+	if b := r.FormValue("back"); strings.HasPrefix(b, "/syllabus") {
+		back = b
+	}
+	lang := h.lang(r)
+	title := i18n.T(lang, "Quick practice · mixed")
+	if tid > 0 {
+		var sub, name string
+		if err := h.DB.QueryRow(r.Context(), `SELECT s.name, t.name FROM topics t JOIN subjects s ON s.id = t.subject_id WHERE t.id = $1`, tid).Scan(&sub, &name); err == nil {
+			title = i18n.Tf(lang, "Topic practice · %s", content.TopicName(sub, name, lang))
+		}
+	} else if sid > 0 {
 		var name string
 		if err := h.DB.QueryRow(r.Context(), `SELECT name FROM subjects WHERE id = $1`, sid).Scan(&name); err == nil {
-			title = "Quick practice · " + name
+			title = i18n.Tf(lang, "Quick practice · %s", content.SubjectName(name, lang))
 		}
 	}
-	eid, err := h.Exams.CreatePractice(r.Context(), u.ID, sid, 0, count, title)
+	eid, err := h.Exams.CreatePractice(r.Context(), u.ID, sid, tid, count, title)
 	if err != nil {
-		msg := err.Error()
+		msg := h.t(r, err.Error())
 		if errors.Is(err, exam.ErrNoQuestns) {
-			msg = "No questions in that subject yet. Try another one."
+			msg = h.t(r, "No questions in that subject yet. Try another one.")
+			if tid > 0 {
+				msg = h.t(r, "No questions in that topic yet. Try another one.")
+			}
 		}
-		h.redirect(w, r, "/#practice", "red", msg)
+		h.redirect(w, r, back, "red", msg)
 		return
 	}
 	aid, err := h.Exams.Start(r.Context(), u.ID, eid, true, false)
@@ -291,6 +330,13 @@ func (h *Handler) attemptShow(w http.ResponseWriter, r *http.Request) {
 		h.fail(w, r, err)
 		return
 	}
+	if lang := h.lang(r); lang == i18n.BN { // subject and topic names in Bangla (the questions stay as written)
+		for i := range a.Items {
+			it := &a.Items[i]
+			it.Topic = content.TopicName(it.Subject, it.Topic, lang)
+			it.Subject = content.SubjectName(it.Subject, lang)
+		}
+	}
 	if a.Running() && a.UserID == u.ID {
 		h.render(w, r, http.StatusOK, "take", a.Title, "", map[string]any{"A": a, "JS": map[string]any{
 			"id": a.ID, "practice": a.Practice, "neg": a.NegativeMark, "total": a.TotalMarks,
@@ -299,7 +345,7 @@ func (h *Handler) attemptShow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.Running() { // staff peeking at someone's running attempt
-		h.render(w, r, http.StatusOK, "error", "In progress", "", map[string]any{"Code": "…", "Message": "This attempt is still in progress."})
+		h.render(w, r, http.StatusOK, "error", "In progress", "", map[string]any{"Code": "…", "Message": h.t(r, "This attempt is still in progress.")})
 		return
 	}
 	h.render(w, r, http.StatusOK, "result", a.Title, "history", a)
@@ -365,7 +411,7 @@ func (h *Handler) attemptAbandon(w http.ResponseWriter, r *http.Request) {
 		h.fail(w, r, err)
 		return
 	}
-	h.redirect(w, r, "/", "", "Attempt discarded.")
+	h.redirect(w, r, "/", "", h.t(r, "Attempt discarded."))
 }
 
 func (h *Handler) history(w http.ResponseWriter, r *http.Request) {

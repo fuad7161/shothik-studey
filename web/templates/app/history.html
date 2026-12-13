@@ -2,25 +2,25 @@
 {{$st := .Data.Stats}}
 <header class="page-h rise">
   <div class="grow">
-    <div class="eyebrow">My results</div>
-    <h1>Every sheet you've <span class="hl-mark">handed in</span>.</h1>
+    <div class="eyebrow">{{t "My results"}}</div>
+    <h1>{{if isbn}}আপনার <span class="hl-mark">জমা দেওয়া</span> সব উত্তরপত্র।{{else}}Every sheet you've <span class="hl-mark">handed in</span>.{{end}}</h1>
   </div>
 </header>
 <section class="tiles">
-  <div class="card tile timing rise" style="--i:1"><div class="k">{{icon "check"}}Finished</div><div class="v mono">{{$st.Finished}}</div></div>
-  <div class="card tile timing rise" style="--i:2"><div class="k">{{icon "target"}}Accuracy</div><div class="v mono">{{$st.Accuracy}}%</div><div class="s">{{num $st.Correct}} / {{num $st.Answered}}</div></div>
-  <div class="card tile timing rise" style="--i:3"><div class="k">{{icon "chart"}}Average</div><div class="v mono">{{$st.AvgPct}}%</div></div>
-  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "flame"}}Streak</div><div class="v mono">{{$st.Streak}}</div></div>
+  <div class="card tile timing rise" style="--i:1"><div class="k">{{icon "check"}}{{t "Finished"}}</div><div class="v mono">{{$st.Finished}}</div></div>
+  <div class="card tile timing rise" style="--i:2"><div class="k">{{icon "target"}}{{t "Accuracy"}}</div><div class="v mono">{{$st.Accuracy}}%</div><div class="s">{{num $st.Correct}} / {{num $st.Answered}}</div></div>
+  <div class="card tile timing rise" style="--i:3"><div class="k">{{icon "chart"}}{{t "Average"}}</div><div class="v mono">{{$st.AvgPct}}%</div></div>
+  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "flame"}}{{t "Streak"}}</div><div class="v mono">{{$st.Streak}}</div></div>
 </section>
 <section class="card rise" style="--i:5">
   {{if .Data.List}}
   <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th>Exam</th><th>Status</th><th class="num">Score</th><th class="num">✓ / ✗ / –</th><th class="num">Time</th><th class="num">When</th></tr></thead>
+    <thead><tr><th>{{t "Exam"}}</th><th>{{t "Status"}}</th><th class="num">{{t "Score"}}</th><th class="num">✓ / ✗ / –</th><th class="num">{{t "Time"}}</th><th class="num">{{t "When"}}</th></tr></thead>
     <tbody>
     {{range $i, $a := .Data.List}}
     <tr class="rise" style="--i:{{$i}}">
-      <td><a class="stem" href="/attempts/{{$a.ID}}"><b>{{$a.Title}}</b></a>{{if $a.Practice}}<div class="meta">practice</div>{{end}}</td>
-      <td><span class="chip tiny {{if eq $a.Status "running"}}hl{{else if eq $a.Status "expired"}}red{{else}}green{{end}}">{{if eq $a.Status "running"}}in progress{{else if eq $a.Status "expired"}}time up{{else}}done{{end}}</span></td>
+      <td><a class="stem" href="/attempts/{{$a.ID}}"><b>{{$a.Title}}</b></a>{{if $a.Practice}}<div class="meta">{{t "practice"}}</div>{{end}}</td>
+      <td><span class="chip tiny {{if eq $a.Status "running"}}hl{{else if eq $a.Status "expired"}}red{{else}}green{{end}}">{{if eq $a.Status "running"}}{{t "in progress"}}{{else if eq $a.Status "expired"}}{{t "time up"}}{{else}}{{t "done"}}{{end}}</span></td>
       <td class="num">{{if ne $a.Status "running"}}<b>{{marks $a.Score}}</b>/{{marks $a.TotalMarks}} <span class="muted">({{$a.Pct}}%)</span>{{else}}—{{end}}</td>
       <td class="num">{{$a.Correct}} / {{$a.Wrong}} / {{$a.Skipped}}</td>
       <td class="num tiny">{{if $a.TimeSpentMs}}{{duration $a.TimeSpentMs}}{{else}}—{{end}}</td>
@@ -30,7 +30,7 @@
     </tbody>
   </table></div>
   {{else}}
-  <div class="empty"><span class="stamp blue" style="font-size:24px">Blank sheet</span><p>Take an exam or a quick practice and your results appear here.</p><a class="btn primary" style="margin-top:14px" href="/#practice">{{icon "play"}}Quick practice</a></div>
+  <div class="empty"><span class="stamp blue" style="font-size:24px">{{t "Blank sheet"}}</span><p>{{t "Take an exam or a quick practice and your results appear here."}}</p><a class="btn primary" style="margin-top:14px" href="/#practice">{{icon "play"}}{{t "Quick practice"}}</a></div>
   {{end}}
 </section>
 {{end}}

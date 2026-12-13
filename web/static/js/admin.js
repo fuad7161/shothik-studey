@@ -23,7 +23,8 @@
     toggle: function () {
       root.dataset.lite = root.dataset.lite === "1" ? "0" : "1";
       localStorage.setItem("shothik:lite", root.dataset.lite);
-      toast(root.dataset.lite === "1" ? "Lite mode on: animations off" : "Lite mode off: full motion", "blue");
+      var tr = window.tr || function (s) { return s; };
+      toast(root.dataset.lite === "1" ? tr("Lite mode on: animations off") : tr("Lite mode off: full motion"), "blue");
     },
   };
 

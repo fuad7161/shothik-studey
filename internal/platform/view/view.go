@@ -31,6 +31,13 @@ type Renderer struct {
 
 // Render executes the first file of files (the layout) with data.
 func (r *Renderer) Render(w http.ResponseWriter, status int, files []string, data any) error {
+	return r.RenderWith(w, status, files, data, nil)
+}
+
+// RenderWith is Render with per-request template functions (for example the
+// translation functions t, tf and isbn for the visitor's language) replacing
+// the defaults. The cached template set is cloned, so requests don't interfere.
+func (r *Renderer) RenderWith(w http.ResponseWriter, status int, files []string, data any, funcs template.FuncMap) error {
 	key := strings.Join(files, "|")
 	r.mu.Lock()
 	t, ok := r.cache[key]
@@ -47,6 +54,13 @@ func (r *Renderer) Render(w http.ResponseWriter, status int, files []string, dat
 		r.cache[key] = t
 	}
 	r.mu.Unlock()
+	if len(funcs) > 0 {
+		c, err := t.Clone()
+		if err != nil {
+			return err
+		}
+		t = c.Funcs(funcs)
+	}
 	var buf bytes.Buffer
 	if err := t.Execute(&buf, data); err != nil {
 		return err
@@ -178,8 +192,13 @@ var Funcs = template.FuncMap{
 		}
 		return m
 	},
-	"eq64":  func(a, b int64) bool { return a == b },
-	"i64":   func(n int) int64 { return int64(n) },
+	"eq64": func(a, b int64) bool { return a == b },
+	"i64":  func(n int) int64 { return int64(n) },
+	// translation defaults (English); the student app replaces them per request
+	"t":     func(s string) string { return s },
+	"tf":    func(s string, a ...any) string { return fmt.Sprintf(s, a...) },
+	"isbn":  func() bool { return false },
+	"subj":  func(s string) string { return s },
 	"str":   func(v any) string { return fmt.Sprint(v) },
 	"lower": strings.ToLower,
 	"mins": func(sec int) string {

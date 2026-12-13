@@ -49,8 +49,8 @@ function exam(A) {
       this.deadline = Date.now() + A.left * 1000;
       setInterval(() => this.tick(), 1000);
       setInterval(() => this.flush(), 3000);
-      addEventListener("offline", () => { this.save = "offline"; toast("You're offline. Answers stay on this device", "red"); });
-      addEventListener("online", () => { toast("Back online: syncing", "green"); this.flush(); });
+      addEventListener("offline", () => { this.save = "offline"; toast(tr("You're offline. Answers stay on this device"), "red"); });
+      addEventListener("online", () => { toast(tr("Back online: syncing"), "green"); this.flush(); });
       document.addEventListener("visibilitychange", () => { if (document.hidden) this.flush(true); });
       addEventListener("pagehide", () => this.flush(true));
       if (Object.keys(this.pending).length) this.flush();
@@ -65,7 +65,7 @@ function exam(A) {
       if (this.timed && !this.scanning) {
         if (this.left === 300) toast("5 minutes left", "red");
         if (this.left === 60) toast("1 minute left", "red");
-        if (this.left <= 0) { toast("Time's up: submitting your sheet", "red"); this.submit(); }
+        if (this.left <= 0) { toast(tr("Time's up: submitting your sheet"), "red"); this.submit(); }
       }
     },
 
@@ -117,7 +117,7 @@ function exam(A) {
     toggleMark() {
       const p = this.qs[this.i].pos;
       this.marked[p] = !this.marked[p];
-      if (this.marked[p]) toast("Marked for review", "", 1400);
+      if (this.marked[p]) toast(tr("Marked for review"), "", 1400);
       this.touch(p);
     },
     go(n) {
@@ -160,7 +160,7 @@ function exam(A) {
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body, credentials: "same-origin" });
         const j = await r.json().catch(() => ({}));
         if (r.status === 409 && j.redirect) { localStorage.removeItem(KEY); location.href = j.redirect; return false; }
-        if (r.status === 401) { toast("You were logged out. Log in again: your answers are kept on this device", "red", 6000); this.save = "error"; return false; }
+        if (r.status === 401) { toast(tr("You were logged out. Log in again: your answers are kept on this device"), "red", 6000); this.save = "error"; return false; }
         if (!r.ok) throw new Error(j.error || r.status);
         for (const p of keys) delete this.pending[p];
         this.backup();
@@ -212,7 +212,7 @@ function exam(A) {
         setTimeout(() => (location.href = j.redirect), Math.max(0, 2200 - (Date.now() - t0)));
       } catch (e) {
         this.scanning = false; this.step = 0;
-        toast("Couldn't submit: check your connection and try again. Your answers are safe.", "red", 6000);
+        toast(tr("Couldn't submit: check your connection and try again. Your answers are safe."), "red", 6000);
       }
     },
   };

@@ -1,0 +1,26 @@
+{{/* Shared pieces of the syllabus pages. */}}
+
+{{/* examfacts: one line of facts for a content.Exam: "200 marks · 120 min · −0.5 per wrong" */}}
+{{define "examfacts"}}<span>{{tf "%d marks" .Total}}</span>{{with .Minutes}}<span>{{tf "%d min" .}}</span>{{end}}{{if .Negative}}<span>{{tf "−%g per wrong" .Negative}}</span>{{end}}{{with .PassPct}}<span>{{tf "pass %d%%" .}}</span>{{end}}{{end}}
+
+{{/* topicrow: dict "T" topicRow "Back" url "Dot" bool (show the level dot, overview page) */}}
+{{define "topicrow"}}{{$t := .T}}
+<div class="trow">
+  {{if .Dot}}<span class="ldot {{$t.Level.Class}}" title="{{t $t.Level.Label}}" aria-label="{{t $t.Level.Label}}"></span>{{end}}
+  <div class="tmain">
+    <span class="tname">{{$t.Name}}</span>
+    {{with $t.Covers}}<span class="tdesc {{if bn .}}bn{{end}}">{{.}}</span>{{end}}
+  </div>
+  <div class="tmeta">
+    {{if $t.Questions}}
+    <span class="qcount" title="{{t "Published questions in this topic"}}">{{tf "%d Q" $t.Questions}}</span>
+    <form method="post" action="/practice">
+      <input type="hidden" name="topic_id" value="{{$t.TopicID}}">
+      <input type="hidden" name="count" value="{{if lt $t.Questions 20}}{{$t.Questions}}{{else}}20{{end}}">
+      <input type="hidden" name="back" value="{{.Back}}">
+      <button class="btn sm">{{icon "play"}}{{t "Practice"}}</button>
+    </form>
+    {{else}}<span class="soon">{{t "no questions yet"}}</span>{{end}}
+  </div>
+</div>
+{{end}}

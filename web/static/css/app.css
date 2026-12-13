@@ -1,37 +1,39 @@
 /* ════════════════════════════════════════════════════════════════════════
    shothik. design system: "OMR sheet"
-   Paper, dropout-red rule lines, graphite bubbles, timing marks, pen colours.
+   Soft gray paper, timing marks, graphite bubbles. Calm colours only.
    Colour has meaning:
-     blue  = the student's ballpoint (your answer)
+     omr   = brand purple (structure, emphasis, "most important")
      green = correct / mastered
-     red   = examiner's red pen (wrong, negative marks)
-     hl    = highlighter (marked for review, emphasis)
-     omr   = the sheet's printed dropout ink (structure, brand)
+     blue  = the student's answer
+     red   = muted rose, ONLY for wrong answers and errors
+     hl    = soft highlighter (marked for review)
    Motion: transform/opacity only, so it stays fast on cheap phones.
    ════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --paper: #f4eee2;
-  --paper-2: #ebe2cf;
-  --card: #fffbf2;
-  --card-2: #faf3e4;
-  --ink: #1d1a15;
-  --ink-2: #4a443a;
-  --ink-3: #8a8172;
-  --rule: rgba(29, 26, 21, .14);
-  --omr: #e2553b;
-  --omr-2: #f0a594;
-  --omr-soft: #fbe1d8;
-  --blue: #2343c4;
-  --blue-soft: #dfe5fb;
-  --green: #17845a;
-  --green-soft: #d3efdf;
-  --red: #c92a20;
-  --red-soft: #f7d6d1;
-  --hl: #ffe24a;
-  --hl-soft: #fff3a8;
-  --graphite: #2a2723;
-  --shadow-c: var(--ink);
+  /* calm palette: soft gray paper, purple brand, green for correct,
+     muted rose only for wrong answers and errors */
+  --paper: #f1f2f0;
+  --paper-2: #e5e7e3;
+  --card: #fbfbfa;
+  --card-2: #f4f5f2;
+  --ink: #23262b;
+  --ink-2: #4c5159;
+  --ink-3: #868b94;
+  --rule: rgba(35, 38, 43, .12);
+  --omr: #6b5fc9;
+  --omr-2: #bab3ec;
+  --omr-soft: #ecebfa;
+  --blue: #3e5cc4;
+  --blue-soft: #e2e7f8;
+  --green: #2e8b66;
+  --green-soft: #ddf0e6;
+  --red: #b8616b;
+  --red-soft: #f5e5e7;
+  --hl: #f2d86e;
+  --hl-soft: #fbf2c9;
+  --graphite: #2b2e33;
+  --shadow-c: #cdd0d8;
 
   --f-display: "Bricolage Grotesque", "Hind Siliguri", system-ui, sans-serif;
   --f-ui: "Instrument Sans", "Hind Siliguri", system-ui, sans-serif;
@@ -50,27 +52,27 @@
 }
 
 [data-theme="dark"] {
-  --paper: #13120e;
-  --paper-2: #1b1913;
-  --card: #1f1c16;
-  --card-2: #26231b;
-  --ink: #f2ead9;
-  --ink-2: #c8bea9;
-  --ink-3: #8b8270;
-  --rule: rgba(242, 234, 217, .12);
-  --omr: #ff7a5c;
-  --omr-2: #8f3b2b;
-  --omr-soft: #3a1e17;
-  --blue: #8ea3ff;
+  --paper: #15161a;
+  --paper-2: #1c1d22;
+  --card: #202228;
+  --card-2: #272a31;
+  --ink: #e8e9ed;
+  --ink-2: #b8bbc4;
+  --ink-3: #858a94;
+  --rule: rgba(232, 233, 237, .12);
+  --omr: #a99cf5;
+  --omr-2: #4b4387;
+  --omr-soft: #2a2647;
+  --blue: #93a6f5;
   --blue-soft: #1f2647;
-  --green: #4fd39a;
-  --green-soft: #13392a;
-  --red: #ff6b5e;
-  --red-soft: #45191a;
-  --hl: #ffd93a;
-  --hl-soft: #4a3f10;
-  --graphite: #ece3cf;
-  --shadow-c: #4a4234;
+  --green: #5cc99a;
+  --green-soft: #163528;
+  --red: #e0959d;
+  --red-soft: #3b2427;
+  --hl: #e8cf6c;
+  --hl-soft: #443b19;
+  --graphite: #e4e6ea;
+  --shadow-c: #0b0c0f;
   color-scheme: dark;
 }
 
@@ -172,7 +174,7 @@ x-rail { display: contents; }
 .rail a.nav:hover { background: var(--paper-2); color: var(--ink); }
 .rail a.nav:hover svg { transform: translateY(-2px) rotate(-6deg); }
 .rail a.nav:active { transform: scale(.94); }
-.rail a.nav.on { color: var(--ink); background: var(--hl-soft); }
+.rail a.nav.on { color: var(--omr); background: var(--omr-soft); }
 .rail a.nav.on::before {
   content: ""; position: absolute; left: -10px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
   border-radius: 50%; background: var(--omr);
@@ -371,7 +373,7 @@ button.chip.on { background: var(--ink); color: var(--paper); }
   transform: rotate(-1.2deg);
   transition: transform var(--t-mid) var(--ease-spring);
 }
-[data-theme="dark"] .note { background: #5a4d12; color: #fff7d1; }
+[data-theme="dark"] .note { background: #4a4220; color: #f7f0d4; }
 .note:hover { transform: rotate(0) scale(1.01); }
 .note::before {
   /* tape */
@@ -417,9 +419,9 @@ button.chip.on { background: var(--ink); color: var(--paper); }
   font-weight: 600; font-size: 14px;
   animation: toast-in 520ms var(--ease-spring) both;
 }
-.toast.green { background: #d6f3e2; border-color: var(--green); }
-.toast.red { background: #fbdcd7; border-color: var(--red); }
-.toast.blue { background: #e1e7fd; border-color: var(--blue); }
+.toast.green { background: var(--green-soft); border-color: var(--green); }
+.toast.red { background: var(--red-soft); border-color: var(--red); }
+.toast.blue { background: var(--blue-soft); border-color: var(--blue); }
 .toast.out { animation: toast-out 320ms ease-in forwards; }
 .toast svg { width: 18px; height: 18px; flex: none; }
 
@@ -525,3 +527,20 @@ kbd {
 /* icon element default size (specific rules like .btn svg override) */
 x-i { display: inline-flex; flex: none; vertical-align: middle; }
 x-i svg { width: 1.15em; height: 1.15em; }
+
+/* language switch (rail item, landing and auth pages) */
+.lang-ic { display: grid; place-items: center; width: 26px; height: 22px; border-radius: 7px; border: 1.4px solid currentColor;
+  font: 700 10px/1 var(--f-ui); letter-spacing: 0; }
+.rail a.nav.lang-sw { color: var(--omr); }
+.rail a.nav.lang-sw:hover .lang-ic { transform: rotate(-6deg) scale(1.06); }
+.lang-ic { transition: transform var(--t-mid) var(--ease-spring); }
+a.btn.lang-btn { font-family: var(--f-ui); }
+
+/* Bangla version: small labels use a spaced, upper-case mono style that pulls
+   Bangla conjuncts apart. In Bangla, use the UI font with normal spacing. */
+html[lang="bn"] :is(.eyebrow, .tile .k, .hero .counts span, .qa .tag, .subj .gname, .ringbox .mid span,
+  .tbl th, .fld > label, .lbl, .ex-title .meta, .stamp, .omr-sheet .eyebrow) {
+  font-family: var(--f-ui); letter-spacing: 0; text-transform: none;
+}
+html[lang="bn"] .eyebrow, html[lang="bn"] .tile .k { font-size: 12.5px; font-weight: 600; }
+html[lang="bn"] .hand { font-family: "Hind Siliguri", var(--f-ui); font-weight: 700; font-size: 1.15em; }

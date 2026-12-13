@@ -149,27 +149,33 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [ ] Nightly job: recompute difficulty (§0 #8)
 
 ### 1.10 Content target (P1, non-code)
-Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md). Full topic list (298 topics, High/Medium/Low priority):
+Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md). Full topic list (301 topics, High/Medium/Low priority):
 [`content/TOPICS.md`](content/TOPICS.md), built from [`content/topics.csv`](content/topics.csv).
-**Goal: 50,000** (all High topics = 44,000 + the most-asked Medium). Every topic at target = 64,260.
+**Goal: 50,000** (all High topics = 44,250 + the most-asked Medium). Every topic at target = 64,960.
 
 | Section | Subjects | High | Full |
 |---|---|---|---|
 | Bangla | Bangla | 6,850 | 10,510 |
 | English | English | 8,150 | 11,030 |
-| General Knowledge | GK | 11,000 | 15,700 |
+| General Knowledge | GK | 11,000 | 16,150 |
 | Math & Reasoning | Math + Mental Ability | 7,250 | 11,760 |
-| Science & Others | Science + ICT + Geography + Ethics | 10,750 | 15,260 |
+| Science & Others | Science + ICT + Geography + Ethics | 11,000 | 15,510 |
 
 - [ ] **Launch: 5,000 verified questions**, ≥ 25 in every High topic
 - [ ] Stage 2: 20,000, every High topic ≥ 40% of its target, every Medium topic ≥ 25
 - [ ] Stage 3: 50,000, all High topics at target, Medium ≥ 60%
-- [ ] Stage 4: 64,260, every topic at target
+- [ ] Stage 4: 64,960, every topic at target
 - [ ] All available real past papers (BCS, Bank, Primary, NTRCA) imported and tagged with source + year
 - [ ] Every topic: difficulty mix ~30% easy / 50% medium / 20% hard
 - [ ] Current-affairs topics: review and retire questions older than ~2 years
 - [ ] Seed the subject/topic tree from `content/topics.csv` (topic group, priority, target; `exam_weight` from BCS marks) so imports don't create stray topics
-- [ ] Student topic selection: show High and Medium topics first, Low topics under "All topics" (needs a `priority` column on `topics`)
+- [x] Student **Syllabus** page (`/syllabus`, `/syllabus/{exam}`): all subjects and topics, each exam's marks per section, topics grouped by importance per exam, practice per topic. Data: `content/topics.csv` (per-exam columns) + `content/exams.json`
+- [x] **Bangla version** of the student site (switch: বাংলা / English in the menu, landing and login pages; cookie `shothik_lang`). Dictionary `internal/i18n/bn.go`; Bangla topic names `topic_bn`/`covers_bn` in `content/topics.csv` (English-subject topics stay English). `go test ./internal/i18n` fails if a template string has no Bangla. Questions and explanations are never translated; the admin portal stays English
+- [ ] Bangla version follow-ups: Bangla digits (০-৯) for numbers; remember the language in `user_profiles.lang` so it follows the student across devices
+- [x] Syllabus covers **12 exams in 5 groups** (from `docs/bangladesh_job_organizations_posts_subjects.md`): BCS, BPSC non-cadre, Bangladesh Bank, govt bank (BSC), private bank & MT, Primary, NTRCA, govt secondary teacher, Police SI, constable/Ansar/BGB/fire/prisons, ministry & directorate, autonomous bodies & state companies. Minimal redesign: exams grouped by category, plain marks bars, "Study first / Study next / If time allows"
+- [ ] Out of scope for now (need professional subjects): judicial service (law), engineering, programmer/IT, medical, nursing, agriculture/fisheries/livestock posts, private IT/pharma/garments/NGO jobs
+- [ ] Re-check `content/exams.json` when circulars change: only BCS is "official"; NTRCA is "proposed"; the other 10 splits are "typical" estimates
+- [ ] Let students pick a target exam in their profile and open its syllabus by default; make `/syllabus` public (needs a layout that works logged out) for search traffic
 - [ ] Import preview: treat an unknown topic name as an error by default (allow it only with an explicit "create topic" tick)
 - [ ] Require `difficulty` for publishing (CSV still allows blank for drafts)
 - [ ] Optional `subtopic` CSV column (the schema already supports it via `topics.parent_id`)

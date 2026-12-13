@@ -1,0 +1,271 @@
+{
+  "_readme": "Exam patterns for the syllabus pages. 'include' lists the subjects (or 'Subject/Group') whose topics belong to a section. A topic's importance for an exam is the exam's column in topics.csv (H/M/L/-). 'tag' is official (from a published circular), typical (usual split, varies by circular) or proposed (announced but not final). 'category' groups exams on the syllabus page; 'short' is the exam's short name for compact lists. Update when a new circular is published. Each exam and section also has Bangla text (*_bn) for the Bangla version of the site.",
+  "categories": [
+    {"key": "civil", "name": "Civil service (BPSC)", "name_bn": "সিভিল সার্ভিস (পিএসসি)"},
+    {"key": "bank", "name": "Bank jobs", "name_bn": "ব্যাংকের চাকরি"},
+    {"key": "teaching", "name": "Teaching", "name_bn": "শিক্ষকতা"},
+    {"key": "security", "name": "Police & uniformed services", "name_bn": "পুলিশ ও ইউনিফর্মড সার্ভিস"},
+    {"key": "govt", "name": "Ministries, departments & state bodies", "name_bn": "মন্ত্রণালয়, অধিদপ্তর ও রাষ্ট্রীয় প্রতিষ্ঠান"}
+  ],
+  "exams": [
+    {
+      "key": "bcs",
+      "category": "civil",
+      "short": "BCS",
+      "short_bn": "বিসিএস",
+      "name": "BCS Preliminary",
+      "name_bn": "বিসিএস প্রিলিমিনারি",
+      "about": "Bangladesh Civil Service cadre and non-cadre posts, Bangladesh Public Service Commission (PSC).",
+      "about_bn": "বাংলাদেশ সরকারি কর্ম কমিশনের (পিএসসি) বিসিএস ক্যাডার ও নন-ক্যাডার পদের পরীক্ষা।",
+      "total": 200,
+      "questions": 200,
+      "minutes": 120,
+      "negative": 0.5,
+      "tag": "official",
+      "status": "Marks from the 50th BCS circular (Nov 2025). Time and negative marking as in recent BCS circulars.",
+      "status_bn": "৫০তম বিসিএস বিজ্ঞপ্তির (নভেম্বর ২০২৫) নম্বর বণ্টন। সময় ও নেগেটিভ মার্কিং সাম্প্রতিক বিসিএস বিজ্ঞপ্তি অনুযায়ী।",
+      "sections": [
+        {"name": "Bangla Language & Literature", "name_bn": "বাংলা ভাষা ও সাহিত্য", "marks": 30, "include": ["Bangla"]},
+        {"name": "English Language & Literature", "name_bn": "ইংরেজি ভাষা ও সাহিত্য", "marks": 30, "include": ["English"]},
+        {"name": "Bangladesh Affairs", "name_bn": "বাংলাদেশ বিষয়াবলি", "marks": 25, "include": ["GK/Bangladesh Affairs", "GK/Economy & Banking"]},
+        {"name": "International Affairs", "name_bn": "আন্তর্জাতিক বিষয়াবলি", "marks": 25, "include": ["GK/International Affairs"]},
+        {"name": "Geography, Environment & Disaster Management", "name_bn": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা", "marks": 10, "include": ["Geography"]},
+        {"name": "General Science", "name_bn": "সাধারণ বিজ্ঞান", "marks": 15, "include": ["Science"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 15, "include": ["ICT"]},
+        {"name": "Mathematical Reasoning", "name_bn": "গাণিতিক যুক্তি", "marks": 20, "include": ["Math"]},
+        {"name": "Mental Ability", "name_bn": "মানসিক দক্ষতা", "marks": 15, "include": ["Mental Ability"]},
+        {"name": "Ethics, Values & Good Governance", "name_bn": "নৈতিকতা, মূল্যবোধ ও সুশাসন", "marks": 15, "include": ["Ethics"]}
+      ]
+    },
+    {
+      "key": "noncadre",
+      "category": "civil",
+      "short": "Non-cadre",
+      "short_bn": "নন-ক্যাডার",
+      "name": "BPSC Non-cadre (9th–12th grade)",
+      "name_bn": "পিএসসি নন-ক্যাডার (৯ম–১২তম গ্রেড)",
+      "about": "Separate PSC exams for non-cadre gazetted and non-gazetted posts in ministries and departments.",
+      "about_bn": "মন্ত্রণালয় ও অধিদপ্তরের নন-ক্যাডার গেজেটেড ও নন-গেজেটেড পদের জন্য পিএসসির আলাদা পরীক্ষা।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 20, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 20, "include": ["English"]},
+        {"name": "Math & Mental Ability", "name_bn": "গণিত ও মানসিক দক্ষতা", "marks": 20, "include": ["Math", "Mental Ability"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 30, "include": ["GK", "Science", "Geography"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    },
+    {
+      "key": "bbad",
+      "category": "bank",
+      "short": "BB AD",
+      "short_bn": "বিবি এডি",
+      "name": "Bangladesh Bank Officer & AD",
+      "name_bn": "বাংলাদেশ ব্যাংক অফিসার ও এডি",
+      "about": "Assistant Director, Officer and other general posts at the central bank.",
+      "about_bn": "কেন্দ্রীয় ব্যাংকের সহকারী পরিচালক, অফিসার ও অন্যান্য সাধারণ পদ।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 10, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math"]},
+        {"name": "Analytical Ability", "name_bn": "বিশ্লেষণী দক্ষতা", "marks": 15, "include": ["Mental Ability"]},
+        {"name": "GK, Economy & Banking", "name_bn": "সাধারণ জ্ঞান, অর্থনীতি ও ব্যাংকিং", "marks": 15, "include": ["GK", "Science", "Geography"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    },
+    {
+      "key": "bank",
+      "category": "bank",
+      "short": "Govt bank",
+      "short_bn": "সরকারি ব্যাংক",
+      "name": "Govt Bank Officer (BSC)",
+      "name_bn": "সরকারি ব্যাংক অফিসার (বিএসসি)",
+      "about": "Senior Officer, Officer and Officer (Cash) in state-owned and specialised banks through the Bankers' Selection Committee.",
+      "about_bn": "ব্যাংকার্স সিলেকশন কমিটির মাধ্যমে রাষ্ট্রায়ত্ত ও বিশেষায়িত ব্যাংকের সিনিয়র অফিসার, অফিসার ও অফিসার (ক্যাশ)।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It varies by bank and post: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। ব্যাংক ও পদভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 15, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 30, "include": ["English"]},
+        {"name": "Math & Analytical Ability", "name_bn": "গণিত ও বিশ্লেষণী দক্ষতা", "marks": 30, "include": ["Math", "Mental Ability"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 15, "include": ["GK", "Science", "Geography"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    },
+    {
+      "key": "pvtbank",
+      "category": "bank",
+      "short": "Private bank",
+      "short_bn": "বেসরকারি ব্যাংক",
+      "name": "Private Bank & Management Trainee",
+      "name_bn": "বেসরকারি ব্যাংক ও ম্যানেজমেন্ট ট্রেইনি",
+      "about": "MTO, Trainee Assistant Officer and Cash Officer at private banks, and aptitude tests for management trainee programmes.",
+      "about_bn": "বেসরকারি ব্যাংকের এমটিও, ট্রেইনি অ্যাসিস্ট্যান্ট অফিসার ও ক্যাশ অফিসার, এবং ম্যানেজমেন্ট ট্রেইনি প্রোগ্রামের অ্যাপটিটিউড টেস্ট।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. Each bank sets its own test, usually in English: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। প্রতিটি ব্যাংক নিজের মতো পরীক্ষা নেয়, সাধারণত ইংরেজিতে: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 30, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 30, "include": ["Math"]},
+        {"name": "Analytical Ability", "name_bn": "বিশ্লেষণী দক্ষতা", "marks": 20, "include": ["Mental Ability"]},
+        {"name": "GK, Economy & Banking", "name_bn": "সাধারণ জ্ঞান, অর্থনীতি ও ব্যাংকিং", "marks": 10, "include": ["GK"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    },
+    {
+      "key": "primary",
+      "category": "teaching",
+      "short": "Primary",
+      "short_bn": "প্রাথমিক",
+      "name": "Primary Assistant Teacher",
+      "name_bn": "প্রাথমিক সহকারী শিক্ষক",
+      "about": "Government primary school assistant teacher recruitment, Directorate of Primary Education (DPE).",
+      "about_bn": "সরকারি প্রাথমিক বিদ্যালয়ে সহকারী শিক্ষক নিয়োগ, প্রাথমিক শিক্ষা অধিদপ্তর (ডিপিই)।",
+      "total": 80,
+      "tag": "typical",
+      "status": "Typical split. The total and negative marking have changed between rounds: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। মোট নম্বর ও নেগেটিভ মার্কিং বিভিন্ন সময়ে বদলেছে: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 20, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 20, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 20, "include": ["Math"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 20, "include": ["GK", "Science", "ICT", "Geography"]}
+      ]
+    },
+    {
+      "key": "ntrca",
+      "category": "teaching",
+      "short": "NTRCA",
+      "short_bn": "এনটিআরসিএ",
+      "name": "NTRCA Preliminary",
+      "name_bn": "এনটিআরসিএ প্রিলিমিনারি",
+      "about": "Teacher registration for non-government schools and colleges, NTRCA. School and college level have the same general preliminary.",
+      "about_bn": "বেসরকারি স্কুল ও কলেজে শিক্ষক নিবন্ধন, এনটিআরসিএ। স্কুল ও কলেজ পর্যায়ের প্রিলিমিনারি একই।",
+      "total": 100,
+      "questions": 100,
+      "minutes": 60,
+      "negative": 0.25,
+      "pass_pct": 40,
+      "tag": "proposed",
+      "status": "Proposed format for the next NTRCA exam (reported Nov 2026), not final yet.",
+      "status_bn": "পরবর্তী এনটিআরসিএ পরীক্ষার প্রস্তাবিত কাঠামো (নভেম্বর ২০২৬-এ প্রকাশিত), এখনো চূড়ান্ত নয়।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 25, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 25, "include": ["GK", "Science", "ICT", "Geography"]}
+      ]
+    },
+    {
+      "key": "secondary",
+      "category": "teaching",
+      "short": "Secondary",
+      "short_bn": "মাধ্যমিক",
+      "name": "Govt Secondary Assistant Teacher",
+      "name_bn": "সরকারি মাধ্যমিক সহকারী শিক্ষক",
+      "about": "Assistant teacher in government secondary schools (DSHE), recruited through PSC. A subject paper may follow the MCQ.",
+      "about_bn": "সরকারি মাধ্যমিক বিদ্যালয়ের সহকারী শিক্ষক (মাউশি), পিএসসির মাধ্যমে নিয়োগ। এমসিকিউয়ের পর বিষয়ভিত্তিক পরীক্ষা থাকতে পারে।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 25, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 25, "include": ["GK", "Science", "ICT", "Geography"]}
+      ]
+    },
+    {
+      "key": "policesi",
+      "category": "security",
+      "short": "Police SI",
+      "short_bn": "পুলিশ এসআই",
+      "name": "Police SI & Sergeant",
+      "name_bn": "পুলিশ এসআই ও সার্জেন্ট",
+      "about": "Sub-Inspector and Sergeant in Bangladesh Police. Physical, psychological and viva stages come after the written test.",
+      "about_bn": "বাংলাদেশ পুলিশের সাব-ইন্সপেক্টর ও সার্জেন্ট। লিখিত পরীক্ষার পর শারীরিক, মনস্তাত্ত্বিক ও মৌখিক পরীক্ষা।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 25, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math", "Mental Ability"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 25, "include": ["GK", "Science", "ICT", "Geography"]}
+      ]
+    },
+    {
+      "key": "uniformed",
+      "category": "security",
+      "short": "Uniformed",
+      "short_bn": "ইউনিফর্মড",
+      "name": "Constable, Ansar, BGB, Fire Service & Prisons",
+      "name_bn": "কনস্টেবল, আনসার, বিজিবি, ফায়ার সার্ভিস ও কারারক্ষী",
+      "about": "SSC/HSC-level posts in uniformed services. The written test is basic; physical and medical tests matter a lot.",
+      "about_bn": "ইউনিফর্মড সার্ভিসের এসএসসি/এইচএসসি মানের পদ। লিখিত পরীক্ষা সহজ মানের; শারীরিক ও মেডিক্যাল পরীক্ষা খুব গুরুত্বপূর্ণ।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 25, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 25, "include": ["GK", "Science", "ICT", "Geography"]}
+      ]
+    },
+    {
+      "key": "govt",
+      "category": "govt",
+      "short": "Ministry",
+      "short_bn": "মন্ত্রণালয়",
+      "name": "Ministry & Directorate (9th–20th grade)",
+      "name_bn": "মন্ত্রণালয় ও অধিদপ্তর (৯ম–২০তম গ্রেড)",
+      "about": "Office posts in ministries, directorates and departments: ACC, NBR, BBS, passports, food, social services and others.",
+      "about_bn": "মন্ত্রণালয়, অধিদপ্তর ও দপ্তরের অফিস পদ: দুদক, এনবিআর, বিবিএস, পাসপোর্ট, খাদ্য, সমাজসেবা ও অন্যান্য।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. Each recruiting body sets its own: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। প্রতিটি নিয়োগকারী প্রতিষ্ঠান নিজেরা ঠিক করে: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 25, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math", "Mental Ability"]},
+        {"name": "General Knowledge & ICT", "name_bn": "সাধারণ জ্ঞান ও তথ্যপ্রযুক্তি", "marks": 25, "include": ["GK", "ICT", "Science", "Geography"]}
+      ]
+    },
+    {
+      "key": "autonomous",
+      "category": "govt",
+      "short": "State body",
+      "short_bn": "রাষ্ট্রীয় প্রতিষ্ঠান",
+      "name": "Autonomous Bodies & State Companies",
+      "name_bn": "স্বায়ত্তশাসিত ও রাষ্ট্রায়ত্ত প্রতিষ্ঠান",
+      "about": "General posts in power, gas and petroleum companies, railway, ports, aviation, development authorities and public universities.",
+      "about_bn": "বিদ্যুৎ, গ্যাস ও জ্বালানি কোম্পানি, রেলওয়ে, বন্দর, বিমান, উন্নয়ন কর্তৃপক্ষ ও সরকারি বিশ্ববিদ্যালয়ের সাধারণ পদ।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. It changes from circular to circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "marks": 20, "include": ["Bangla"]},
+        {"name": "English", "name_bn": "ইংরেজি", "marks": 25, "include": ["English"]},
+        {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math", "Mental Ability"]},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 20, "include": ["GK", "Science", "Geography"]},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    }
+  ]
+}

@@ -1,15 +1,21 @@
 {{define "headcommon"}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4eee2">
+<meta name="theme-color" content="#f1f2f0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/app.css">
 <link rel="stylesheet" href="/static/css/admin.css">
 <link rel="stylesheet" href="/static/css/student.css">
 <script src="/static/js/theme.js"></script>
+{{with .I18N}}<script>window.I18N = {{.}};</script>{{end}}
+<script>/* tr("English text") → the visitor's language; trf fills {0}, {1}… */
+window.tr = function (s) { return (window.I18N && I18N[s]) || s; };
+window.trf = function (s) { var a = arguments; return tr(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); };</script>
 <script defer src="/static/js/admin.js"></script>
+<script defer src="/static/js/tabs.js"></script>
 {{end}}
+{{define "langswitch"}}<a class="nav lang-sw" href="/lang/{{if isbn}}en{{else}}bn{{end}}?next={{.Path}}" lang="{{if isbn}}en{{else}}bn{{end}}" title="{{if isbn}}Switch to English{{else}}বাংলায় দেখুন{{end}}"><span class="lang-ic">{{if isbn}}EN{{else}}বাং{{end}}</span>{{if isbn}}English{{else}}বাংলা{{end}}</a>{{end}}
 {{define "chrome"}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
