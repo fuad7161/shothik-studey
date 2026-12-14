@@ -42,10 +42,10 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [x] `git init` + `.gitignore`
 - [ ] Push to a remote (GitHub), conventional commits, branch protection on `main`
 - [ ] Install toolchain: `templ`, `sqlc`, `goose`, `tailwindcss` standalone CLI, `air` (live reload). Pin versions in `tools.go` / Makefile
-- [x] `docker-compose.yml`: Postgres 16 (+ `pg_trgm`), MinIO. Redis later (see §0 #5)
+- [x] ~~`docker-compose.yml`~~ removed 2026-12-14: no local DB; dev and prod both use Supabase (`.env`). Images later on Backblaze B2. Redis later (see §0 #5)
 - [ ] CI (GitHub Actions): `go vet`, `staticcheck`, `go test ./...`, `templ generate` diff check, `sqlc diff`, build binary
 - [x] `.env.example` + config loader (`internal/platform/config`). Fail fast on missing vars
-- **done when:** `make dev` boots web + worker against local Postgres and live-reloads on templ/Go change
+- **done when:** `make run` boots web against the Supabase DB in `.env` and live-reloads on templ/Go change
 
 ### 0.2 Design system → production (port the prototype)
 - [ ] Move CSS tokens from `web/prototype/assets/app.css` into a Tailwind config (`theme.extend`: paper, ink, omr, blue, green, red, hl) **or** keep the hand-written token CSS (recommended: it's already small)

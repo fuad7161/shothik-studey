@@ -1,17 +1,19 @@
-.PHONY: dev run worker build test vet fmt db-up db-down migrate admin import import-check docker-build docker-run backup restore
+.PHONY: run build test vet fmt migrate admin import import-check docker-build docker-run backup restore check-env
 
-# Start Postgres, then the server → http://localhost:8080/admin  (demo: /demo/)
-dev: db-up run
+# Every command that touches the database loads .env first (copy .env.example).
+# DATABASE_URL there is your Supabase database: the same one the live site uses.
+ENV = set -a; . ./.env; set +a;
 
-run:
-	go run ./cmd/web
+check-env:
+	@[ -f .env ] || { echo "✗ no .env: cp .env.example .env and fill in DATABASE_URL"; exit 1; }
+	@$(ENV) [ -n "$$DATABASE_URL" ] || { echo "✗ DATABASE_URL is empty in .env"; exit 1; }
 
-worker:
-	go run ./cmd/worker
+# student site → http://localhost:8080   admin → /admin
+run: check-env
+	$(ENV) go run ./cmd/web
 
 build:
 	CGO_ENABLED=0 go build -o bin/web ./cmd/web
-	CGO_ENABLED=0 go build -o bin/worker ./cmd/worker
 
 test:
 	go test ./...
@@ -22,40 +24,35 @@ vet:
 fmt:
 	gofmt -w cmd internal web db
 
-db-up:
-	docker compose up -d postgres
-
-db-down:
-	docker compose down
-
-# Migrations also run automatically when the server starts.
-migrate:
-	go run ./cmd/web migrate
+# Migrations also run automatically when the server starts (on Render too).
+migrate: check-env
+	$(ENV) go run ./cmd/web migrate
 
 # make admin EMAIL=you@example.com NAME="Your Name"   (asks for a password)
-admin:
-	go run ./cmd/web create-admin -email "$(EMAIL)" -name "$(NAME)"
+admin: check-env
+	$(ENV) go run ./cmd/web create-admin -email "$(EMAIL)" -name "$(NAME)"
 
 # make import FILE=content/bcs_44th.csv       import a CSV/JSON from the terminal
-import:
-	go run ./cmd/web import "$(FILE)"
+import: check-env
+	$(ENV) go run ./cmd/web import "$(FILE)"
 
 # make import-check FILE=content/bcs_44th.csv  only validate, save nothing
-import-check:
-	go run ./cmd/web import -dry-run "$(FILE)"
+import-check: check-env
+	$(ENV) go run ./cmd/web import -dry-run "$(FILE)"
 
 # ── deploy & backups (see docs/deploy.md) ───────────────────────────────
+# builds the same image Render builds
 docker-build:
 	docker build -t shothik:latest .
 
-# run the production image against your local Postgres → http://localhost:8080
-docker-run:
-	docker run --rm --network host -e DATABASE_URL="$${DATABASE_URL:-postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable}" -e PORT=8080 shothik:latest
+# runs that image against the database in .env → http://localhost:8080
+docker-run: check-env
+	$(ENV) docker run --rm --network host -e DATABASE_URL -e PORT=8080 shothik:latest
 
-# make backup BACKUP_DATABASE_URL='postgresql://...'   (defaults to the local db)
-backup:
-	scripts/backup.sh
+# make backup   (backs up the database in .env; override with BACKUP_DATABASE_URL=...)
+backup: check-env
+	$(ENV) scripts/backup.sh
 
-# make restore FILE=backups/shothik-....dump [RESTORE_DATABASE_URL=...]
+# make restore FILE=backups/shothik-....dump RESTORE_DATABASE_URL='postgresql://...'
 restore:
 	scripts/restore.sh "$(FILE)"

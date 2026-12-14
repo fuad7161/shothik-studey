@@ -10,9 +10,9 @@ import (
 type Config struct {
 	Env             string // dev | prod
 	Addr            string // HTTP listen address
-	DatabaseURL     string
-	AutoMigrate     bool  // apply pending migrations when the server starts
-	DBMaxConns      int32 // keep small on Supabase's free pooler
+	DatabaseURL     string // Supabase session pooler URI; required
+	AutoMigrate     bool   // apply pending migrations when the server starts
+	DBMaxConns      int32  // keep small on Supabase's free pooler
 	ShutdownTimeout time.Duration
 }
 
@@ -29,7 +29,7 @@ func Load() Config {
 		Env:             env("APP_ENV", "dev"),
 		Addr:            addr,
 		DBMaxConns:      int32(conns),
-		DatabaseURL:     env("DATABASE_URL", "postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable"),
+		DatabaseURL:     os.Getenv("DATABASE_URL"),
 		AutoMigrate:     env("AUTO_MIGRATE", "1") == "1",
 		ShutdownTimeout: 10 * time.Second,
 	}

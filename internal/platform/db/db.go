@@ -17,6 +17,9 @@ import (
 
 // Open connects to Postgres and checks the connection.
 func Open(ctx context.Context, url string, maxConns int32) (*pgxpool.Pool, error) {
+	if url == "" {
+		return nil, fmt.Errorf("DATABASE_URL is not set (locally: put it in .env and use make; on Render: service → Environment)")
+	}
 	cfg, err := pgxpool.ParseConfig(url)
 	if err != nil {
 		return nil, fmt.Errorf("parse DATABASE_URL: %w", err)

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Back up the shothik. database to backups/ (and optionally to Backblaze B2).
 #
+#   make backup                                                  # the database in .env
 #   BACKUP_DATABASE_URL='postgresql://...supabase...' scripts/backup.sh
 #
 # - Dumps only the "public" schema (all of shothik.'s data), in pg_dump's
@@ -14,7 +15,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-URL="${BACKUP_DATABASE_URL:-${DATABASE_URL:-postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable}}"
+URL="${BACKUP_DATABASE_URL:-${DATABASE_URL:?set DATABASE_URL (make backup loads it from .env) or BACKUP_DATABASE_URL}}"
 KEEP="${KEEP:-30}"
 mkdir -p backups
 FILE="backups/shothik-$(date +%Y%m%d-%H%M%S).dump"

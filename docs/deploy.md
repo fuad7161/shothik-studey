@@ -29,14 +29,16 @@ Everything below costs ৳0. The only optional cost is the shothik.study domain.
    Put your password in, and add `?sslmode=require` at the end. This is your **`DATABASE_URL`**.
    - Use the **Session pooler (port 5432)**. The "Direct connection" is IPv6-only, and Render can't reach it. Don't use the Transaction pooler (port 6543) either: the app uses prepared statements, which it doesn't support.
 3. Optional but recommended: **Project Settings → Data API → turn off "Enable Data API"**. shothik. doesn't use it. (Migration `00003` already locks every table with Row Level Security, so the public "anon" key can't read or change anything even if the Data API stays on.)
-4. Create the tables and your admin account **from your laptop** (Render's free plan has no shell):
+4. Put it in `.env` on your laptop (`cp .env.example .env`, then paste it as `DATABASE_URL`). Every `make` command reads it.
+5. Create the tables and your admin account **from your laptop** (Render's free plan has no shell):
    ```bash
-   export DATABASE_URL='postgresql://postgres.xxxx:PASSWORD@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require'
-   go run ./cmd/web migrate
-   go run ./cmd/web create-admin -email fuadul202@gmail.com -name "Fuad"
-   go run ./cmd/web import content/your_file.csv      # optional: load questions straight into Supabase
-   unset DATABASE_URL                                   # so local commands go back to your local DB
+   make migrate
+   make admin EMAIL=fuadul202@gmail.com NAME="Fuad"
+   make import FILE=content/your_file.csv      # optional: load questions
    ```
+   There is no separate local database: `make run` also uses this Supabase database, so local changes are live.
+
+---
 
 ## 2. GitHub (Render deploys from it)
 
@@ -55,7 +57,7 @@ Before pushing, check `git status` for anything secret. `.env` and `backups/` ar
 3. Environment variables (dashboard → your service → **Environment**):
    | Key | Value |
    |---|---|
-   | `DATABASE_URL` | the Supabase session pooler URI from step 1.2 |
+   | `DATABASE_URL` | the same Supabase URI as `DATABASE_URL` in your `.env` |
    | `APP_ENV` | `prod` (set already by render.yaml and the Dockerfile) |
    | `DB_MAX_CONNS` | `5`. The free pooler allows only a few connections |
 4. Deploy. In a few minutes you get `https://shothik.onrender.com` (or similar). Open `/healthz`, which should say `ok`, then `/admin`.
@@ -79,7 +81,7 @@ Supabase's free plan keeps **no** backups for you. These scripts make your own.
 
 **Back up** (from your laptop; needs Docker):
 ```bash
-make backup BACKUP_DATABASE_URL='postgresql://postgres.xxxx:PASSWORD@...pooler.supabase.com:5432/postgres?sslmode=require'
+make backup        # backs up the database in .env
 # → backups/shothik-20261212-210000.dump   (compressed; everything: questions, users, results)
 ```
 Do it **weekly**, and always **before** a big import. To automate it on Linux, run `crontab -e` and add a line like this one, which runs every Sunday at 10:00:
@@ -97,17 +99,15 @@ The script never deletes anything. When you have more than 30 backups it lists t
    ```
 4. Back up with the upload switched on:
    ```bash
-   B2_REMOTE='b2:shothik-backups' make backup BACKUP_DATABASE_URL='postgresql://...'
+   B2_REMOTE='b2:shothik-backups' make backup
    ```
 Each dump of 10k questions is only a few MB, so 10 GB holds hundreds of backups.
 
 **Restore** (the script asks before replacing anything, and runs as one transaction: all or nothing):
 ```bash
-# into your local Docker Postgres (to inspect, or to run the site locally from a backup)
-make restore FILE=backups/shothik-20261212-210000.dump
-
-# into Supabase: after a bad import, or into a NEW project if the old one is gone
-make restore FILE=backups/shothik-20261212-210000.dump RESTORE_DATABASE_URL='postgresql://...new project...'
+# into Supabase: after a bad import, or into a NEW project if the old one is gone.
+# The target is never taken from .env, so you always name it on purpose.
+make restore FILE=backups/shothik-20261212-210000.dump RESTORE_DATABASE_URL='postgresql://...'
 ```
 To get a file back from B2 first: `rclone copy b2:shothik-backups/shothik-20261212-210000.dump backups/`.
 
@@ -130,5 +130,5 @@ Measured on this schema: **10,000 questions ≈ 42 MB**, and **every 1,000 finis
 
 ```bash
 make docker-build      # builds the same image Render builds (~27 MB)
-make docker-run        # runs it against your local Postgres → http://localhost:8080
+make docker-run        # runs it against the database in .env → http://localhost:8080
 ```

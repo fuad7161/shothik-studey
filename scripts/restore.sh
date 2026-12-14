@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Restore a backup made by scripts/backup.sh.
 #
-#   scripts/restore.sh backups/shothik-20261212-210000.dump            # into local Docker Postgres
-#   RESTORE_DATABASE_URL='postgresql://...' scripts/restore.sh FILE    # into another database (e.g. a new Supabase project)
+#   RESTORE_DATABASE_URL='postgresql://...' scripts/restore.sh FILE
+#
+# The target must always be named: it never falls back to .env, so the live
+# database can't be replaced by accident.
 #
 # It REPLACES the shothik. tables in the target database, so it asks first
 # (set YES=1 to skip the question in scripts).
@@ -11,7 +13,7 @@ cd "$(dirname "$0")/.."
 
 FILE="${1:?usage: scripts/restore.sh backups/shothik-YYYYMMDD-HHMMSS.dump}"
 [[ -f "$FILE" ]] || { echo "no such file: $FILE" >&2; exit 1; }
-URL="${RESTORE_DATABASE_URL:-postgres://mcq:mcq@localhost:5432/mcq?sslmode=disable}"
+URL="${RESTORE_DATABASE_URL:?set RESTORE_DATABASE_URL to the database to restore into}"
 HOST="$(sed -E 's#^[a-z]+://([^@/]*@)?([^:/?]+).*#\2#' <<<"$URL")"
 
 if [[ "${YES:-}" != "1" ]]; then

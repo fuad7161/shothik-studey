@@ -6,19 +6,22 @@ Go + HTMX + Alpine modular monolith. See **`PLAN.md`** (product and architecture
 
 ## Run it
 
-Needs Go 1.25+ and Docker.
+Needs Go 1.25+. There is no local database: everything runs against the Supabase database, the same one the live site on Render uses.
 
 ```bash
-make db-up                                        # Postgres 16 in Docker
+cp .env.example .env                              # then paste your Supabase DATABASE_URL into .env
+make migrate                                      # create the tables (also runs on every server start)
 make admin EMAIL=fuadul202@gmail.com NAME="Fuad"  # first admin account (asks for a password)
 make run                                          # student site → http://localhost:8080   admin → /admin
 ```
+
+Because local runs use the live database, anything you import or change locally is live. Run `make backup` before big imports.
 
 **Admin account:** `fuadul202@gmail.com` (name: Fuad). The password is never stored in this repo. If you forget it, run the same `make admin` command again to set a new one.
 
 The server applies database migrations when it starts.
 
-**Going live for free** (Supabase + Render + Backblaze, Docker, backups and restore): see [`docs/deploy.md`](docs/deploy.md).
+**Going live for free** (Supabase + Render + Backblaze, backups and restore): see [`docs/deploy.md`](docs/deploy.md).
 
 ### Student site (`/`)
 
