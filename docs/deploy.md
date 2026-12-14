@@ -88,7 +88,7 @@ Do it **weekly**, and always **before** a big import. To automate it on Linux, r
 ```
 0 10 * * 0  cd /home/fuad71/Desktop/Projects/mcq_exam && BACKUP_DATABASE_URL='postgresql://...' B2_REMOTE='b2:shothik-backups' scripts/backup.sh >> backups/backup.log 2>&1
 ```
-The script never deletes anything. When you have more than 30 backups it lists the old ones so you can remove them yourself.
+Only the newest **10** backups are kept, locally and in B2 (each `.dump` with its `-questions.csv`); older ones are deleted automatically, but only after the new backup was made, checked and uploaded. Change the number with `KEEP=20 make backup`.
 
 **Off-site copy to Backblaze B2:**
 1. backblaze.com → B2 Cloud Storage → **Create bucket** `shothik-backups`, **Private**. Optionally set Lifecycle to "keep only the last version".
@@ -109,6 +109,23 @@ Each dump of 10k questions is only a few MB, so 10 GB holds hundreds of backups.
 # The target is never taken from .env, so you always name it on purpose.
 make restore FILE=backups/shothik-20261212-210000.dump RESTORE_DATABASE_URL='postgresql://...'
 ```
+**Two files per backup.** Every `make backup` writes:
+| File | Holds | Bring it back with |
+|---|---|---|
+| `shothik-<date>.dump` | **everything**: questions, users, results, exams | `make restore` (above): the whole database, exactly as it was |
+| `shothik-<date>-questions.csv` | all questions (with explanations, topics, sources), in the import format | `make import FILE=...`, or just open it in a spreadsheet |
+
+Both are uploaded to B2. The CSV is the easy copy: no Postgres tools needed, readable by a person, and importable into any shothik. database.
+
+**Questions only, from an old `.dump`** (e.g. one made before the CSV existed):
+```bash
+make recover FILE=backups/shothik-20261214-232359.dump
+# → backups/shothik-20261214-232359-recovered.csv   (a temporary database in Docker; the live one is never touched)
+make import-check FILE=backups/shothik-20261214-232359-recovered.csv
+```
+**Export the live questions any time:** `make export` (or `make export FILE=all.csv`).
+A question asked in several exams becomes one row per exam; importing links them again ("asked again"), so an export → import round trip gives the same bank.
+
 To get a file back from B2 first: `rclone copy b2:shothik-backups/shothik-20261212-210000.dump backups/`.
 
 **Disaster recovery:** if Supabase ever deletes or loses the project, create a new project (step 1). Then restore the latest dump into it, paste the new `DATABASE_URL` into Render, and the site is back.

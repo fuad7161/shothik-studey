@@ -22,6 +22,14 @@ func TestSearchKey(t *testing.T) {
 	if SearchKey("3/4") == SearchKey("34") {
 		t.Error("3/4 and 34 must differ")
 	}
+	for _, pair := range [][2]string{{"−81", "81"}, {"±81", "81"}, {"±81", "−81"}, {"x ≤ 2", "x 2"}} {
+		if SearchKey(pair[0]) == SearchKey(pair[1]) {
+			t.Errorf("%q and %q must differ", pair[0], pair[1])
+		}
+	}
+	if SearchKey("−81") != SearchKey("-81") {
+		t.Error("the minus sign and the hyphen-minus must match")
+	}
 }
 
 func TestDuplicateKeyIgnoresOptionOrder(t *testing.T) {

@@ -1,4 +1,4 @@
-.PHONY: run build test vet fmt migrate admin import import-check docker-build docker-run backup restore check-env
+.PHONY: run build test vet fmt migrate admin import import-check export questions questions-status import-questions docker-build docker-run backup restore recover check-env
 
 # Every command that touches the database loads .env first (copy .env.example).
 # DATABASE_URL there is your Supabase database: the same one the live site uses.
@@ -40,6 +40,23 @@ import: check-env
 import-check: check-env
 	$(ENV) go run ./cmd/web import -dry-run "$(FILE)"
 
+# make export [FILE=questions.csv]   all questions from the database in .env, in the import format
+export: check-env
+	$(ENV) go run ./cmd/web export -o "$(or $(FILE),backups/questions-$$(date +%Y%m%d-%H%M%S).csv)"
+
+# ── past-paper questions (content/questions/SOURCES.md) ─────────────────
+# make questions                 scripts/sources/*.py → content/questions/pending/*.csv (skips imported ones)
+questions:
+	python3 scripts/questions.py build $(NAME)
+
+# make questions-status          what is waiting, what is imported
+questions-status:
+	@python3 scripts/questions.py status
+
+# make import-questions [NAME=x] check → confirm → backup → import → move to imported/ → mark SOURCES.md
+import-questions: check-env
+	$(ENV) python3 scripts/questions.py import $(NAME)
+
 # ── deploy & backups (see docs/deploy.md) ───────────────────────────────
 # builds the same image Render builds
 docker-build:
@@ -56,3 +73,7 @@ backup: check-env
 # make restore FILE=backups/shothik-....dump RESTORE_DATABASE_URL='postgresql://...'
 restore:
 	scripts/restore.sh "$(FILE)"
+
+# make recover FILE=backups/shothik-....dump   questions from a backup → importable CSV (live DB untouched)
+recover:
+	scripts/recover.sh "$(FILE)"

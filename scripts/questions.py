@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Question pipeline: source data files → CSV → live database.
+
+    make questions                    build a CSV for every source not imported yet
+    make questions-status             what is waiting and what is done
+    make import-questions             check, confirm, back up, import every waiting CSV
+    make import-questions NAME=x      only that one
+
+Folders (see content/questions/SOURCES.md):
+    scripts/sources/<name>.py            the questions + explanations (tracked in git)
+    content/questions/pending/<name>.csv  built, waiting for import (gitignored)
+    content/questions/imported/<name>.csv imported; kept as a record (gitignored)
+After an import, the source's row in SOURCES.md is marked "imported <date>".
+
+Run it through make: make loads .env, so DATABASE_URL is the live database.
+Environment: YES=1 skips the question, NO_BACKUP=1 skips the backup.
+"""
+import csv, datetime, importlib.util, os, re, shutil, subprocess, sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "scripts/sources"
+PENDING = ROOT / "content/questions/pending"
+IMPORTED = ROOT / "content/questions/imported"
+LOG = ROOT / "content/questions/SOURCES.md"
+HEADER = ["subject", "topic", "lang", "source", "year", "question", "a", "b", "c", "d",
+          "answer", "difficulty", "note", "explanation"]
+
+
+def sources():
+    return sorted(p.stem for p in SRC.glob("*.py") if not p.name.startswith("_"))
+
+
+def log_status(name):
+    """'imported 2026-12-15', 'extracted', or '' when the source has no row in SOURCES.md."""
+    for line in LOG.read_text(encoding="utf-8").splitlines():
+        if f"`{name}.csv`" in line:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            return cells[-2]
+    return ""
+
+
+def is_imported(name):
+    return log_status(name).startswith("imported")
+
+
+def mark_imported(name):
+    today = datetime.date.today().isoformat()
+    out = []
+    for line in LOG.read_text(encoding="utf-8").splitlines():
+        if f"`{name}.csv`" in line:
+            cells = line.strip().strip("|").split("|")
+            cells[-2] = f" imported {today} "
+            line = "|" + "|".join(cells) + "|"
+        out.append(line)
+    LOG.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def build(name):
+    """Write pending/<name>.csv from scripts/sources/<name>.py. Returns a list of problems."""
+    spec = importlib.util.spec_from_file_location(name, SRC / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    topics = {(r["subject"], r["topic"])
+              for r in csv.DictReader(open(ROOT / "content/topics.csv", encoding="utf-8"))}
+    bad, seen = [], set()
+    PENDING.mkdir(parents=True, exist_ok=True)
+    out = PENDING / f"{name}.csv"
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(HEADER)
+        for i, row in enumerate(m.ROWS, 1):
+            subj, topic, lang, q, a, b, c, d, ans, diff, note, expl = row
+            if (subj, topic) not in topics: bad.append(f"#{i}: unknown topic {subj} / {topic}")
+            if ans not in ("A", "B", "C", "D"): bad.append(f"#{i}: answer {ans!r}")
+            if len({a, b, c, d}) < 4: bad.append(f"#{i}: two options are the same")
+            if q in seen: bad.append(f"#{i}: question repeated in this file")
+            if not expl.strip(): bad.append(f"#{i}: no explanation")
+            seen.add(q)
+            w.writerow([subj, topic, lang, m.SOURCE, m.YEAR, q, a, b, c, d, ans, diff, note, expl])
+    skipped = len(getattr(m, "SKIPPED", {}))
+    flagged = sum(1 for r in m.ROWS if r[10])
+    print(f"  built   {out.relative_to(ROOT)}: {len(m.ROWS)} questions, {flagged} with notes"
+          + (f", {skipped} skipped (cancelled)" if skipped else ""))
+    for p in bad:
+        print("     ✗", p)
+    if bad:
+        out.unlink()
+    return bad
+
+
+def cmd_build(names, force=False):
+    names = names or sources()
+    failed = 0
+    for n in names:
+        if is_imported(n) and not force:
+            print(f"  skip    {n}: already {log_status(n)} (FORCE=1 to rebuild)")
+            continue
+        if not log_status(n):
+            print(f"  ✗       {n}: no row in content/questions/SOURCES.md; add one first")
+            failed += 1
+            continue
+        failed += bool(build(n))
+    return 1 if failed else 0
+
+
+def cmd_status(_):
+    print(f"{'source':28} {'status':22} pending CSV")
+    for n in sources():
+        st = log_status(n) or "(not in SOURCES.md)"
+        print(f"{n:28} {st:22} {'yes' if (PENDING / f'{n}.csv').exists() else '-'}")
+    return 0
+
+
+def web(*args):
+    return subprocess.run(["go", "run", "./cmd/web", *args], cwd=ROOT, text=True, capture_output=True)
+
+
+SUMMARY = re.compile(r"(\d+) new, (\d+) linked.*?(\d+) duplicates skipped, (\d+) errors")
+
+
+def cmd_import(names):
+    if not os.environ.get("DATABASE_URL"):
+        print("✗ DATABASE_URL is not set: run this through make (it loads .env)")
+        return 1
+    files = [PENDING / f"{n}.csv" for n in names] if names else sorted(PENDING.glob("*.csv"))
+    files = [f for f in files if f.exists()]
+    if not files:
+        print("Nothing waiting in content/questions/pending/. Run: make questions")
+        return 0
+    host = urlparse(os.environ["DATABASE_URL"]).hostname
+
+    # 1. check every file first: nothing is imported if any file has errors
+    plan = []
+    print("Checking …")
+    for f in files:
+        r = web("import", "-dry-run", str(f))
+        m = SUMMARY.search(r.stdout)
+        if r.returncode != 0 or not m:
+            print(f"  ✗ {f.name}: check failed\n{r.stdout}{r.stderr}")
+            return 1
+        new, linked, dup, err = map(int, m.groups())
+        notes = r.stdout.count("  note  ")
+        print(f"  {f.stem:28} {new} new, {linked} asked again, {dup} already there, {err} errors, {notes} to review")
+        if err:
+            print("\n".join(l for l in r.stdout.splitlines() if "ERROR" in l))
+            print(f"✗ fix {f.stem} first (edit scripts/sources/{f.stem}.py, then make questions)")
+            return 1
+        plan.append(f)
+
+    # 2. confirm
+    if os.environ.get("YES") != "1":
+        ans = input(f"\nImport {len(plan)} file(s) into the database on {host}? Type yes: ")
+        if ans.strip() != "yes":
+            print("cancelled")
+            return 1
+
+    # 3. back up once, before anything changes
+    if os.environ.get("NO_BACKUP") != "1":
+        print("\nBacking up first …")
+        if subprocess.run(["scripts/backup.sh"], cwd=ROOT).returncode != 0:
+            print("✗ backup failed: nothing was imported")
+            return 1
+
+    # 4. import, then move the CSV out of pending and mark it in SOURCES.md
+    IMPORTED.mkdir(parents=True, exist_ok=True)
+    print("\nImporting …")
+    for f in plan:
+        r = web("import", str(f))
+        m = SUMMARY.search(r.stdout)
+        if r.returncode != 0 or not m:
+            print(f"  ✗ {f.name}: import failed; it stays in pending/\n{r.stdout}{r.stderr}")
+            return 1
+        shutil.move(str(f), IMPORTED / f.name)
+        mark_imported(f.stem)
+        print(f"  ✓ {f.stem}: {m.group(1)} new, {m.group(2)} asked again → moved to imported/, SOURCES.md updated")
+    print("\nDone. Questions with notes are in the admin review queue: /admin")
+    return 0
+
+
+def main():
+    cmd, *names = sys.argv[1:] or ["status"]
+    force = os.environ.get("FORCE") == "1"
+    fn = {"build": lambda n: cmd_build(n, force), "status": cmd_status, "import": cmd_import}.get(cmd)
+    if not fn:
+        print(__doc__)
+        return 2
+    return fn([n for n in names if n])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

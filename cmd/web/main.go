@@ -12,6 +12,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"io/fs"
 	"log/slog"
 	"net/http"
@@ -65,8 +66,10 @@ func main() {
 		err = createAdmin(cfg, args)
 	case "import":
 		err = importFile(cfg, args)
+	case "export":
+		err = exportFile(cfg, args)
 	default:
-		err = fmt.Errorf("unknown command %q (use serve, migrate, create-admin or import)", cmd)
+		err = fmt.Errorf("unknown command %q (use serve, migrate, create-admin, import or export)", cmd)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
@@ -248,6 +251,44 @@ func askPassword() (string, error) {
 		return "", errors.New("passwords don't match")
 	}
 	return string(a), nil
+}
+
+// ── export ─────────────────────────────────────────────────────────────
+
+// exportFile writes all questions as an importable CSV (see ingest.Export).
+func exportFile(cfg config.Config, args []string) error {
+	fl := flag.NewFlagSet("export", flag.ContinueOnError)
+	out := fl.String("o", "", "output file (default: standard output)")
+	retired := fl.Bool("retired", false, "also export retired questions")
+	if err := fl.Parse(args); err != nil {
+		return err
+	}
+	return withDB(cfg, func(ctx context.Context, pool *pgxpool.Pool) error {
+		w := io.Writer(os.Stdout)
+		var f *os.File
+		if *out != "" {
+			var err error
+			if f, err = os.Create(*out + ".part"); err != nil {
+				return err
+			}
+			defer os.Remove(f.Name()) // no-op after the rename below
+			w = f
+		}
+		n, err := ingest.Export(ctx, pool, w, *retired)
+		if err != nil {
+			return err
+		}
+		if f != nil {
+			if err := f.Close(); err != nil {
+				return err
+			}
+			if err := os.Rename(f.Name(), *out); err != nil {
+				return err
+			}
+			fmt.Fprintf(os.Stderr, "✓ %d questions → %s\n", n, *out)
+		}
+		return nil
+	})
 }
 
 // ── import ─────────────────────────────────────────────────────────────

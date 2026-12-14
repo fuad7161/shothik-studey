@@ -7,3 +7,10 @@ node_modules/
 .idea/
 .vscode/
 backups/
+
+# third-party question PDFs (source material, not ours to publish)
+content/sources/
+# built question CSVs (the source of truth is scripts/sources/*.py)
+content/questions/pending/
+content/questions/imported/
+__pycache__/

@@ -11,3 +11,4 @@ content/*.md
 content/*_template.csv
 docs/
 *.md
+content/sources/

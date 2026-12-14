@@ -25,6 +25,8 @@ func SearchKey(s string) string {
 			continue
 		case r >= '০' && r <= '৯':
 			r = '0' + (r - '০')
+		case r == '−' || r == '–':
+			r = '-' // the minus sign and en dash count as a hyphen-minus: −81 and -81 are the same
 		case strings.ContainsRune(keepMarks, r):
 			// meaningful in maths and money: 3/4, 12%, x^2, √2, ৳800
 		case r == '.' && prev >= '0' && prev <= '9':
@@ -47,7 +49,7 @@ func SearchKey(s string) string {
 	return b.String()
 }
 
-const keepMarks = "%/-+=<>^√°∠×÷৳:"
+const keepMarks = "%/-+=<>^√°∠×÷৳:±≤≥≠π∞"
 
 // Clean trims text and normalizes it to NFC without changing what it says.
 func Clean(s string) string {
