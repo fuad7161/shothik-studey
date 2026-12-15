@@ -51,6 +51,30 @@ func SearchKey(s string) string {
 
 const keepMarks = "%/-+=<>^√°∠×÷৳:±≤≥≠π∞"
 
+// OptionKey decides whether two options of one question are the same answer: case, spacing and
+// sentence punctuation are ignored ("Dhaka" = "dhaka."), but brackets and maths signs count, so
+// {2}, [2] and (2), ∛2 and 2, 1.5 and 15, or 1:2 and 12 stay different. Used only for that check,
+// never stored, so it can be stricter than SearchKey without touching duplicate detection.
+func OptionKey(s string) string {
+	rs := []rune(norm.NFC.String(s))
+	digit := func(i int) bool { return i >= 0 && i < len(rs) && unicode.IsDigit(rs[i]) }
+	var b strings.Builder
+	for i, r := range rs {
+		switch {
+		case r == '.' && digit(i-1) && digit(i+1):
+			// decimal point: 1.5 is not 15
+		case unicode.IsSpace(r), strings.ContainsRune(".,;!?।'\"‘’“”\u200b\u200c\u200d\ufeff", r):
+			continue
+		case r >= '০' && r <= '৯':
+			r = '0' + (r - '০')
+		case r == '−' || r == '–':
+			r = '-'
+		}
+		b.WriteRune(unicode.ToLower(r))
+	}
+	return b.String()
+}
+
 // Clean trims text and normalizes it to NFC without changing what it says.
 func Clean(s string) string {
 	s = norm.NFC.String(strings.TrimSpace(s))

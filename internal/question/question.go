@@ -89,7 +89,7 @@ func (in *Input) Validate() []string {
 				errs = append(errs, fmt.Sprintf("option %s is empty", Letter("en", i)))
 				continue
 			}
-			k := SearchKey(in.Options[i])
+			k := OptionKey(in.Options[i])
 			if k == "" {
 				k = in.Options[i]
 			}

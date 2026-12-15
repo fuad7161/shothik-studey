@@ -32,6 +32,19 @@ func TestSearchKey(t *testing.T) {
 	}
 }
 
+func TestOptionKey(t *testing.T) {
+	for _, pair := range [][2]string{{"Dhaka", "dhaka."}, {"১২টি", "12টি"}, {"কথ্য ভাষা", "কথ্যভাষা"}} {
+		if OptionKey(pair[0]) != OptionKey(pair[1]) {
+			t.Errorf("%q and %q should count as the same option", pair[0], pair[1])
+		}
+	}
+	for _, pair := range [][2]string{{"{2}", "[2]"}, {"(2)", "{2}"}, {"∛2", "2"}, {"3/4", "34"}, {"−3", "3"}, {"১.৫", "১৫"}, {"1.5", "15"}, {"1:2", "12"}, {"০.৫", "৫"}} {
+		if OptionKey(pair[0]) == OptionKey(pair[1]) {
+			t.Errorf("%q and %q must count as different options", pair[0], pair[1])
+		}
+	}
+}
+
 func TestDuplicateKeyIgnoresOptionOrder(t *testing.T) {
 	a := DuplicateKey("Q?", []string{"a", "b", "c", "d"})
 	b := DuplicateKey("q", []string{"d", "c", "b", "a"})
