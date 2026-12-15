@@ -1,0 +1,216 @@
+{
+  "_readme": "Basic guidance for each exam on the prep page (/prep/{key}). One entry per exams.json key. 'papers' are the question-source names (the 'source' column of the import format) whose past papers belong to this exam. Facts that change with each circular (age, degree, marks) are worded as 'usually' and point to the circular: keep it that way. Every text has a Bangla twin (*_bn).",
+  "guides": [
+    {
+      "key": "bcs",
+      "papers": ["BCS Prelim"],
+      "site": "https://bpsc.gov.bd", "site_name": "Bangladesh Public Service Commission",
+      "eligibility": "A bachelor's degree or equivalent from a recognised university. Age is usually 21–32 for general candidates; the circular lists the cut-off date and the exceptions.",
+      "eligibility_bn": "স্বীকৃত বিশ্ববিদ্যালয় থেকে স্নাতক বা সমমান ডিগ্রি। সাধারণ প্রার্থীর বয়স সাধারণত ২১–৩২ বছর; বয়স গণনার তারিখ ও ব্যতিক্রম বিজ্ঞপ্তিতে থাকে।",
+      "stages": [
+        {"t": "Preliminary: 200 MCQ marks in 2 hours, −0.5 per wrong answer. It only decides who sits the written exam; its marks don't count in the final merit list.",
+         "t_bn": "প্রিলিমিনারি: ২ ঘণ্টায় ২০০ নম্বরের এমসিকিউ, প্রতি ভুলে −০.৫। এটি শুধু লিখিত পরীক্ষার যোগ্যতা ঠিক করে; চূড়ান্ত মেধাতালিকায় এর নম্বর যোগ হয় না।"},
+        {"t": "Written: the subjects depend on your cadre choice (general, technical/professional, or both). This stage carries the most weight in the final result.",
+         "t_bn": "লিখিত: বিষয় নির্ভর করে ক্যাডার পছন্দের ওপর (সাধারণ, প্রফেশনাল/টেকনিক্যাল বা উভয়)। চূড়ান্ত ফলাফলে এই ধাপের গুরুত্ব সবচেয়ে বেশি।"},
+        {"t": "Viva voce (interview). A health check and verification come before the appointment.",
+         "t_bn": "মৌখিক পরীক্ষা (ভাইভা)। নিয়োগের আগে স্বাস্থ্য পরীক্ষা ও তথ্য যাচাই হয়।"}
+      ],
+      "tips": [
+        {"t": "At −0.5 per wrong, a blind guess among four options loses marks on average. Answer when you can rule out at least two options.",
+         "t_bn": "প্রতি ভুলে −০.৫ হলে চার অপশনে আন্দাজে দাগালে গড়ে নম্বর কমে। অন্তত দুটি অপশন বাদ দিতে পারলে তবেই উত্তর দিন।"},
+        {"t": "Bangla, English and Bangladesh affairs are 85 of the 200 marks. Give them time every day.",
+         "t_bn": "২০০ নম্বরের ৮৫-ই বাংলা, ইংরেজি ও বাংলাদেশ বিষয়াবলি থেকে। এগুলোতে প্রতিদিন সময় দিন।"},
+        {"t": "You get 36 seconds per question. Take a full 200-question mock in 2 hours at least once a week.",
+         "t_bn": "প্রতি প্রশ্নে সময় মাত্র ৩৬ সেকেন্ড। সপ্তাহে অন্তত একবার ২ ঘণ্টায় পূর্ণ ২০০ প্রশ্নের মডেল টেস্ট দিন।"},
+        {"t": "Old BCS questions come back. Solve the past papers before anything else.",
+         "t_bn": "পুরোনো বিসিএস প্রশ্ন বারবার ফিরে আসে। সবার আগে বিগত বছরের প্রশ্ন সমাধান করুন।"}
+      ]
+    },
+    {
+      "key": "noncadre",
+      "papers": [],
+      "site": "https://bpsc.gov.bd", "site_name": "Bangladesh Public Service Commission",
+      "eligibility": "Set per post in the circular: education (from HSC/diploma to a degree), age and sometimes experience.",
+      "eligibility_bn": "প্রতিটি পদের যোগ্যতা বিজ্ঞপ্তিতে দেওয়া থাকে: শিক্ষাগত যোগ্যতা (এইচএসসি/ডিপ্লোমা থেকে স্নাতক), বয়স, কখনো অভিজ্ঞতা।",
+      "stages": [
+        {"t": "MCQ test when there are many applicants.", "t_bn": "আবেদনকারী বেশি হলে এমসিকিউ পরীক্ষা।"},
+        {"t": "Written test (and a practical test for some posts).", "t_bn": "লিখিত পরীক্ষা (কিছু পদে ব্যবহারিক পরীক্ষাও)।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "General knowledge is the biggest section: follow Bangladesh affairs and current events.", "t_bn": "সাধারণ জ্ঞান সবচেয়ে বড় অংশ: বাংলাদেশ বিষয়াবলি ও সাম্প্রতিক ঘটনা নিয়মিত পড়ুন।"},
+        {"t": "The BCS preliminary syllabus covers almost everything here: BCS practice counts double.", "t_bn": "বিসিএস প্রিলিমিনারির সিলেবাসে এর প্রায় সবই আছে: বিসিএসের প্রস্তুতি এখানেও কাজে লাগে।"},
+        {"t": "Read the post's circular closely: subjects and marks change from post to post.", "t_bn": "পদের বিজ্ঞপ্তি মন দিয়ে পড়ুন: পদভেদে বিষয় ও নম্বর বদলায়।"}
+      ]
+    },
+    {
+      "key": "bbad",
+      "papers": [],
+      "site": "https://www.bb.org.bd", "site_name": "Bangladesh Bank",
+      "eligibility": "Usually a bachelor's or master's degree with no third division/class in any public exam. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত স্নাতক বা স্নাতকোত্তর, কোনো পরীক্ষায় তৃতীয় বিভাগ/শ্রেণি গ্রহণযোগ্য নয়। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ test.", "t_bn": "প্রাথমিক এমসিকিউ পরীক্ষা।"},
+        {"t": "Written test: math, English and Bangla writing (focus writing, translation).", "t_bn": "লিখিত পরীক্ষা: গণিত, ইংরেজি ও বাংলা লিখন (ফোকাস রাইটিং, অনুবাদ)।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "English and math are half the marks. Practise both every day.", "t_bn": "ইংরেজি আর গণিত মিলে অর্ধেক নম্বর। দুটোই প্রতিদিন অনুশীলন করুন।"},
+        {"t": "Know the basics of the economy, banking and monetary policy.", "t_bn": "অর্থনীতি, ব্যাংকিং ও মুদ্রানীতির মৌলিক বিষয় জেনে রাখুন।"},
+        {"t": "Written math is long-form: practise writing full solutions quickly, not only MCQs.", "t_bn": "লিখিত গণিতে পূর্ণ সমাধান লিখতে হয়: শুধু এমসিকিউ নয়, দ্রুত পুরো সমাধান লেখার অভ্যাস করুন।"}
+      ]
+    },
+    {
+      "key": "bank",
+      "papers": [],
+      "site": "https://www.bb.org.bd", "site_name": "Bangladesh Bank (Bankers' Selection Committee notices)",
+      "eligibility": "Usually a bachelor's degree with no third division/class. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত স্নাতক, কোনো পরীক্ষায় তৃতীয় বিভাগ/শ্রেণি নয়। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ test (one combined exam for several banks).", "t_bn": "প্রাথমিক এমসিকিউ পরীক্ষা (কয়েকটি ব্যাংকের জন্য একসাথে)।"},
+        {"t": "Written test.", "t_bn": "লিখিত পরীক্ষা।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "English (30) and math with analytical ability (30) decide most results.", "t_bn": "ইংরেজি (৩০) আর গণিত ও বিশ্লেষণী দক্ষতা (৩০) দিয়েই বেশির ভাগ ফল ঠিক হয়।"},
+        {"t": "Bank exams often repeat question styles: practise by topic, then by full set.", "t_bn": "ব্যাংক পরীক্ষায় প্রশ্নের ধরন বারবার আসে: আগে টপিক ধরে, পরে পূর্ণ সেটে অনুশীলন করুন।"},
+        {"t": "Time is tight: aim for under 40 seconds per MCQ.", "t_bn": "সময় কম: প্রতি এমসিকিউ ৪০ সেকেন্ডের কমে শেষ করার লক্ষ্য রাখুন।"}
+      ]
+    },
+    {
+      "key": "pvtbank",
+      "papers": [],
+      "site": "", "site_name": "",
+      "eligibility": "Set by each bank, often with a minimum CGPA. Read the bank's own circular.",
+      "eligibility_bn": "প্রতিটি ব্যাংক নিজে ঠিক করে, প্রায়ই ন্যূনতম সিজিপিএ চাওয়া হয়। ব্যাংকের নিজস্ব বিজ্ঞপ্তি দেখুন।",
+      "stages": [
+        {"t": "Online or written aptitude test, mostly in English.", "t_bn": "অনলাইন বা লিখিত অ্যাপটিটিউড টেস্ট, বেশির ভাগই ইংরেজিতে।"},
+        {"t": "Written test, sometimes with a case or essay.", "t_bn": "লিখিত পরীক্ষা, কখনো কেস বা রচনা।"},
+        {"t": "One or more interviews.", "t_bn": "এক বা একাধিক সাক্ষাৎকার।"}
+      ],
+      "tips": [
+        {"t": "English grammar and vocabulary carry the most marks.", "t_bn": "ইংরেজি ব্যাকরণ ও শব্দভান্ডারে সবচেয়ে বেশি নম্বর।"},
+        {"t": "Analytical puzzles and data interpretation are common: practise them under time.", "t_bn": "অ্যানালিটিক্যাল ধাঁধা ও ডেটা ইন্টারপ্রিটেশন প্রায়ই আসে: সময় ধরে অনুশীলন করুন।"},
+        {"t": "Know the bank you apply to: its products and recent news come up in the interview.", "t_bn": "যে ব্যাংকে আবেদন করছেন তার সেবা ও সাম্প্রতিক খবর জানুন: সাক্ষাৎকারে প্রশ্ন আসে।"}
+      ]
+    },
+    {
+      "key": "primary",
+      "papers": ["Primary Asst. Teacher"],
+      "site": "https://dpe.gov.bd", "site_name": "Directorate of Primary Education",
+      "eligibility": "Usually a bachelor's degree or equivalent. Age limit and quotas as in the circular.",
+      "eligibility_bn": "সাধারণত স্নাতক বা সমমান ডিগ্রি। বয়সসীমা ও কোটা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Written MCQ test (Bangla, English, math, general knowledge).", "t_bn": "লিখিত এমসিকিউ পরীক্ষা (বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান)।"},
+        {"t": "Viva voce for those who pass.", "t_bn": "উত্তীর্ণদের মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Math is SSC level: speed matters more than hard tricks.", "t_bn": "গণিত এসএসসি মানের: কঠিন কৌশলের চেয়ে গতি বেশি জরুরি।"},
+        {"t": "The four subjects have equal marks: don't leave one weak.", "t_bn": "চারটি বিষয়ের নম্বর সমান: কোনোটি দুর্বল রাখবেন না।"},
+        {"t": "Past primary papers are the best guide to the level of questions.", "t_bn": "প্রশ্নের মান বুঝতে বিগত প্রাথমিক নিয়োগ পরীক্ষার প্রশ্নই সবচেয়ে ভালো।"}
+      ]
+    },
+    {
+      "key": "ntrca",
+      "papers": ["NTRCA"],
+      "site": "http://www.ntrca.gov.bd", "site_name": "NTRCA",
+      "eligibility": "A degree in the subject you want to teach. School level and college level are separate registrations. Age limit as in the circular.",
+      "eligibility_bn": "যে বিষয়ে পড়াতে চান সেই বিষয়ে ডিগ্রি। স্কুল পর্যায় ও কলেজ পর্যায় আলাদা নিবন্ধন। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ test (the same general paper for school and college level).", "t_bn": "প্রিলিমিনারি এমসিকিউ পরীক্ষা (স্কুল ও কলেজ পর্যায়ে একই সাধারণ প্রশ্ন)।"},
+        {"t": "Written test in your own subject.", "t_bn": "নিজের বিষয়ে লিখিত পরীক্ষা।"},
+        {"t": "Viva voce. Passing gives a registration certificate; jobs then come through the mass recruitment circular.", "t_bn": "মৌখিক পরীক্ষা। উত্তীর্ণ হলে নিবন্ধন সনদ; এরপর গণবিজ্ঞপ্তির মাধ্যমে নিয়োগ।"}
+      ],
+      "tips": [
+        {"t": "If wrong answers cost 0.25, a guess pays off on average once you can rule out even one option.", "t_bn": "ভুলে ০.২৫ কাটা গেলে একটি অপশন বাদ দিতে পারলেই আন্দাজে উত্তর দেওয়া গড়ে লাভজনক।"},
+        {"t": "Many NTRCA questions repeat across rounds: work through every past paper here.", "t_bn": "এনটিআরসিএর অনেক প্রশ্ন বিভিন্ন পরীক্ষায় ফিরে আসে: এখানে সব বিগত প্রশ্ন সমাধান করুন।"},
+        {"t": "Bangla grammar and English grammar are the most predictable marks.", "t_bn": "বাংলা ও ইংরেজি ব্যাকরণেই সবচেয়ে নিশ্চিত নম্বর পাওয়া যায়।"}
+      ]
+    },
+    {
+      "key": "secondary",
+      "papers": [],
+      "site": "https://bpsc.gov.bd", "site_name": "Bangladesh Public Service Commission",
+      "eligibility": "A degree in the teaching subject, as listed in the circular. Age limit as in the circular.",
+      "eligibility_bn": "বিজ্ঞপ্তিতে দেওয়া পাঠদানের বিষয়ে ডিগ্রি। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ test.", "t_bn": "প্রিলিমিনারি এমসিকিউ পরীক্ষা।"},
+        {"t": "Written test, which may include a subject paper.", "t_bn": "লিখিত পরীক্ষা, বিষয়ভিত্তিক প্রশ্নও থাকতে পারে।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Prepare like the NTRCA preliminary: the same four subjects.", "t_bn": "এনটিআরসিএ প্রিলিমিনারির মতো প্রস্তুতি নিন: একই চারটি বিষয়।"},
+        {"t": "Keep your own subject fresh for the written part.", "t_bn": "লিখিত অংশের জন্য নিজের বিষয়ের পড়া চালু রাখুন।"},
+        {"t": "Practise full mocks under time.", "t_bn": "সময় ধরে পূর্ণ মডেল টেস্ট দিন।"}
+      ]
+    },
+    {
+      "key": "policesi",
+      "papers": [],
+      "site": "https://police.gov.bd", "site_name": "Bangladesh Police",
+      "eligibility": "Usually a bachelor's degree, plus height, chest and fitness standards. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত স্নাতক, সঙ্গে উচ্চতা, বুকের মাপ ও শারীরিক যোগ্যতা। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Physical measurement and fitness tests.", "t_bn": "শারীরিক মাপ ও শারীরিক সক্ষমতা পরীক্ষা।"},
+        {"t": "Written test.", "t_bn": "লিখিত পরীক্ষা।"},
+        {"t": "Psychological and computer tests, viva and medical. The circular sets the order.", "t_bn": "মনস্তাত্ত্বিক ও কম্পিউটার পরীক্ষা, ভাইভা ও মেডিকেল। ক্রম বিজ্ঞপ্তি অনুযায়ী।"}
+      ],
+      "tips": [
+        {"t": "Train for the physical test early: it removes many candidates first.", "t_bn": "শারীরিক পরীক্ষার প্রস্তুতি আগে থেকে নিন: শুরুতেই অনেকে বাদ পড়েন।"},
+        {"t": "The written test is balanced across four subjects: keep all four steady.", "t_bn": "লিখিত পরীক্ষায় চার বিষয়ের নম্বর সমান: চারটিই সমানভাবে পড়ুন।"},
+        {"t": "Know basic laws, the constitution and current affairs for the viva.", "t_bn": "ভাইভার জন্য মৌলিক আইন, সংবিধান ও সাম্প্রতিক বিষয় জানুন।"}
+      ]
+    },
+    {
+      "key": "uniformed",
+      "papers": [],
+      "site": "https://police.gov.bd", "site_name": "Bangladesh Police (other services post on their own sites)",
+      "eligibility": "Usually SSC or HSC, plus height, chest and fitness standards. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত এসএসসি বা এইচএসসি, সঙ্গে উচ্চতা, বুকের মাপ ও শারীরিক যোগ্যতা। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Physical measurement and fitness tests decide who sits the written test.", "t_bn": "শারীরিক মাপ ও সক্ষমতা পরীক্ষায় ঠিক হয় কারা লিখিত পরীক্ষা দেবেন।"},
+        {"t": "A short, basic written test (SSC/HSC level).", "t_bn": "সংক্ষিপ্ত, মৌলিক লিখিত পরীক্ষা (এসএসসি/এইচএসসি মান)।"},
+        {"t": "Viva and medical.", "t_bn": "ভাইভা ও মেডিকেল।"}
+      ],
+      "tips": [
+        {"t": "Fitness matters as much as the written test.", "t_bn": "লিখিত পরীক্ষার মতোই শারীরিক সক্ষমতা গুরুত্বপূর্ণ।"},
+        {"t": "Revise SSC-level Bangla, English and math.", "t_bn": "এসএসসি মানের বাংলা, ইংরেজি ও গণিত ঝালিয়ে নিন।"},
+        {"t": "Never pay anyone for a job: recruitment fees are only the official application fee.", "t_bn": "চাকরির জন্য কাউকে টাকা দেবেন না: শুধু সরকারি আবেদন ফি-ই বৈধ।"}
+      ]
+    },
+    {
+      "key": "govt",
+      "papers": [],
+      "site": "http://alljobs.teletalk.com.bd", "site_name": "Teletalk all jobs (application portal for most government circulars)",
+      "eligibility": "Set per post (from SSC to a degree). Age limit as in the circular.",
+      "eligibility_bn": "প্রতিটি পদের যোগ্যতা আলাদা (এসএসসি থেকে স্নাতক)। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "MCQ or written test (MCQ first when there are many applicants).", "t_bn": "এমসিকিউ বা লিখিত পরীক্ষা (আবেদনকারী বেশি হলে আগে এমসিকিউ)।"},
+        {"t": "Computer typing test for office assistant and typist posts.", "t_bn": "অফিস সহায়ক ও মুদ্রাক্ষরিক পদে কম্পিউটার টাইপিং পরীক্ষা।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "For office posts, practise Bangla and English typing speed early.", "t_bn": "অফিস পদের জন্য আগে থেকেই বাংলা ও ইংরেজি টাইপিং গতি বাড়ান।"},
+        {"t": "Questions are mostly SSC/HSC level: accuracy beats depth.", "t_bn": "প্রশ্ন সাধারণত এসএসসি/এইচএসসি মানের: গভীরতার চেয়ে নির্ভুলতা জরুরি।"},
+        {"t": "Watch the circular for the subject split: it changes by office.", "t_bn": "বিষয়ভিত্তিক নম্বর দপ্তরভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।"}
+      ]
+    },
+    {
+      "key": "autonomous",
+      "papers": [],
+      "site": "http://alljobs.teletalk.com.bd", "site_name": "Teletalk all jobs (application portal for most government circulars)",
+      "eligibility": "Set per post. Technical posts need a matching degree or diploma. Age limit as in the circular.",
+      "eligibility_bn": "প্রতিটি পদের যোগ্যতা আলাদা। কারিগরি পদে সংশ্লিষ্ট ডিগ্রি বা ডিপ্লোমা লাগে। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "MCQ test.", "t_bn": "এমসিকিউ পরীক্ষা।"},
+        {"t": "Written test; technical posts add a subject paper.", "t_bn": "লিখিত পরীক্ষা; কারিগরি পদে বিষয়ভিত্তিক প্রশ্ন।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Know the organisation: its ministry, founding year and recent projects come up.", "t_bn": "প্রতিষ্ঠান সম্পর্কে জানুন: মন্ত্রণালয়, প্রতিষ্ঠার বছর ও সাম্প্রতিক প্রকল্প নিয়ে প্রশ্ন আসে।"},
+        {"t": "English and math together are half the marks.", "t_bn": "ইংরেজি ও গণিত মিলে অর্ধেক নম্বর।"},
+        {"t": "Basic computer questions are common: don't skip ICT.", "t_bn": "কম্পিউটারের মৌলিক প্রশ্ন প্রায়ই আসে: আইসিটি বাদ দেবেন না।"}
+      ]
+    }
+  ]
+}

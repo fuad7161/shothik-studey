@@ -1,0 +1,42 @@
+{{define "content"}}{{$d := .Data}}{{$e := $d.E}}
+<a class="syl-back rise" href="/global">{{icon "left"}}{{t "Global exams"}}</a>
+<header class="syl-head rise" style="--i:1">
+  <div class="eyebrow">{{t "Ranking"}}</div>
+  <h1>{{$e.Title}}</h1>
+  <p>{{tf "%d students ranked" $d.Total}} · {{tf "%d Q" $e.Questions}} · {{mins $e.DurationSec}}{{if $e.NegativeMark}} · −{{marks $e.NegativeMark}}{{end}}{{with $e.EndsAt}} · {{if eq $e.Window "closed"}}{{t "closed"}}{{else}}{{t "closes"}}{{end}} {{when .}}{{end}}</p>
+</header>
+
+{{with $d.Mine}}
+<section class="card my-rank timing rise" style="--i:2">
+  <div><div class="lbl">{{t "Your rank"}}</div><div class="big-score mono">#{{.Rank}}<small> / {{$d.Total}}</small></div></div>
+  <div><div class="lbl">{{t "Score"}}</div><div class="big-score mono" style="font-size:34px">{{marks .Score}}<small> / {{marks .Total}}</small></div></div>
+  <div><div class="lbl">{{t "Time"}}</div><div class="big-score mono" style="font-size:34px">{{duration .TimeMs}}</div></div>
+  <span class="stamp {{if le .Rank 3}}{{else if le .Rank 10}}blue{{else}}omr{{end}}">{{if eq .Rank 1}}{{t "Champion"}}{{else if le .Rank 3}}{{t "Podium"}}{{else if le .Rank 10}}{{t "Top 10"}}{{else}}{{tf "Top %d%%" (.TopPct $d.Total)}}{{end}}</span>
+</section>
+{{else}}
+<div class="card resume rise" style="--i:2">{{icon "trophy"}}<div class="grow small">{{if eq $e.Window "upcoming"}}{{t "The exam hasn't opened yet."}}{{else if or (eq $e.Window "closed") $d.Used}}{{t "You're not in this ranking: it only counts first timed attempts made while the exam was open."}}{{else}}{{t "You're not ranked yet. Your first timed attempt counts."}}{{end}}</div>
+  {{if and (eq $e.Window "open") (not $d.Used)}}<a class="btn sm omr" href="/exams/{{$e.ID}}">{{icon "play"}}{{t "Take it"}}</a>{{end}}</div>
+{{end}}
+
+{{with $d.Podium}}
+<div class="podium rise" style="--i:3">
+  {{range $i, $r := .}}<div class="pod p{{$r.Rank}} {{if eq $r.UserID $d.Me}}me{{end}}" style="--i:{{$i}}">
+    <span class="medal">{{if eq $r.Rank 1}}🥇{{else if eq $r.Rank 2}}🥈{{else}}🥉{{end}}</span>
+    <b>{{$r.Name}}</b><span class="mono small">{{marks $r.Score}} · {{duration $r.TimeMs}}</span><i class="block"></i>
+  </div>{{end}}
+</div>
+{{end}}
+
+{{if $d.Top}}
+<section class="card rise" style="--i:4">
+  <div class="tbl-wrap"><table class="tbl rank-tbl">
+    <thead><tr><th>#</th><th>{{t "Student"}}</th><th class="num">{{t "Score"}}</th><th class="num">✓ / ✗</th><th class="num">{{t "Time"}}</th></tr></thead>
+    <tbody>
+    {{range $d.Top}}<tr class="{{if eq .UserID $d.Me}}me{{end}}"><td class="mono"><b>{{.Rank}}</b></td><td>{{.Name}}{{if eq .UserID $d.Me}} <span class="chip tiny omr">{{t "you"}}</span>{{end}}</td><td class="num mono">{{marks .Score}} <span class="muted tiny">{{printf "%.0f" .Pct}}%</span></td><td class="num mono small">{{.Correct}} / {{.Wrong}}</td><td class="num mono small">{{duration .TimeMs}}</td></tr>{{end}}
+    {{with $d.Mine}}{{if gt .Rank 100}}<tr class="me gap"><td class="mono"><b>{{.Rank}}</b></td><td>{{.Name}} <span class="chip tiny omr">{{t "you"}}</span></td><td class="num mono">{{marks .Score}}</td><td class="num mono small">{{.Correct}} / {{.Wrong}}</td><td class="num mono small">{{duration .TimeMs}}</td></tr>{{end}}{{end}}
+    </tbody>
+  </table></div>
+  <p class="syl-note" style="margin-bottom:0">{{t "First timed attempts only. Higher score first; on a tie, less time wins."}}</p>
+</section>
+{{else}}<div class="card empty flat rise"><p class="small">{{t "Nobody is ranked yet. Be the first."}}</p></div>{{end}}
+{{end}}

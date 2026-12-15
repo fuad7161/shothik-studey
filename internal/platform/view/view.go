@@ -104,6 +104,8 @@ func TakeFlash(w http.ResponseWriter, r *http.Request) *Flash {
 
 // ── template functions ────────────────────────────────────────────────
 
+var bdTime = time.FixedZone("Asia/Dhaka", 6*3600)
+
 var Funcs = template.FuncMap{
 	"icon":   Icon,
 	"letter": question.Letter,
@@ -118,8 +120,13 @@ var Funcs = template.FuncMap{
 	"ago":  Ago,
 	"date": func(t time.Time) string { return t.Local().Format("2 Jan 2006, 15:04") },
 	"day":  func(t time.Time) string { return t.Format("2 Jan") },
-	"add":  func(a, b int) int { return a + b },
-	"sub":  func(a, b int) int { return a - b },
+	// bdt: a moment in Bangladesh time, whatever the server's time zone is
+	"bdt": func(t time.Time) string { return t.In(bdTime).Format("2 Jan 2006, 3:04 PM") },
+	// English versions; student pages replace them with i18n.When / i18n.Clock in the visitor's language
+	"when":  func(t time.Time) string { return t.In(bdTime).Format("2 Jan, 3:04 PM") },
+	"clock": func(t time.Time) string { return t.In(bdTime).Format("3:04 PM") },
+	"add":   func(a, b int) int { return a + b },
+	"sub":   func(a, b int) int { return a - b },
 	"pct": func(a, b int) int {
 		if b <= 0 {
 			return 0

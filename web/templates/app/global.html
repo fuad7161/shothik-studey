@@ -1,0 +1,51 @@
+{{define "content"}}{{$d := .Data}}
+<header class="syl-head rise">
+  <div class="eyebrow">{{t "Global exams"}}</div>
+  <h1>{{t "One exam. Every student. One ranking."}}</h1>
+  <p>{{t "Sit the same exam as everyone on shothik. and see exactly where you stand. The ranking stays up for good."}}</p>
+</header>
+
+{{if not $d.Any}}
+<div class="card empty rise"><span class="stamp blue sm">{{t "Coming soon"}}</span><p>{{t "No global exam yet. When one is set, it shows here and on the schedule."}}</p><a class="btn" href="/schedule">{{icon "clock"}}{{t "Exam schedule"}}</a></div>
+{{end}}
+
+{{with $d.Live}}
+<h2 class="syl-h2 rise"><i class="live-dot"></i> {{t "Open now"}}</h2>
+<div class="gl-grid">{{range $i, $c := .}}{{template "gcard" dict "C" $c "I" $i}}{{end}}</div>
+{{end}}
+{{with $d.Upcoming}}
+<h2 class="syl-h2 rise" style="margin-top:26px">{{t "Coming up"}}</h2>
+<div class="gl-grid">{{range $i, $c := .}}{{template "gcard" dict "C" $c "I" $i}}{{end}}</div>
+{{end}}
+{{with $d.Past}}
+<h2 class="syl-h2 rise" style="margin-top:26px">{{t "Finished: rankings stay open"}}</h2>
+<div class="gl-grid">{{range $i, $c := .}}{{template "gcard" dict "C" $c "I" $i}}{{end}}</div>
+{{end}}
+{{end}}
+
+{{define "gcard"}}{{$c := .C}}{{$w := $c.Window}}
+<article class="card gcard rise {{$w}}" style="--i:{{.I}}">
+  <div class="gc-top">
+    {{if eq $w "upcoming"}}<span class="chip tiny blue">{{icon "clock"}}{{t "opens"}} {{when $c.StartsAt}}</span>
+    {{else if eq $w "closed"}}<span class="chip tiny dashed">{{t "closed"}}</span>
+    {{else}}<span class="chip tiny green"><i class="live-dot"></i>{{t "open"}}{{with $c.EndsAt}} · {{t "closes"}} {{when .}}{{end}}</span>{{end}}
+    {{if $c.MyRank}}<span class="gc-myrank mono">#{{$c.MyRank}}</span>{{end}}
+  </div>
+  <h3>{{$c.Title}}</h3>
+  {{with $c.Description}}<p class="small muted">{{.}}</p>{{end}}
+  <div class="pt-facts mono"><span>{{tf "%d Q" $c.Questions}}</span><span>{{mins $c.DurationSec}}</span>{{if $c.NegativeMark}}<span>−{{marks $c.NegativeMark}}</span>{{end}}</div>
+  <div class="gc-stats small">
+    <span><b class="mono">{{$c.Ranked}}</b> {{t "ranked"}}</span>
+    {{with $c.Top}}<span class="muted">🥇 {{index . 0}}</span>{{end}}
+    {{if $c.MyRank}}<span class="best">{{tf "you: #%d of %d · %.0f%%" $c.MyRank $c.Ranked $c.MyPct}}</span>{{end}}
+  </div>
+  <div class="perf"></div>
+  <div class="pt-actions">
+    <a class="btn sm ghost" href="/exams/{{$c.ID}}/ranking">{{icon "trophy"}}{{t "Ranking"}}</a>
+    {{if $c.MyRunning}}<a class="btn sm hl" href="/attempts/{{$c.MyRunning}}">{{icon "play"}}{{t "Continue"}}</a>
+    {{else if eq $w "upcoming"}}<a class="btn sm" href="/exams/{{$c.ID}}">{{t "Details"}}</a>
+    {{else if and (eq $w "open") (not $c.Used)}}<a class="btn sm omr" href="/exams/{{$c.ID}}">{{icon "play"}}{{t "Take it"}}</a>
+    {{else}}<a class="btn sm" href="/exams/{{$c.ID}}">{{t "Practise"}}</a>{{end}}
+  </div>
+</article>
+{{end}}

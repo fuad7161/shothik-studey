@@ -1,0 +1,62 @@
+{{define "content"}}{{$f := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Exam prep</div>
+    <h1>Upcoming <span class="hl-mark">dates</span>.</h1>
+    <p>Copy dates from the official circular: when it was published, the application window, admit cards, the exam day and the result. Students see the dates that aren't over yet on <a href="/prep">/prep</a> and on the exam's own page, with a countdown. Past dates drop off by themselves.</p>
+  </div>
+</header>
+
+<div class="grid g-3" style="align-items:start">
+  {{if .User.CanEdit}}
+  <form class="card rise" style="--i:1" method="post" action="/admin/events">
+    <h3>Add a date</h3>
+    {{with $f.Error}}<div class="errs" role="alert"><b>Can't save yet:</b><ul><li>{{.}}</li></ul></div>{{end}}
+    <div class="fld"><label for="exam_key">Exam</label>
+      <select class="inp" id="exam_key" name="exam_key" required>
+        <option value="">Choose…</option>
+        {{range $f.Exams}}<option value="{{.Key}}" {{if eq .Key $f.E.ExamKey}}selected{{end}}>{{.Name}}</option>{{end}}
+      </select></div>
+    <div class="fld"><label for="kind">What</label>
+      <select class="inp" id="kind" name="kind">
+        {{range $f.Kinds}}<option value="{{.}}" {{if eq . $f.E.Kind}}selected{{end}}>{{index $f.Labels .}}</option>{{end}}
+      </select></div>
+    <div class="fld"><label for="title">Title</label>
+      <input class="inp" id="title" name="title" required value="{{$f.E.Title}}" placeholder="e.g. 50th BCS preliminary"></div>
+    <div class="fld"><label for="title_bn">Title in Bangla <span class="tiny" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input class="inp bn" id="title_bn" name="title_bn" value="{{$f.E.TitleBn}}" placeholder="যেমন ৫০তম বিসিএস প্রিলিমিনারি"></div>
+    <div class="row" style="gap:10px">
+      <div class="fld grow"><label for="starts_on">Date (or first day)</label>
+        <input class="inp" type="date" id="starts_on" name="starts_on" required value="{{$f.Start}}" min="2020-01-01"></div>
+      <div class="fld grow"><label for="ends_on">Last day <span class="tiny" style="text-transform:none;letter-spacing:0">(ranges)</span></label>
+        <input class="inp" type="date" id="ends_on" name="ends_on" value="{{$f.End}}"></div>
+    </div>
+    <div class="fld"><label for="link">Official link <span class="tiny" style="text-transform:none;letter-spacing:0">(circular or notice)</span></label>
+      <input class="inp" type="url" id="link" name="link" value="{{$f.E.Link}}" placeholder="https://bpsc.gov.bd/…"></div>
+    <div class="fld"><label for="note">Note <span class="tiny" style="text-transform:none;letter-spacing:0">(optional, shown to students)</span></label>
+      <input class="inp" id="note" name="note" value="{{$f.E.Note}}" placeholder="e.g. 10 am – 12 noon, Dhaka centres"></div>
+    <div class="actions"><span class="grow"></span><button class="btn primary">{{icon "plus"}}Add date</button></div>
+  </form>
+  {{end}}
+
+  <section class="card rise span-2" style="--i:2">
+    <div class="card-h"><h3 class="grow">All dates</h3><span class="tiny muted mono">today {{$f.Today}}</span></div>
+    {{if $f.List}}
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Date</th><th>Exam</th><th>What</th><th>Title</th><th></th></tr></thead>
+      <tbody>
+      {{range $f.List}}
+      <tr {{if lt .DaysToEnd 0}}style="opacity:.55"{{end}}>
+        <td class="mono small">{{.StartsOn.Format "2006-01-02"}}{{with .EndsOn}}<br>→ {{.Format "2006-01-02"}}{{end}}</td>
+        <td><span class="chip tiny">{{.ExamKey}}</span></td>
+        <td class="small">{{.KindLabel}}</td>
+        <td><b class="small">{{.Title}}</b>{{with .TitleBn}}<div class="tiny bn muted">{{.}}</div>{{end}}{{with .Link}}<div class="tiny"><a href="{{.}}" target="_blank" rel="noopener">{{.}}</a></div>{{end}}{{with .Note}}<div class="tiny muted">{{.}}</div>{{end}}</td>
+        <td>{{if $.User.CanEdit}}<form method="post" action="/admin/events/{{.ID}}/delete" data-confirm="Remove “{{.Title}}”?"><button class="btn sm ghost icon" aria-label="Remove">{{icon "trash"}}</button></form>{{end}}</td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table></div>
+    {{else}}<p class="muted small">No dates yet. Add the next circular or exam day so students can plan.</p>{{end}}
+  </section>
+</div>
+{{end}}

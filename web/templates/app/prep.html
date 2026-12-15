@@ -1,0 +1,84 @@
+{{define "head"}}<script defer src="/static/vendor/alpine.min.js"></script>{{end}}
+{{define "content"}}
+<header class="syl-head rise">
+  <div class="eyebrow">{{t "Exam prep"}}</div>
+  <h1>{{t "Everything for your exam, in one place"}}</h1>
+  <p>{{t "Pick your exam for its guide, mock tests by section, past papers and upcoming dates."}}</p>
+</header>
+
+<form class="card qp mock custom-mock rise" id="custom" style="--i:1" method="post" action="/mock/custom"
+      x-data="{ n: 20, m: 16, auto: true, set(v) { this.n = v; if (this.auto) this.m = Math.max(1, Math.round(v * 0.8)); } }">
+  <div class="eyebrow">{{t "Custom mock test"}}</div>
+  <h3>{{t "Your test, your rules: pick subjects, questions and time."}}</h3>
+  <div class="subjects" aria-label="{{t "Subjects"}}">
+    {{range .Data.Subjects}}{{if .Published}}<input type="checkbox" id="cs{{.ID}}" name="subject" value="{{.ID}}"><label for="cs{{.ID}}">{{subj .Name}}</label>{{end}}{{end}}
+    <span class="small" style="opacity:.7;align-self:center">{{t "none ticked = all subjects"}}</span>
+  </div>
+  <div class="cm-grid">
+    <div class="cm-f">
+      <span class="small">{{t "Questions"}}</span>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <template x-for="v in [10, 25, 50, 100]"><button type="button" class="preset" :class="n == v && 'on'" @click="set(v)" x-text="v"></button></template>
+        <input class="inp cm-num" type="number" name="count" min="5" max="200" x-model.number="n" @input="set(n)" aria-label="{{t "Questions"}}">
+      </div>
+    </div>
+    <div class="cm-f">
+      <span class="small">{{t "Minutes"}}</span>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <input class="inp cm-num" type="number" name="minutes" min="1" max="300" x-model.number="m" @input="auto = false" aria-label="{{t "Minutes"}}">
+        <span class="small" style="opacity:.7" x-text="Math.round(m * 60 / Math.max(1, n)) + ' {{t "sec per question"}}'"></span>
+      </div>
+    </div>
+    <div class="cm-f">
+      <span class="small">{{t "Per wrong"}}</span>
+      <div class="seg" role="radiogroup" aria-label="{{t "Negative marking"}}">
+        <input type="radio" id="cn0" name="negative" value="0"><label for="cn0">0</label>
+        <input type="radio" id="cn25" name="negative" value="0.25" checked><label for="cn25">−0.25</label>
+        <input type="radio" id="cn50" name="negative" value="0.5"><label for="cn50">−0.5</label>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="small grow" style="opacity:.75" x-text="n + ' {{t "questions in"}} ' + m + ' {{t "minutes"}}'"></span>
+    <button class="btn lg">{{icon "play"}}{{t "Start custom mock"}}</button>
+  </div>
+</form>
+
+{{if .Data.Events}}
+<section class="rise" style="--i:1" aria-labelledby="up-h">
+  <h2 class="syl-h2" id="up-h">{{t "Coming up"}}</h2>
+  <div class="cal-strip">
+    {{range $i, $ev := .Data.Events}}{{template "eventcard" dict "E" $ev "I" $i "Exam" (index $.Data.ExamNames $ev.ExamKey) "Lang" $.Lang}}{{end}}
+  </div>
+</section>
+{{end}}
+
+<h2 class="syl-h2 rise" style="--i:2;margin-top:26px">{{t "Choose your exam"}}</h2>
+{{range $ci, $c := .Data.Categories}}
+<section class="prep-cat rise" style="--i:{{add $ci 3}}">
+  <h3 class="prep-cat-h">{{$c.Name}}</h3>
+  <div class="prep-grid">
+    {{range $c.Exams}}{{$e := .E}}
+    <a class="card prep-card lift" href="/prep/{{$e.Key}}">
+      <span class="abbr">{{$e.Abbr $.Lang}}</span>
+      <span class="pname">{{$e.Title $.Lang}}</span>
+      <span class="exfacts">{{template "examfacts" $e}}</span>
+      <span class="pfoot">
+        {{if .Papers}}<span class="chip tiny omr">{{tf "Past papers: %d" .Papers}}</span>{{end}}
+        <span class="chip tiny">{{t "Mock tests"}}</span>
+        {{with .Next}}<span class="chip tiny hl">{{template "countdown" .}}</span>{{end}}
+        <span class="chev" aria-hidden="true">{{icon "right"}}</span>
+      </span>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{with .Data.Other}}
+<section class="rise" id="papers" style="--i:9;margin-top:30px">
+  <h2 class="syl-h2">{{t "Other past papers"}}</h2>
+  <div class="paper-grid">{{range $i, $p := .}}{{template "paperticket" dict "P" $p "I" $i}}{{end}}</div>
+</section>
+{{end}}
+{{end}}

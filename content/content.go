@@ -112,6 +112,12 @@ func TopicName(subject, topic, lang string) string {
 	return topic
 }
 
+// FindTopic looks up a topic by its subject and name as stored in the database.
+func FindTopic(subject, topic string) (Topic, bool) {
+	t, ok := topicIndex[strings.ToLower(subject)+"|"+strings.ToLower(strings.Join(strings.Fields(topic), " "))]
+	return t, ok
+}
+
 // Level is the topic's importance for one exam: High, Medium, Low or None.
 func (t Topic) Level(exam string) string {
 	if l, ok := t.levels[exam]; ok {

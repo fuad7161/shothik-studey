@@ -74,7 +74,44 @@ func Funcs(lang string) template.FuncMap {
 		"ago":      func(t time.Time) string { return Ago(lang, t) },
 		"mins":     func(sec int) string { return Mins(lang, sec) },
 		"duration": func(ms int64) string { return Duration(lang, ms) },
+		"when":     func(t time.Time) string { return When(lang, t) },
+		"clock":    func(t time.Time) string { return Clock(lang, t) },
 	}
+}
+
+var bdTime = time.FixedZone("Asia/Dhaka", 6*3600)
+
+var monthsShortBn = [...]string{"জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"}
+
+// Clock is the time of day in Bangladesh: "8:30 PM" / "রাত 8:30".
+func Clock(lang string, t time.Time) string {
+	t = t.In(bdTime)
+	if lang != BN {
+		return t.Format("3:04 PM")
+	}
+	part := "রাত"
+	switch h := t.Hour(); {
+	case h >= 4 && h < 6:
+		part = "ভোর"
+	case h >= 6 && h < 12:
+		part = "সকাল"
+	case h >= 12 && h < 15:
+		part = "দুপুর"
+	case h >= 15 && h < 18:
+		part = "বিকেল"
+	case h >= 18 && h < 20:
+		part = "সন্ধ্যা"
+	}
+	return part + " " + t.Format("3:04")
+}
+
+// When is a date and time in Bangladesh: "15 Dec, 8:30 PM" / "15 ডিসে, রাত 8:30".
+func When(lang string, t time.Time) string {
+	b := t.In(bdTime)
+	if lang != BN {
+		return b.Format("2 Jan, ") + Clock(lang, t)
+	}
+	return fmt.Sprintf("%d %s, %s", b.Day(), monthsShortBn[b.Month()-1], Clock(lang, t))
 }
 
 // Ago is a short relative time ("5m ago" / "৫ মিনিট আগে").

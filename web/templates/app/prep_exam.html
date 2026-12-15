@@ -1,0 +1,108 @@
+{{define "content"}}{{$e := .Data.E}}{{$g := .Data.G}}{{$d := .Data}}
+<a class="syl-back rise" href="/prep">{{icon "left"}}{{t "All exams"}}</a>
+<header class="syl-head rise" style="--i:1">
+  <div class="eyebrow">{{t "Exam prep"}}</div>
+  <h1>{{$e.Title $.Lang}}</h1>
+  <p>{{$e.Intro $.Lang}}</p>
+  <div class="syl-facts">
+    {{template "examfacts" $e}}
+    {{if eq $e.Tag "official"}}<span class="tag ok">{{icon "check"}}{{t "official pattern"}}</span>{{else}}<span class="tag">{{t (printf "%s pattern" $e.Tag)}}</span>{{end}}
+  </div>
+</header>
+
+<nav class="jump rise" style="--i:2" aria-label="{{t "On this page"}}">
+  <a href="#mock">{{icon "target"}}{{t "Mock tests"}}</a>
+  <a href="#papers">{{icon "file"}}{{t "Past papers"}}{{with $d.Papers}}<span class="tcount">{{len .}}</span>{{end}}</a>
+  <a href="#guide">{{icon "book"}}{{t "Guide"}}</a>
+  <a href="#dates">{{icon "clock"}}{{t "Dates"}}{{with $d.Events}}<span class="tcount">{{len .}}</span>{{end}}</a>
+  <a href="/syllabus/{{$e.Key}}">{{icon "layers"}}{{t "Syllabus"}} ↗</a>
+</nav>
+
+<div class="grid g-3 prep-top" style="align-items:start">
+  <form class="card qp mock rise span-2" id="mock" style="--i:3" method="post" action="/prep/{{$e.Key}}/mock">
+    <div class="eyebrow">{{t "Mock test"}}</div>
+    <h3>{{t "Sit the whole exam, or one section at a time."}}</h3>
+    <div class="msecs" role="radiogroup" aria-label="{{t "Mock test"}}">
+      {{template "mockrow" dict "S" $d.Full "Ready" $d.FullReady "Checked" true}}
+      {{range $d.Sections}}{{template "mockrow" dict "S" . "Ready" .Ready "Checked" false}}{{end}}
+    </div>
+    <div class="row wrap-r" style="gap:14px">
+      <div class="seg" role="radiogroup" aria-label="{{t "Negative marking"}}">
+        <span class="seg-l small">{{t "Per wrong"}}</span>
+        <input type="radio" id="n0" name="negative" value="0" {{if eq $d.Negative 0.0}}checked{{end}}><label for="n0">0</label>
+        <input type="radio" id="n25" name="negative" value="0.25" {{if eq $d.Negative 0.25}}checked{{end}}><label for="n25">−0.25</label>
+        <input type="radio" id="n50" name="negative" value="0.5" {{if eq $d.Negative 0.5}}checked{{end}}><label for="n50">−0.5</label>
+      </div>
+      <span class="small" style="opacity:.75;flex:1;min-width:180px">{{if and $d.PatternTime $d.PatternNegative}}{{t "Time and negative marking follow the exam pattern."}}{{else}}{{t "The circular doesn't fix the time: we give 36 seconds a question."}}{{end}} {{t "Questions you haven't seen come first."}}</span>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" name="practice" value="1" data-tip="{{t "No timer, answers shown right away"}}">{{icon "target"}}{{t "Practice mode"}}</button>
+      <span class="grow"></span>
+      <button class="btn lg">{{icon "play"}}{{t "Start mock"}}</button>
+    </div>
+  </form>
+
+  <section class="card rise" style="--i:4">
+    <div class="card-h"><h3 class="grow">{{t "Your mocks & papers"}}</h3></div>
+    {{if $d.Mine}}
+    <div class="list">
+      {{range $d.Mine}}
+      <a href="/attempts/{{.ID}}" style="text-decoration:none">
+        <span style="flex:1;min-width:0"><b class="small clip">{{.Title}}</b><br><span class="tiny muted">{{ago .StartedAt}} · {{if .Practice}}{{t "practice"}}{{else}}{{t "exam"}}{{end}}</span></span>
+        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{.Pct}}%</b>{{end}}
+      </a>
+      {{end}}
+    </div>
+    {{else}}<p class="muted small">{{t "Your mock and past-paper scores for this exam will show up here."}}</p>{{end}}
+  </section>
+</div>
+
+<section id="papers" class="prep-sec rise" style="--i:5">
+  <div class="card-h"><h2 class="syl-h2 grow" style="margin:0">{{t "Past papers"}}</h2>{{with $d.Papers}}<span class="tcount mono">{{len .}}</span>{{end}}</div>
+  {{if $d.Papers}}
+  <p class="syl-note">{{t "Real questions from earlier exams, in the order they were asked. Timed mode uses this exam's time and negative marking."}}</p>
+  <div class="paper-grid">{{range $i, $p := $d.Papers}}{{template "paperticket" dict "P" $p "I" $i}}{{end}}</div>
+  {{else}}
+  <div class="card empty flat"><span class="stamp blue sm">{{t "Coming soon"}}</span><p class="small">{{t "Past papers for this exam are being added. Until then, the mock tests use questions from every exam."}}</p></div>
+  {{end}}
+</section>
+
+<section id="guide" class="prep-sec rise" style="--i:6">
+  <h2 class="syl-h2">{{t "Basic guide"}}</h2>
+  <div class="grid g-3" style="align-items:start">
+    <div class="card span-2 guide">
+      <h3 class="syl-h3">{{t "How the selection works"}}</h3>
+      <ol class="stages">
+        {{range $i, $s := $g.Stages}}<li style="--i:{{$i}}"><span class="bubble sm">{{add $i 1}}</span><span>{{$s.Text $.Lang}}</span></li>{{end}}
+      </ol>
+      <h3 class="syl-h3" style="margin-top:18px">{{t "Who can apply"}}</h3>
+      <p class="small">{{$g.Who $.Lang}}</p>
+      <p class="syl-note" style="margin-bottom:0">{{icon "alert"}} {{t "Rules change with every circular. Always check the official circular before you apply."}}{{with $g.Site}} <a href="{{.}}" target="_blank" rel="noopener">{{$g.SiteName}} ↗</a>{{end}}</p>
+    </div>
+    <div class="tips">
+      {{range $i, $tp := $g.Tips}}<div class="note-tip" style="--i:{{$i}}"><span class="hand">{{t "tip"}} {{add $i 1}}</span>{{$tp.Text $.Lang}}</div>{{end}}
+    </div>
+  </div>
+</section>
+
+<section id="dates" class="prep-sec rise" style="--i:7">
+  <h2 class="syl-h2">{{t "Upcoming dates"}}</h2>
+  {{if $d.Events}}
+  <div class="cal-strip">{{range $i, $ev := $d.Events}}{{template "eventcard" dict "E" $ev "I" $i "Exam" "" "Lang" $.Lang}}{{end}}</div>
+  {{else}}
+  <div class="card empty flat"><p class="small">{{t "No dates announced right now. When the next circular is out, its dates appear here."}}</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{/* mockrow: dict "S" mockSection "Ready" questions available now "Checked" bool */}}
+{{define "mockrow"}}{{$s := .S}}
+<input type="radio" id="ms{{$s.Index}}" name="section" value="{{$s.Index}}" {{if .Checked}}checked{{end}} {{if not .Ready}}disabled{{end}}>
+<label for="ms{{$s.Index}}" class="mrow {{if lt $s.Index 0}}full{{end}}">
+  <span class="bubble xs" aria-hidden="true"></span>
+  <span class="mname">{{$s.Name}}</span>
+  <span class="mmeta mono">{{tf "%d Q" $s.Want}} · {{tf "%d min" $s.Minutes}}</span>
+  {{if not .Ready}}<span class="mgap">{{t "no questions yet"}}</span>
+  {{else if lt .Ready $s.Want}}<span class="mgap">{{tf "%d ready" .Ready}}</span>{{end}}
+</label>
+{{end}}

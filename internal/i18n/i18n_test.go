@@ -69,6 +69,12 @@ func TestEveryKeyTranslated(t *testing.T) {
 		"typical pattern", "proposed pattern", // exams.json tags
 		"correct", "wrong", "skipped", // result filters
 		"Home", "Sign up", "Log in", "My results", "Not found", "In progress", "Syllabus", // page titles
+		"Full mock test", "Mock · %s · %s", "Full mock · %s", "Past paper · %s", "Exam prep", // prep pages (Go code)
+		"No questions for this section yet. Try another one.", "That paper has no published questions yet.",
+		"Happening now", "shothik. global exams", "Custom mock · %d Q · %d min", "Pick 5 to 200 questions.", // global exams, schedule, custom mock
+		"No questions in those subjects yet. Try another one.", "This exam hasn't opened yet. Come back when the countdown ends.",
+		"Global exams", "Exam schedule",
+		"Circular", "Application", "Admit card", "Exam day", "Result", "Notice", // prep.KindLabels
 		"just now", "%dm ago", "%dh ago", "%dd ago", "untimed", "%d min", "%ds", "%dm %02ds"} {
 		need[k] = "Go code"
 	}

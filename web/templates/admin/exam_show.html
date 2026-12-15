@@ -2,11 +2,13 @@
 {{$e := .Data.E}}
 <header class="page-h rise">
   <div class="grow">
-    <div class="eyebrow">Exam #{{$e.ID}} · {{$e.ModeLabel}}</div>
+    <div class="eyebrow">Exam #{{$e.ID}} · {{$e.ModeLabel}}{{if $e.Global}} · global{{end}}</div>
     <h1>{{$e.Title}}</h1>
+    {{if $e.Global}}<p class="small">{{with $e.StartsAt}}Opens {{bdt .}} · {{end}}{{with $e.EndsAt}}Closes {{bdt .}} · {{end}}<a href="/exams/{{$e.ID}}/ranking">See the ranking ↗</a></p>{{end}}
     {{with $e.Description}}<p>{{.}}</p>{{end}}
   </div>
   <a class="btn ghost" href="/admin/exams">{{icon "left"}}All exams</a>
+  {{if $e.Global}}<a class="btn" href="/exams/{{$e.ID}}/ranking">{{icon "trophy"}}Ranking</a>{{end}}
   {{if $.User.CanEdit}}
   <form method="post" action="/admin/exams/{{$e.ID}}">
     {{if $e.Published}}<button class="btn" name="action" value="unpublish">{{icon "eye"}}Unpublish</button>

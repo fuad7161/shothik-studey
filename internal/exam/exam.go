@@ -50,7 +50,33 @@ type Exam struct {
 	MyAttempts   int
 	MyBestPct    float64
 	MyRunningID  int64
+	PrepKey      string     // rules.key of a mock or past-paper set ("" otherwise)
+	Global       bool       // set by staff for everyone, with a ranking (rules.global)
+	StartsAt     *time.Time // global exam window: ranked attempts start inside it
+	EndsAt       *time.Time
 }
+
+// Window states of a global exam.
+const (
+	WindowOpen     = "open"     // no window, or inside it
+	WindowUpcoming = "upcoming" // not open yet: nobody can start it
+	WindowClosed   = "closed"   // over: still open for practice, but no longer ranked
+)
+
+// Window reports where now is relative to the exam's window.
+func (e *Exam) Window() string {
+	now := time.Now()
+	switch {
+	case e.StartsAt != nil && now.Before(*e.StartsAt):
+		return WindowUpcoming
+	case e.EndsAt != nil && now.After(*e.EndsAt):
+		return WindowClosed
+	}
+	return WindowOpen
+}
+
+// Live is a global exam with a closing time that is open right now.
+func (e *Exam) Live() bool { return e.Global && e.EndsAt != nil && e.Window() == WindowOpen }
 
 func (e *Exam) ModeLabel() string {
 	if l, ok := Modes[e.Mode]; ok {
@@ -67,12 +93,14 @@ const examCols = `e.id, e.title, e.description, e.mode, coalesce(e.duration_sec,
 	coalesce((SELECT sum(marks) FROM exam_questions eq WHERE eq.exam_id = e.id), 0)::float8,
 	(SELECT count(*) FROM attempts a WHERE a.exam_id = e.id AND a.status IN ('submitted','expired')),
 	coalesce((SELECT avg(a.score / nullif(a.total_marks, 0)) * 100 FROM attempts a
-	          WHERE a.exam_id = e.id AND a.status IN ('submitted','expired')), 0)::float8`
+	          WHERE a.exam_id = e.id AND a.status IN ('submitted','expired')), 0)::float8,
+	coalesce(e.rules->>'key', ''), coalesce((e.rules->>'global')::boolean, false), e.starts_at, e.ends_at`
 
 func scanExam(row pgx.Row, extra ...any) (*Exam, error) {
 	var e Exam
 	dst := []any{&e.ID, &e.Title, &e.Description, &e.Mode, &e.DurationSec, &e.NegativeMark, &e.PassMark,
-		&e.Published, &e.Shuffle, &e.CreatedBy, &e.CreatedAt, &e.Questions, &e.TotalMarks, &e.Attempts, &e.AvgPct}
+		&e.Published, &e.Shuffle, &e.CreatedBy, &e.CreatedAt, &e.Questions, &e.TotalMarks, &e.Attempts, &e.AvgPct, &e.PrepKey,
+		&e.Global, &e.StartsAt, &e.EndsAt}
 	if err := row.Scan(append(dst, extra...)...); err != nil {
 		return nil, err
 	}
@@ -151,6 +179,9 @@ type Spec struct {
 	SubjectID    int64
 	TopicID      int64
 	Count        int
+	Global       bool       // everyone sees it with a ranking
+	StartsAt     *time.Time // optional window for global exams
+	EndsAt       *time.Time
 }
 
 func (sp *Spec) validate() error {
@@ -166,6 +197,12 @@ func (sp *Spec) validate() error {
 		return errors.New("negative mark must be between 0 and 1")
 	case sp.SourceExam == "" && (sp.Count < 1 || sp.Count > 300):
 		return errors.New("number of questions must be 1–300")
+	case sp.StartsAt != nil && sp.EndsAt != nil && !sp.EndsAt.After(*sp.StartsAt):
+		return errors.New("the exam must close after it opens")
+	case (sp.StartsAt != nil || sp.EndsAt != nil) && !sp.Global:
+		return errors.New("only a global exam can have opening and closing times")
+	case sp.Global && sp.DurationMin == 0:
+		return errors.New("a global exam needs a time limit, or the ranking isn't fair")
 	}
 	return nil
 }
@@ -179,9 +216,12 @@ func (s *Service) Create(ctx context.Context, sp Spec, userID int64) (int64, err
 	err := db.WithTx(ctx, s.DB, func(tx pgx.Tx) error {
 		dur := sp.DurationMin * 60
 		err := tx.QueryRow(ctx, `
-			INSERT INTO exams (title, description, mode, duration_sec, negative_mark, pass_mark, published, shuffle, created_by)
-			VALUES ($1, $2, $3, nullif($4, 0), $5, nullif($6, 0), $7, $8, nullif($9, 0)) RETURNING id`,
-			sp.Title, strings.TrimSpace(sp.Description), sp.Mode, dur, sp.NegativeMark, sp.PassMark, sp.Publish, sp.Shuffle, userID).Scan(&id)
+			INSERT INTO exams (title, description, mode, duration_sec, negative_mark, pass_mark, published, shuffle, created_by,
+			                   rules, starts_at, ends_at)
+			VALUES ($1, $2, $3, nullif($4, 0), $5, nullif($6, 0), $7, $8, nullif($9, 0),
+			        CASE WHEN $10 THEN '{"global": true}'::jsonb ELSE '{}'::jsonb END, $11, $12) RETURNING id`,
+			sp.Title, strings.TrimSpace(sp.Description), sp.Mode, dur, sp.NegativeMark, sp.PassMark, sp.Publish, sp.Shuffle, userID,
+			sp.Global, sp.StartsAt, sp.EndsAt).Scan(&id)
 		if err != nil {
 			return err
 		}

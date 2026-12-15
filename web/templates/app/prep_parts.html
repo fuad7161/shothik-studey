@@ -1,0 +1,47 @@
+{{/* Shared pieces of the exam prep pages. */}}
+
+{{/* countdown: a prep.Event → "in 12 days" / "today" / "ends in 3 days" */}}
+{{define "countdown"}}{{if .Ongoing}}{{if eq .DaysToEnd 0}}{{t "last day today"}}{{else if eq .DaysToEnd 1}}{{t "ends tomorrow"}}{{else if .EndsOn}}{{tf "ends in %d days" .DaysToEnd}}{{else}}{{t "today"}}{{end}}{{else if eq .DaysLeft 1}}{{t "tomorrow"}}{{else}}{{tf "in %d days" .DaysLeft}}{{end}}{{end}}
+
+{{/* eventcard: dict "E" prep.Event "I" index "Exam" short exam name ("" on the exam's own page) "Lang" */}}
+{{define "eventcard"}}{{$e := .E}}
+<article class="cal rise {{if $e.Ongoing}}now{{end}}" style="--i:{{.I}}">
+  <div class="cal-top"><span>{{$e.Month .Lang}}</span></div>
+  <div class="cal-day mono">{{$e.StartsOn.Day}}</div>
+  <div class="cal-body">
+    <div class="cal-kind">{{t $e.KindLabel}}{{with .Exam}} · <b>{{.}}</b>{{end}}</div>
+    <div class="cal-title">{{$e.Name .Lang}}</div>
+    {{with $e.EndsOn}}<div class="tiny muted">{{tf "until %s" ($e.EndMonthDay $.Lang)}}</div>{{end}}
+    {{with $e.Note}}<div class="tiny muted">{{.}}</div>{{end}}
+    <div class="cal-foot">
+      <span class="cd {{if le $e.DaysLeft 7}}soon{{end}}">{{template "countdown" $e}}</span>
+      {{with $e.Link}}<a class="tiny" href="{{.}}" target="_blank" rel="noopener">{{t "Notice"}} ↗</a>{{end}}
+    </div>
+  </div>
+</article>
+{{end}}
+
+{{/* paperticket: dict "P" paperView "I" index */}}
+{{define "paperticket"}}{{$p := .P}}
+<article class="card paper rise" style="--i:{{.I}}">
+  <div class="pt-head">
+    <span class="pt-src">{{$p.Exam}}</span>
+    <span class="pt-year">{{$p.Year}}</span>
+  </div>
+  <div class="pt-facts mono"><span>{{tf "%d Q" $p.Questions}}</span><span>{{tf "%d min" $p.Minutes}}</span>{{if $p.Negative}}<span>−{{marks $p.Negative}}</span>{{end}}</div>
+  <div class="pt-stats small">
+    {{if $p.MyDone}}<span class="best">{{tf "your best %.0f%%" $p.MyBestPct}}</span>{{else}}<span class="muted">{{t "not taken yet"}}</span>{{end}}
+    {{if $p.Takers}}<span class="muted">· {{tf "avg %.0f%% of %d" $p.AvgPct $p.Takers}}</span>{{end}}
+  </div>
+  <div class="perf"></div>
+  {{if $p.MyRunning}}
+  <a class="btn sm hl" href="/attempts/{{$p.MyRunning}}">{{icon "play"}}{{t "Continue"}}</a>
+  {{else}}
+  <form method="post" action="/papers/start" class="pt-actions">
+    <input type="hidden" name="source" value="{{$p.Exam}}"><input type="hidden" name="year" value="{{$p.Year}}">
+    <button class="btn sm ghost" name="practice" value="1" data-tip="{{t "No timer, answers shown right away"}}">{{icon "target"}}{{t "Practice"}}</button>
+    <button class="btn sm omr">{{icon "clock"}}{{t "Timed"}}</button>
+  </form>
+  {{end}}
+</article>
+{{end}}

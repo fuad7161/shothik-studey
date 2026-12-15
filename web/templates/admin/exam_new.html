@@ -62,6 +62,16 @@
       <input class="inp" id="pass_mark" name="pass_mark" type="number" step="0.5" min="0" value="{{if $f.Spec.PassMark}}{{marks $f.Spec.PassMark}}{{end}}" placeholder="none"></div>
   </div>
   <label class="row small" style="margin-top:16px;gap:8px"><input type="checkbox" name="shuffle" value="1" {{if $f.Spec.Shuffle}}checked{{end}} style="width:17px;height:17px;accent-color:var(--ink)"> Shuffle the options for each student (stops answer-sharing like “it's ক”)</label>
+  <div class="global-box" x-data="{ g: {{if $f.Spec.Global}}true{{else}}false{{end}} }">
+    <label class="row small" style="gap:8px"><input type="checkbox" name="global" value="1" x-model="g" style="width:17px;height:17px;accent-color:var(--ink)"> <b>Global exam</b>: one exam for every student, with a public ranking that stays up for good</label>
+    <div class="grid g-2" style="gap:12px;margin-top:10px" x-show="g" x-cloak>
+      <div class="fld" style="margin-top:0"><label for="starts_at">Opens (Bangladesh time)</label>
+        <input class="inp" type="datetime-local" id="starts_at" name="starts_at" value="{{$f.Opens}}"><p class="hint">Empty = open now. Before it opens students see a countdown and can't start.</p></div>
+      <div class="fld" style="margin-top:0"><label for="ends_at">Closes (Bangladesh time)</label>
+        <input class="inp" type="datetime-local" id="ends_at" name="ends_at" value="{{$f.Closes}}"><p class="hint">Empty = no end. After it closes students can still practise it, but only attempts started inside the window are ranked.</p></div>
+    </div>
+    <p class="hint" x-show="g" x-cloak>Only each student's first timed attempt is ranked. Highest score first; on a tie, the faster one. Set a time limit above.</p>
+  </div>
   <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" name="publish" value="1" {{if $f.Spec.Publish}}checked{{end}} style="width:17px;height:17px;accent-color:var(--ink)"> Publish now (students see it on their home page)</label>
 
   <div class="actions"><span class="grow"></span><button class="btn primary lg">{{icon "check"}}Create exam</button></div>

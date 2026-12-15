@@ -215,7 +215,25 @@ Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md).
 
 ### 2.4 More exam modes
 - [ ] Custom test builder (prototype: `builder.html`): subjects, topics, count, difficulty, time, "wrong before", "unseen only"
-- [ ] Previous-year paper replay (exact paper, real rules)
+- [x] Previous-year paper replay (exact paper, real rules): `/prep/{exam}#papers`, built from question sources (2026-12-15)
+
+### 2.4b Exam prep hub (`/prep`, built 2026-12-15)
+- [x] Hub: every exam by category, past-paper count, next date (`internal/app/prep.go`)
+- [x] Per exam: mock tests (full, or one section such as BCS › Bangla) built from the exams.json pattern, unseen questions first, pattern time and negative marking, practice mode too
+- [x] Per exam: past papers (timed or practice), your best, everyone's average (first attempts)
+- [x] Per exam: basic guide (stages, who can apply, tips, official site) from `content/guides.json`, en + bn
+- [x] Upcoming dates (circular, application, admit card, exam, result) entered by staff at `/admin/events`; countdown on `/prep`
+- [ ] Map more paper sources to exams in `guides.json` → `papers` as new papers are imported (Bank, BCS 10th–46th…)
+- [x] Global exams set by staff (`/global`): optional open/close window (Bangladesh time), countdown, permanent ranking (`/exams/{id}/ranking`), rank on the result page. Only each student's first timed attempt inside the window counts (2026-12-15)
+- [x] Exam schedule page (`/schedule`): official dates + global exams by month, filter by exam (2026-12-15)
+- [x] Custom mock builder (`/prep#custom`): subjects, any count, minutes, negative marking; one-tap presets on Home ("10 Q in 8 min") (2026-12-15)
+- [x] Home numbers: rank among all students, questions solved, accuracy, study time, mocks & papers, subject strength, 12-week activity calendar (2026-12-15)
+- [ ] Rank in a past paper ("you beat 62%") once ≥ 30 first attempts
+- [ ] Bookmarks + "my mistakes" notebook (table `bookmarks` exists) → revise wrong answers
+- [ ] Weak-topic analysis from attempts → "practise your 3 weakest topics"
+- [ ] Current affairs: monthly sets (GK changes fast; needs a content routine)
+- [ ] Study plan: pick exam + date → daily target and countdown on home
+- [ ] Written-exam help for BCS/Bank (focus writing, translation): later, not MCQ
 
 ### 2.5 Quality loop
 - [ ] "Report wrong answer" button → queue → fix → **notify affected students** (in-app + push)

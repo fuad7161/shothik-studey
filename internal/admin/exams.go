@@ -6,10 +6,12 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"shothik/internal/auth"
 	"shothik/internal/catalog"
 	"shothik/internal/exam"
+	"shothik/internal/prep"
 )
 
 func (h *Handler) examList(w http.ResponseWriter, r *http.Request) {
@@ -28,6 +30,8 @@ func (h *Handler) examList(w http.ResponseWriter, r *http.Request) {
 
 type examForm struct {
 	Spec     exam.Spec
+	Opens    string // datetime-local values, Bangladesh time
+	Closes   string
 	Source   string // "exam|year"
 	Errors   []string
 	Sources  []exam.SourceOption
@@ -72,6 +76,23 @@ func (h *Handler) examCreate(w http.ResponseWriter, r *http.Request) {
 		Publish: r.FormValue("publish") == "1", Shuffle: r.FormValue("shuffle") == "1",
 		SubjectID: formInt64(r, "subject_id"), TopicID: formInt64(r, "topic_id"), Count: formInt(r, "count"),
 	}}
+	f.Spec.Global = r.FormValue("global") == "1"
+	f.Opens, f.Closes = r.FormValue("starts_at"), r.FormValue("ends_at")
+	for _, w := range []struct {
+		in  string
+		out **time.Time
+		lbl string
+	}{{f.Opens, &f.Spec.StartsAt, "opening"}, {f.Closes, &f.Spec.EndsAt, "closing"}} {
+		if strings.TrimSpace(w.in) == "" {
+			continue
+		}
+		t, err := time.ParseInLocation("2006-01-02T15:04", strings.TrimSpace(w.in), prep.Dhaka)
+		if err != nil {
+			f.Errors = append(f.Errors, "the "+w.lbl+" time isn't valid")
+			continue
+		}
+		*w.out = &t
+	}
 	if r.FormValue("pick") == "source" {
 		exm, yr, _ := strings.Cut(f.Source, "|")
 		if exm == "" {

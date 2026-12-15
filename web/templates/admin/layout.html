@@ -34,6 +34,7 @@
     <a class="nav {{if eq .Nav "import"}}on{{end}}" href="/admin/import">{{icon "upload"}}Import</a>
     {{end}}
     <a class="nav {{if eq .Nav "exams"}}on{{end}}" href="/admin/exams">{{icon "target"}}Exams</a>
+    <a class="nav hide-m {{if eq .Nav "events"}}on{{end}}" href="/admin/events">{{icon "clock"}}Dates</a>
     <a class="nav hide-m {{if eq .Nav "catalog"}}on{{end}}" href="/admin/catalog">{{icon "grid"}}Topics</a>
     {{if .User.IsAdmin}}<a class="nav hide-m {{if eq .Nav "users"}}on{{end}}" href="/admin/users">{{icon "users"}}Users</a>{{end}}
     <div class="spacer"></div>

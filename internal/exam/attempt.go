@@ -91,6 +91,10 @@ type Attempt struct {
 	Wrong        int
 	Skipped      int
 	TimeSpentMs  int64
+	Back         string   // prep page a mock or past paper came from ("" otherwise)
+	Global       bool     // a global exam: the result shows the rank
+	RankRow      *RankRow // this attempt's place (nil = not the ranked attempt)
+	Ranked       int      // students in the ranking
 	Items        []Item
 }
 
@@ -169,7 +173,10 @@ func (s *Service) Start(ctx context.Context, userID, examID int64, practice, all
 	if !e.Published && e.Mode != "custom" && !allowHidden {
 		return 0, ErrNotFound
 	}
-	if e.Mode == "custom" {
+	if e.Global && e.Window() == WindowUpcoming && !allowHidden {
+		return 0, ErrNotOpen
+	}
+	if e.Mode == "custom" && e.DurationSec == 0 { // quick practice; prep sets (mocks, papers) have a timer
 		practice = true
 	}
 	var running int64
@@ -238,7 +245,7 @@ func (s *Service) Start(ctx context.Context, userID, examID int64, practice, all
 			return ErrNoQuestns
 		}
 		rng := mrand.New(mrand.NewPCG(uint64(seed), 7))
-		if e.Mode == "custom" || e.Mode == "practice" || e.Mode == "topic" {
+		if (e.Mode == "custom" && e.PrepKey == "") || e.Mode == "practice" || e.Mode == "topic" { // mocks keep section order, papers the paper's
 			rng.Shuffle(len(items), func(i, j int) { items[i], items[j] = items[j], items[i] })
 		}
 		batch := &pgx.Batch{}
@@ -329,12 +336,12 @@ func (s *Service) head(ctx context.Context, id int64) (*Attempt, error) {
 		       a.started_at, a.deadline_at, a.submitted_at, coalesce(e.duration_sec, 0), e.negative_mark::float8,
 		       coalesce(e.pass_mark, 0)::float8, coalesce(a.total_marks, 0)::float8, coalesce(a.score, 0)::float8,
 		       coalesce(a.negative_lost, 0)::float8, coalesce(a.correct_count, 0), coalesce(a.wrong_count, 0),
-		       coalesce(a.skipped_count, 0), coalesce(a.time_spent_ms, 0)
+		       coalesce(a.skipped_count, 0), coalesce(a.time_spent_ms, 0), coalesce(e.rules->>'back', '')
 		FROM attempts a JOIN exams e ON e.id = a.exam_id JOIN users u ON u.id = a.user_id
 		WHERE a.id = $1`, id).Scan(
 		&a.ID, &a.UserID, &a.UserName, &a.ExamID, &a.Title, &a.Mode, &a.Practice, &a.Status, &a.IsFirst,
 		&a.StartedAt, &a.Deadline, &a.SubmittedAt, &a.DurationSec, &a.NegativeMark, &a.PassMark, &a.TotalMarks,
-		&a.Score, &a.NegativeLost, &a.Correct, &a.Wrong, &a.Skipped, &a.TimeSpentMs)
+		&a.Score, &a.NegativeLost, &a.Correct, &a.Wrong, &a.Skipped, &a.TimeSpentMs, &a.Back)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}

@@ -35,6 +35,7 @@ import (
 	"shothik/internal/platform/db"
 	"shothik/internal/platform/httpx"
 	"shothik/internal/platform/view"
+	"shothik/internal/prep"
 	"shothik/web"
 )
 
@@ -111,9 +112,10 @@ func serve(cfg config.Config, log *slog.Logger) error {
 		}
 	}
 	exams := &exam.Service{DB: pool}
-	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Log: log,
+	events := &prep.Store{DB: pool}
+	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Prep: events, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload, Funcs: admin.Funcs}}
-	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Log: log,
+	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Prep: events, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload}}
 
 	mux := http.NewServeMux()

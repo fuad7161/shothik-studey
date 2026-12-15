@@ -21,12 +21,14 @@ import (
 	"shothik/internal/exam"
 	"shothik/internal/i18n"
 	"shothik/internal/platform/view"
+	"shothik/internal/prep"
 )
 
 type Handler struct {
 	DB    *pgxpool.Pool
 	Auth  *auth.Service
 	Exams *exam.Service
+	Prep  *prep.Store
 	Log   *slog.Logger
 	View  *view.Renderer // templates root holds app/*.html
 }
@@ -50,6 +52,14 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("GET /history", h.student(h.history))
 	mux.Handle("GET /syllabus", h.student(h.syllabus))
 	mux.Handle("GET /syllabus/{exam}", h.student(h.syllabusExam))
+	mux.Handle("GET /prep", h.student(h.prepHub))
+	mux.Handle("GET /prep/{exam}", h.student(h.prepExam))
+	mux.Handle("POST /prep/{exam}/mock", h.student(h.prepMock))
+	mux.Handle("POST /papers/start", h.student(h.paperStart))
+	mux.Handle("POST /mock/custom", h.student(h.customMock))
+	mux.Handle("GET /global", h.student(h.globalList))
+	mux.Handle("GET /exams/{id}/ranking", h.student(h.ranking))
+	mux.Handle("GET /schedule", h.student(h.schedule))
 }
 
 // student requires any logged-in user.
@@ -93,6 +103,8 @@ func (h *Handler) render(w http.ResponseWriter, r *http.Request, status int, nam
 		files = []string{"app/" + name + ".html", "app/head.html"}
 	case "syllabus", "syllabus_exam":
 		files = append(files, "app/syllabus_parts.html")
+	case "prep", "prep_exam", "home", "global", "schedule":
+		files = append(files, "app/syllabus_parts.html", "app/prep_parts.html")
 	}
 	lang := h.lang(r)
 	p := Page{Title: title, Nav: nav, Lang: lang, Path: r.URL.RequestURI(), I18N: i18n.JS(lang),
@@ -215,6 +227,40 @@ func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
 		h.fail(w, r, err)
 		return
 	}
+	ins, err := h.Exams.Insights(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	globals, err := h.Exams.Globals(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	var liveGlobal, nextGlobal *exam.GlobalCard
+	for i := range globals {
+		g := &globals[i]
+		if g.MyRank > 0 {
+			ins.Globals++
+			if ins.BestGlobal == 0 || g.MyRank < ins.BestGlobal {
+				ins.BestGlobal = g.MyRank
+			}
+		}
+		switch g.Window() {
+		case exam.WindowOpen:
+			if liveGlobal == nil && !g.Used {
+				liveGlobal = g
+			}
+		case exam.WindowUpcoming:
+			if nextGlobal == nil || g.StartsAt.Before(*nextGlobal.StartsAt) {
+				nextGlobal = g
+			}
+		}
+	}
+	lang := h.lang(r)
+	for i := range ins.Subjects {
+		ins.Subjects[i].Name = content.SubjectName(ins.Subjects[i].Name, lang)
+	}
 	var running []exam.HistoryRow
 	for _, a := range recent {
 		if a.Status == "running" {
@@ -222,7 +268,8 @@ func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	h.render(w, r, http.StatusOK, "home", "Home", "home", map[string]any{
-		"Exams": exams, "Stats": stats, "Recent": recent, "Running": running, "Subjects": subjects})
+		"Exams": exams, "Stats": stats, "Recent": recent, "Running": running, "Subjects": subjects,
+		"In": ins, "LiveGlobal": liveGlobal, "NextGlobal": nextGlobal})
 }
 
 // ── exams ──────────────────────────────────────────────────────────────
@@ -244,7 +291,16 @@ func (h *Handler) examIntro(w http.ResponseWriter, r *http.Request) {
 		h.fail(w, r, err)
 		return
 	}
-	h.render(w, r, http.StatusOK, "exam_intro", e.Title, "home", map[string]any{"E": e, "Mine": mine})
+	data := map[string]any{"E": e, "Mine": mine}
+	if e.Global {
+		top, me, n, err := h.Exams.Ranking(r.Context(), id, u.ID, 5)
+		if err != nil {
+			h.fail(w, r, err)
+			return
+		}
+		data["Top"], data["MyRank"], data["Ranked"], data["Used"] = top, me, n, len(mine) > 0
+	}
+	h.render(w, r, http.StatusOK, "exam_intro", e.Title, "home", data)
 }
 
 func (h *Handler) examStart(w http.ResponseWriter, r *http.Request) {
@@ -257,6 +313,10 @@ func (h *Handler) examStart(w http.ResponseWriter, r *http.Request) {
 	aid, err := h.Exams.Start(r.Context(), u.ID, id, r.FormValue("practice") == "1", u.IsStaff())
 	if errors.Is(err, exam.ErrNotFound) {
 		h.notFound(w, r)
+		return
+	}
+	if errors.Is(err, exam.ErrNotOpen) {
+		h.redirect(w, r, fmt.Sprintf("/exams/%d", id), "", h.t(r, "This exam hasn't opened yet. Come back when the countdown ends."))
 		return
 	}
 	if err != nil {
@@ -347,6 +407,14 @@ func (h *Handler) attemptShow(w http.ResponseWriter, r *http.Request) {
 	if a.Running() { // staff peeking at someone's running attempt
 		h.render(w, r, http.StatusOK, "error", "In progress", "", map[string]any{"Code": "…", "Message": h.t(r, "This attempt is still in progress.")})
 		return
+	}
+	if e, err := h.Exams.Get(r.Context(), a.ExamID); err == nil && e.Global {
+		rk, n, err := h.Exams.AttemptRank(r.Context(), a.ExamID, a.ID)
+		if err != nil {
+			h.fail(w, r, err)
+			return
+		}
+		a.Global, a.RankRow, a.Ranked = true, rk, n
 	}
 	h.render(w, r, http.StatusOK, "result", a.Title, "history", a)
 }

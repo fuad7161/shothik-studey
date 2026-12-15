@@ -2,7 +2,7 @@
 {{$e := .Data.E}}
 <header class="page-h rise">
   <div class="grow">
-    <div class="eyebrow">{{t $e.ModeLabel}}{{if not $e.Published}} · {{t "hidden (staff preview)"}}{{end}}</div>
+    <div class="eyebrow">{{if $e.Global}}{{t "Global exam"}}{{else}}{{t $e.ModeLabel}}{{end}}{{if not $e.Published}} · {{t "hidden (staff preview)"}}{{end}}</div>
     <h1>{{$e.Title}}</h1>
     {{with $e.Description}}<p>{{.}}</p>{{end}}
   </div>
@@ -17,6 +17,14 @@
       <div><div class="lbl">{{t "Marks"}}</div><div class="big-score" style="font-size:40px">{{marks $e.TotalMarks}}</div></div>
       <div><div class="lbl">{{t "Wrong answer"}}</div><div class="big-score" style="font-size:40px;color:var(--red)">−{{marks $e.NegativeMark}}</div></div>
     </div>
+    {{if $e.Global}}{{$w := $e.Window}}
+    <div class="g-notice {{$w}}">
+      {{if eq $w "upcoming"}}{{icon "clock"}}<div><b>{{t "Opens"}} {{when $e.StartsAt}}</b><div class="small"><span class="mono" data-until="{{$e.StartsAt.Unix}}"></span> {{t "Everyone starts from the same line."}}</div></div>
+      {{else if eq $w "closed"}}{{icon "trophy"}}<div><b>{{t "This global exam is closed."}}</b><div class="small">{{t "You can still take it for practice, but new attempts aren't ranked."}}</div></div>
+      {{else if .Data.Used}}{{icon "trophy"}}<div><b>{{t "You've used your ranked attempt."}}</b><div class="small">{{t "Take it again to practise; the ranking keeps your first timed attempt."}}</div></div>
+      {{else}}{{icon "trophy"}}<div><b>{{t "Your first timed attempt is ranked."}}</b><div class="small">{{t "Practice mode shows answers, so it doesn't count and uses up your ranked chance."}}{{with $e.EndsAt}} {{t "Closes"}} {{when .}}.{{end}}</div></div>{{end}}
+    </div>
+    {{end}}
     <hr class="hr">
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.9">
       <li>{{if $e.DurationSec}}{{if isbn}}<b>শুরু</b> চাপলেই সময় গোনা শুরু হয়, পেজ বন্ধ করলেও সময় চলতে থাকে।{{else}}The timer starts when you press <b>Start</b>, and it keeps running even if you close the page.{{end}}{{else}}{{t "There's no time limit."}}{{end}}</li>
@@ -24,6 +32,9 @@
       <li>{{t "Answers save automatically. If your connection drops, they're kept on your phone and sent when you're back online."}}</li>
       {{if $e.PassMark}}<li>{{t "Pass mark:"}} <b>{{marks $e.PassMark}}</b>.</li>{{end}}
     </ul>
+    {{if and $e.Global (eq $e.Window "upcoming") (not .User.IsStaff)}}
+    <div class="actions"><span class="grow"></span><button class="btn omr lg" disabled>{{icon "clock"}}{{t "Not open yet"}}</button></div>
+    {{else}}
     <div class="actions">
       <form method="post" action="/exams/{{$e.ID}}/start" style="display:contents">
         <button class="btn ghost" name="practice" value="1" data-tip="{{t "No timer, answers shown right away"}}">{{icon "target"}}{{t "Practice mode"}}</button>
@@ -33,8 +44,19 @@
         <button class="btn omr lg">{{icon "play"}}{{t "Start exam"}}</button>
       </form>
     </div>
+    {{end}}
   </section>
 
+  <div style="display:grid;gap:18px">
+  {{if $e.Global}}
+  <section class="card rise" style="--i:2">
+    <div class="card-h"><h3 class="grow">{{t "Ranking"}}</h3><span class="tiny muted">{{tf "%d ranked" .Data.Ranked}}</span></div>
+    {{with .Data.MyRank}}<div class="my-mini"><span>{{t "You"}}</span><b class="mono">#{{.Rank}}</b><span class="muted small">{{marks .Score}} · {{duration .TimeMs}}</span></div>{{end}}
+    {{if .Data.Top}}<ol class="mini-rank">{{range .Data.Top}}<li><span class="mono">{{.Rank}}</span><b>{{.Name}}</b><span class="mono small">{{marks .Score}}</span></li>{{end}}</ol>
+    {{else}}<p class="muted small">{{t "Nobody is ranked yet. Be the first."}}</p>{{end}}
+    <a class="btn sm ghost" href="/exams/{{$e.ID}}/ranking" style="margin-top:8px">{{icon "trophy"}}{{t "Full ranking"}} {{icon "right"}}</a>
+  </section>
+  {{end}}
   <section class="card rise" style="--i:2">
     <div class="card-h"><h3 class="grow">{{t "Your attempts"}}</h3></div>
     {{if .Data.Mine}}
@@ -48,5 +70,6 @@
     </div>
     {{else}}<p class="muted small">{{t "Not taken yet. Good luck!"}}</p>{{end}}
   </section>
+</div>
 </div>
 {{end}}

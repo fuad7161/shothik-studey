@@ -16,7 +16,7 @@
     {{range $i, $e := .Data.Exams}}
     <tr class="rise" style="--i:{{$i}}">
       <td class="id">#{{$e.ID}}</td>
-      <td><a class="stem" href="/admin/exams/{{$e.ID}}"><b>{{$e.Title}}</b></a><div class="meta">{{$e.ModeLabel}} · {{ago $e.CreatedAt}}</div></td>
+      <td><a class="stem" href="/admin/exams/{{$e.ID}}"><b>{{$e.Title}}</b></a><div class="meta">{{$e.ModeLabel}}{{if $e.Global}} · <b>global</b>{{end}} · {{ago $e.CreatedAt}}</div></td>
       <td>{{if $e.Published}}<span class="chip tiny green">published</span>{{else}}<span class="chip tiny dashed">hidden</span>{{end}}</td>
       <td class="num">{{$e.Questions}}</td>
       <td class="num">{{mins $e.DurationSec}}</td>

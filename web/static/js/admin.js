@@ -51,6 +51,22 @@
       toast(f.dataset.msg, f.dataset.kind, 4200);
       if (f.dataset.confetti) confetti();
     }
+    // countdowns: <span data-until="unix seconds"> → "starts in 2d 04:10:09"; reloads when it hits zero
+    var cds = document.querySelectorAll("[data-until]");
+    if (cds.length) {
+      var tick = function () {
+        var now = Date.now() / 1000;
+        cds.forEach(function (el) {
+          var left = Math.max(0, Math.round(+el.dataset.until - now));
+          if (left === 0 && !el.dataset.done) { el.dataset.done = "1"; setTimeout(function () { location.reload(); }, 1500); }
+          var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+          el.textContent = trf("starts in {0}", (d ? d + (window.tr ? tr("d") : "d") + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(s));
+        });
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
     // count-up numbers
     if (root.dataset.lite !== "1") {
       document.querySelectorAll("[data-count]").forEach(function (el) {

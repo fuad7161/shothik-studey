@@ -1,0 +1,38 @@
+{{define "content"}}{{$d := .Data}}
+<header class="syl-head rise">
+  <div class="eyebrow">{{t "Exam schedule"}}</div>
+  <h1>{{t "Every date you need, in one calendar"}}</h1>
+  <p>{{t "Circulars, application deadlines, admit cards, exam days and results, plus shothik.'s own global exams. Dates come from official notices: always check the notice."}}</p>
+</header>
+
+<nav class="jump rise" style="--i:1" aria-label="{{t "Filter"}}">
+  <a href="/schedule" {{if eq $d.Filter ""}}class="on" aria-current="page"{{end}}>{{t "All"}}<span class="tcount">{{$d.Count}}</span></a>
+  {{range $d.Chips}}{{if .N}}<a href="/schedule?exam={{.Key}}" {{if eq $d.Filter .Key}}class="on" aria-current="page"{{end}}>{{.Name}}<span class="tcount">{{.N}}</span></a>{{end}}{{end}}
+</nav>
+
+{{if $d.Months}}
+<div class="sched">
+  {{range $mi, $m := $d.Months}}
+  <section class="sched-month rise" style="--i:{{add $mi 2}}">
+    <h2 class="syl-h2">{{$m.Name}}</h2>
+    <ol class="sched-list">
+      {{range $m.Items}}
+      <li class="sched-item {{.Kind}} {{if .Ongoing}}now{{end}}">
+        <div class="sd-date"><b class="mono">{{.Date.Day}}</b><span>{{.Wday}}</span></div>
+        <div class="sd-body">
+          <div class="sd-kind">{{if eq .Kind "global"}}<span class="chip tiny omr">{{icon "trophy"}}{{t "shothik. global exam"}}</span>{{else}}<span class="chip tiny">{{t (index $d.Labels .Kind)}}</span> <b>{{.Exam}}</b>{{end}}{{with .At}} · {{.}}{{end}}</div>
+          <div class="sd-title">{{if .Link}}<a href="{{.Link}}" {{if .Ext}}target="_blank" rel="noopener"{{end}}>{{.Title}}{{if .Ext}} ↗{{end}}</a>{{else}}{{.Title}}{{end}}</div>
+          {{with .Ends}}<div class="tiny muted">{{tf "until %s" (.Format "2 Jan")}}</div>{{end}}
+          {{with .Note}}<div class="tiny muted">{{.}}</div>{{end}}
+        </div>
+        <div class="sd-cd mono {{if le .Left 7}}soon{{end}}">{{if .Ongoing}}{{if eq .ToEnd 0}}{{t "last day today"}}{{else if eq .ToEnd 1}}{{t "ends tomorrow"}}{{else if .Ends}}{{tf "ends in %d days" .ToEnd}}{{else}}{{t "today"}}{{end}}{{else if eq .Left 1}}{{t "tomorrow"}}{{else}}{{tf "in %d days" .Left}}{{end}}</div>
+      </li>
+      {{end}}
+    </ol>
+  </section>
+  {{end}}
+</div>
+{{else}}
+<div class="card empty rise"><span class="stamp blue sm">{{t "Nothing scheduled"}}</span><p class="small">{{t "No dates announced right now. When the next circular is out, its dates appear here."}}</p></div>
+{{end}}
+{{end}}

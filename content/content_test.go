@@ -99,3 +99,38 @@ func TestSyllabusFiles(t *testing.T) {
 		}
 	}
 }
+
+// Every exam has a guide with Bangla text, and paper sources belong to one exam only.
+func TestGuides(t *testing.T) {
+	owner := map[string]string{}
+	for _, e := range Exams() {
+		g := GuideFor(e.Key)
+		if g.Key == "" {
+			t.Errorf("%s: no entry in guides.json", e.Key)
+			continue
+		}
+		if g.Eligibility == "" || g.EligibilityBn == "" || len(g.Stages) == 0 || len(g.Tips) == 0 {
+			t.Errorf("%s: eligibility (en+bn), stages and tips are required", e.Key)
+		}
+		for _, l := range append(slices.Clone(g.Stages), g.Tips...) {
+			if l.T == "" || l.TBn == "" {
+				t.Errorf("%s: guide line without English or Bangla: %q", e.Key, l.T)
+			}
+		}
+		if g.Site != "" && !strings.HasPrefix(g.Site, "http") {
+			t.Errorf("%s: site must be a full URL", e.Key)
+		}
+		for _, p := range g.Papers {
+			if o, ok := owner[strings.ToLower(p)]; ok {
+				t.Errorf("paper source %q is listed for both %s and %s", p, o, e.Key)
+			}
+			owner[strings.ToLower(p)] = e.Key
+		}
+	}
+	if len(guides) != len(Exams()) {
+		t.Errorf("guides.json has %d entries for %d exams", len(guides), len(Exams()))
+	}
+	if e, ok := ExamForPaper("ntrca"); !ok || e.Key != "ntrca" {
+		t.Errorf("ExamForPaper(ntrca) = %v, %v", e.Key, ok)
+	}
+}
