@@ -19,16 +19,18 @@ import (
 	"shothik/internal/ingest"
 	"shothik/internal/platform/view"
 	"shothik/internal/prep"
+	"shothik/internal/written"
 )
 
 type Handler struct {
-	DB     *pgxpool.Pool
-	Auth   *auth.Service
-	Ingest *ingest.Service
-	Log    *slog.Logger
-	Exams  *exam.Service
-	Prep   *prep.Store
-	View   *view.Renderer // templates root holds admin/*.html
+	DB      *pgxpool.Pool
+	Auth    *auth.Service
+	Ingest  *ingest.Service
+	Log     *slog.Logger
+	Exams   *exam.Service
+	Prep    *prep.Store
+	Written *written.Service
+	View    *view.Renderer // templates root holds admin/*.html
 }
 
 // Mount registers every admin route.
@@ -62,6 +64,8 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("GET /admin/exams/{id}", h.staff(h.examShow))
 	mux.Handle("POST /admin/exams/{id}", h.editor(h.examAction))
 
+	mux.Handle("GET /admin/written", h.staff(h.writtenList))
+	mux.Handle("POST /admin/written/{id}", h.reviewer(h.writtenStatus))
 	mux.Handle("GET /admin/events", h.staff(h.eventList))
 	mux.Handle("POST /admin/events", h.editor(h.eventCreate))
 	mux.Handle("POST /admin/events/{id}/delete", h.editor(h.eventDelete))

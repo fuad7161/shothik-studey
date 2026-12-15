@@ -223,6 +223,10 @@ Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md).
 - [x] Per exam: past papers (timed or practice), your best, everyone's average (first attempts)
 - [x] Per exam: basic guide (stages, who can apply, tips, official site) from `content/guides.json`, en + bn
 - [x] Upcoming dates (circular, application, admit card, exam, result) entered by staff at `/admin/events`; countdown on `/prep`
+- [x] ICT & tech jobs category (2026-12-16): Bank Assistant Programmer, Bank (Senior) Officer IT, Govt Assistant Programmer & ICT Officer, Computer Operator & Office Typist; new CSE subject (18 topics) in topics.csv; migration 00005 adds the CSE subject
+- [ ] CSE questions: none in the bank yet. Need Assistant Programmer / Officer (IT) past papers (source names "Bank Assistant Programmer", "Bank Officer (IT)", "Assistant Programmer", "Computer Operator" in guides.json)
+- [x] Written exams (`/written`, 2026-12-16): written questions with Claude's model answer + key points; practice (open the answer any time) or timed (answers open on submit); self-marking by ticking key points; past written papers; admin review at /admin/written; `make import-written` and `WRITTEN` lists in scripts/sources (content/WRITTEN_FORMAT.md). No AI grading (zero budget)
+- [ ] Written questions: none yet. Need written past papers (Bank AP / Officer IT written, BCS written, bank focus writing & translation)
 - [ ] Map more paper sources to exams in `guides.json` → `papers` as new papers are imported (Bank, BCS 10th–46th…)
 - [x] Global exams set by staff (`/global`): optional open/close window (Bangladesh time), countdown, permanent ranking (`/exams/{id}/ranking`), rank on the result page. Only each student's first timed attempt inside the window counts (2026-12-15)
 - [x] Exam schedule page (`/schedule`): official dates + global exams by month, filter by exam (2026-12-15)

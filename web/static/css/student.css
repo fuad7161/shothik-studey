@@ -575,3 +575,60 @@ a.hot-card:hover { transform: translate(-2px, -3px) rotate(-.4deg); box-shadow: 
   .sbar > .tiny { display: none; }
 }
 .cm-f .seg { justify-self: start; }
+
+/* ── written exams (/written) ─────────────────────────────────────────── */
+.wr-builder { margin-bottom: 8px; }
+.wr-builder .subjects input { position: absolute; opacity: 0; pointer-events: none; }
+.wr-builder .subjects label { padding: 7px 13px; border-radius: 99px; border: 1.4px solid rgba(255,255,255,.35); font: 600 13px var(--f-ui); cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-mid) var(--ease-spring); }
+.wr-builder .subjects label:hover { transform: translateY(-2px) rotate(-1.5deg); border-color: var(--paper); }
+.wr-builder .subjects input:checked + label { background: var(--omr-2); color: #23262b; border-color: var(--omr-2); }
+.wr-builder .subjects input:focus-visible + label { outline: 2px solid var(--omr-2); outline-offset: 2px; }
+.wr-kinds { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.wr-kind { display: grid; gap: 4px; align-content: start; padding: 14px 16px; }
+.wr-kind:hover { transform: translate(-2px, -3px) rotate(-.4deg); box-shadow: 7px 8px 0 var(--shadow-c); }
+.wr-kind .btn { justify-self: start; margin-top: 8px; }
+.wr-k-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--omr-soft); color: var(--omr);
+  font: 700 16px var(--f-mono); margin-bottom: 4px; }
+
+.wr-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.wr-head .grow { flex: 1; min-width: 240px; }
+.wr-head h1 { font-size: clamp(24px, 3vw, 34px); margin-top: 6px; }
+.wr-timer { position: sticky; top: 12px; z-index: 5; display: grid; justify-items: end; padding: 8px 14px; border-radius: 14px;
+  border: var(--bw) solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--shadow-c); }
+.wr-timer b { font-size: 26px; }
+.wr-timer.low { border-color: var(--omr); background: var(--omr-soft); }
+.wr-timer.low b { color: var(--omr); animation: float 1.2s ease-in-out infinite; display: inline-block; }
+.wr-score { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding: 18px 24px 18px 32px; margin-bottom: 18px; }
+.wr-score .big-score small { font-size: .45em; color: var(--ink-3); }
+.wr-score > .small { max-width: 52ch; color: var(--ink-2); }
+
+.wr-q { padding: 18px 20px; margin-bottom: 16px; scroll-margin-top: 80px; }
+.wr-q-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.wr-q-h .grow { flex: 1; text-align: right; min-width: 160px; }
+.wr-prompt { white-space: pre-wrap; font-size: 15.5px; line-height: 1.65; }
+.wr-prompt.bn, .wr-answer.bn { font-family: "Hind Siliguri", var(--f-ui); }
+.wr-q > .wr-prompt { font-weight: 600; margin-bottom: 12px; }
+.wr-answer { width: 100%; min-height: 150px; resize: vertical; font-size: 15px; line-height: 1.6;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, var(--rule) 25px 26px); background-attachment: local; }
+.wr-meta { margin: 6px 2px 10px; }
+.wr-mine { margin: 8px 0 12px; }
+.wr-mine summary { cursor: pointer; color: var(--ink-2); }
+.wr-mine .wr-prompt { padding: 10px 12px; border-left: 3px solid var(--rule); margin-top: 8px; font-size: 14.5px; }
+.wr-reveal { margin-top: 4px; }
+.wr-key { display: grid; gap: 16px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: 12px; animation: rise 520ms var(--ease-out) both; }
+.wr-key[hidden] { display: none; }
+.wr-model { padding: 14px 16px; border-radius: 12px; background: var(--green-soft); border: 1.4px solid color-mix(in srgb, var(--green) 45%, transparent); }
+.wr-model .lbl, .wr-check .lbl { margin-bottom: 8px; }
+.wr-check { padding: 14px 16px; border-radius: 12px; background: var(--hl-soft); border: 1.4px solid color-mix(in srgb, var(--hl) 70%, var(--ink) 10%); }
+.wr-pt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.wr-pt input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); flex: none; }
+.wr-pt input:checked + span { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--green) 60%, transparent); }
+.wr-mark { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--rule); }
+.wr-marks { width: 78px; min-height: 34px; padding: 4px 8px; display: inline-block; margin-left: 4px; }
+.wr-actions { margin-bottom: 30px; }
+@media (max-width: 760px) { .wr-key { grid-template-columns: 1fr; } }
+.hot-card.written .hot-ic { background: var(--blue); }
+/* code answers: monospace, and no font ligatures (-> must not become an arrow) */
+.wr-prompt.code, .wr-answer.code { font-family: var(--f-mono); font-size: 13.5px; line-height: 1.6; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; tab-size: 4; }
+.wr-prompt, .wr-answer { font-variant-ligatures: no-common-ligatures; }

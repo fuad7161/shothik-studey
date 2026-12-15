@@ -4,6 +4,7 @@
 //	web migrate             apply database migrations and exit
 //	web create-admin -email you@example.com -name "Your Name"
 //	web import [-publish=false] [-dry-run] content/bcs_44th.csv
+//	web import-written [-dry-run] content/written.csv
 package main
 
 import (
@@ -36,6 +37,7 @@ import (
 	"shothik/internal/platform/httpx"
 	"shothik/internal/platform/view"
 	"shothik/internal/prep"
+	"shothik/internal/written"
 	"shothik/web"
 )
 
@@ -67,10 +69,12 @@ func main() {
 		err = createAdmin(cfg, args)
 	case "import":
 		err = importFile(cfg, args)
+	case "import-written":
+		err = importWritten(cfg, args)
 	case "export":
 		err = exportFile(cfg, args)
 	default:
-		err = fmt.Errorf("unknown command %q (use serve, migrate, create-admin, import or export)", cmd)
+		err = fmt.Errorf("unknown command %q (use serve, migrate, create-admin, import, import-written or export)", cmd)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
@@ -113,9 +117,10 @@ func serve(cfg config.Config, log *slog.Logger) error {
 	}
 	exams := &exam.Service{DB: pool}
 	events := &prep.Store{DB: pool}
-	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Prep: events, Log: log,
+	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Prep: events, Written: &written.Service{DB: pool}, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload, Funcs: admin.Funcs}}
-	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Prep: events, Log: log,
+	writtenSvc := &written.Service{DB: pool}
+	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Prep: events, Written: writtenSvc, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload}}
 
 	mux := http.NewServeMux()
@@ -294,6 +299,53 @@ func exportFile(cfg config.Config, args []string) error {
 }
 
 // ── import ─────────────────────────────────────────────────────────────
+
+// importWritten loads written-exam questions (content/WRITTEN_FORMAT.md).
+// All or nothing: one row with a problem and nothing is saved.
+func importWritten(cfg config.Config, args []string) error {
+	fl := flag.NewFlagSet("import-written", flag.ContinueOnError)
+	dry := fl.Bool("dry-run", false, "only validate; don't import")
+	if err := fl.Parse(args); err != nil {
+		return err
+	}
+	if fl.NArg() != 1 {
+		return errors.New("usage: web import-written [-dry-run] path/to/written.csv")
+	}
+	raw, err := os.ReadFile(fl.Arg(0))
+	if err != nil {
+		return err
+	}
+	rows, err := written.Parse(raw)
+	if err != nil {
+		return err
+	}
+	return withDB(cfg, func(ctx context.Context, pool *pgxpool.Pool) error {
+		if err := db.Migrate(pool); err != nil {
+			return err
+		}
+		res, err := (&written.Service{DB: pool}).Import(ctx, rows, *dry)
+		if err != nil {
+			return err
+		}
+		for _, r := range rows {
+			for _, e := range r.Errors {
+				fmt.Printf("  line %d  ERROR  %s\n", r.Line, e)
+			}
+			if r.Note != "" {
+				fmt.Printf("  line %d  note   %s\n", r.Line, r.Note)
+			}
+		}
+		verb := "imported"
+		if *dry || res.Errors > 0 {
+			verb = "would import"
+		}
+		fmt.Printf("%s: %d written questions → %s %d new, %d updated, %d errors\n", fl.Arg(0), len(rows), verb, res.New, res.Updated, res.Errors)
+		if res.Errors > 0 {
+			return errors.New("nothing was saved: fix the errors above")
+		}
+		return nil
+	})
+}
 
 func importFile(cfg config.Config, args []string) error {
 	fl := flag.NewFlagSet("import", flag.ContinueOnError)

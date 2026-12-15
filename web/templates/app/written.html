@@ -1,0 +1,107 @@
+{{define "content"}}{{$d := .Data}}{{$o := $d.O}}
+<header class="syl-head rise">
+  <div class="eyebrow">{{t "Written exams"}}</div>
+  <h1>{{t "Write it, then check it against a model answer"}}</h1>
+  <p>{{t "Answer like in the exam hall, typed here or on paper. Then open the model answer, tick the key points you covered and give yourself marks."}}</p>
+</header>
+
+{{if $d.Exams}}
+<nav class="jump rise" style="--i:1" aria-label="{{t "Filter"}}">
+  <a href="/written" {{if not $d.Exam}}class="on" aria-current="page"{{end}}>{{t "All"}}</a>
+  {{range $d.Exams}}<a href="/written?exam={{.Key}}" {{if $d.Exam}}{{if eq $d.Exam.Key .Key}}class="on" aria-current="page"{{end}}{{end}}>{{.Abbr $.Lang}}</a>{{end}}
+</nav>
+{{end}}
+
+{{if not $o.Total}}
+<div class="card empty rise" style="--i:2">
+  <span class="stamp blue sm">{{t "Coming soon"}}</span>
+  <p>{{t "No written questions yet. They are being added from past written papers, each with a model answer."}}</p>
+  {{with $d.Mine}}{{else}}<a class="btn" href="/prep">{{icon "target"}}{{t "Try a mock test"}}</a>{{end}}
+</div>
+{{else}}
+<form class="card qp mock wr-builder rise" style="--i:2" method="post" action="/written/start" id="build">
+  {{with $d.Exam}}<input type="hidden" name="exam_key" value="{{.Key}}">{{end}}
+  <div class="eyebrow">{{t "Build a written test"}}</div>
+  <h3>{{tf "%d written questions to choose from." $o.Total}}</h3>
+  <div class="subjects" aria-label="{{t "Type"}}">
+    {{range $o.Kinds}}<input type="checkbox" id="wk-{{.Kind}}" name="kind" value="{{.Kind}}"><label for="wk-{{.Kind}}">{{t .Label}} <span class="mono" style="opacity:.6">{{.N}}</span></label>{{end}}
+  </div>
+  {{if gt (len $o.Subjects) 1}}
+  <div class="subjects" aria-label="{{t "Subjects"}}" style="margin-top:-4px">
+    {{range $o.Subjects}}<input type="checkbox" id="ws-{{.ID}}" name="subject" value="{{.ID}}"><label for="ws-{{.ID}}">{{.Name}} <span class="mono" style="opacity:.6">{{.N}}</span></label>{{end}}
+  </div>
+  {{end}}
+  <div class="cm-grid">
+    <div class="cm-f"><span class="small">{{t "Questions"}}</span>
+      <div class="seg" role="radiogroup" aria-label="{{t "Questions"}}">
+        <input type="radio" id="wc3" name="count" value="3"><label for="wc3">3</label>
+        <input type="radio" id="wc5" name="count" value="5" checked><label for="wc5">5</label>
+        <input type="radio" id="wc10" name="count" value="10"><label for="wc10">10</label>
+      </div></div>
+    <div class="cm-f"><span class="small">{{t "Mode"}}</span>
+      <div class="seg" role="radiogroup" aria-label="{{t "Mode"}}">
+        <input type="radio" id="wm-p" name="practice" value="1" checked><label for="wm-p">{{t "Practice"}}</label>
+        <input type="radio" id="wm-t" name="practice" value="0"><label for="wm-t">{{t "Timed"}}</label>
+      </div></div>
+    <div class="cm-f"><span class="small">{{t "Minutes (timed)"}}</span>
+      <input class="inp cm-num" type="number" name="minutes" min="0" max="600" placeholder="{{t "auto"}}" aria-label="{{t "Minutes (timed)"}}"></div>
+  </div>
+  <div class="actions">
+    <span class="small grow" style="opacity:.75">{{t "Nothing ticked = any type and subject. Practice: open the model answer any time. Timed: answers open when you submit. Auto time = 1.2 minutes a mark."}}</span>
+    <button class="btn lg">{{icon "pen"}}{{t "Start writing"}}</button>
+  </div>
+</form>
+
+<h2 class="syl-h2 rise" style="margin-top:26px">{{t "Practise one type"}}</h2>
+<div class="wr-kinds">
+  {{range $i, $k := $o.Kinds}}
+  <form class="card wr-kind rise" style="--i:{{$i}}" method="post" action="/written/start">
+    <input type="hidden" name="kind" value="{{$k.Kind}}"><input type="hidden" name="practice" value="1"><input type="hidden" name="count" value="3">
+    {{with $d.Exam}}<input type="hidden" name="exam_key" value="{{.Key}}">{{end}}
+    <span class="wr-k-ic">{{if eq $k.Kind "translation"}}⇄{{else if eq $k.Kind "math"}}∑{{else if eq $k.Kind "code"}}{ }{{else if eq $k.Kind "letter"}}✉{{else if eq $k.Kind "focus"}}◎{{else}}¶{{end}}</span>
+    <b>{{t $k.Label}}</b>
+    <span class="small muted">{{tf "%d questions" $k.N}}</span>
+    <button class="btn sm">{{icon "play"}}{{t "Practise 3"}}</button>
+  </form>
+  {{end}}
+</div>
+
+{{with $o.Papers}}
+<h2 class="syl-h2 rise" style="margin-top:26px" id="papers">{{t "Past written papers"}}</h2>
+<div class="paper-grid">
+  {{range $i, $p := .}}
+  <article class="card paper rise" style="--i:{{$i}}">
+    <div class="pt-head"><span class="pt-src">{{$p.Exam}}</span><span class="pt-year">{{$p.Year}}</span></div>
+    <div class="pt-facts mono"><span>{{tf "%d Q" $p.N}}</span><span>{{tf "%s marks" (marks $p.Marks)}}</span></div>
+    <div class="pt-stats small">{{if $p.MyBest}}<span class="best">{{tf "your best %.0f%%" $p.MyBest}}</span>{{else}}<span class="muted">{{t "not taken yet"}}</span>{{end}}</div>
+    <div class="perf"></div>
+    {{if $p.MyRunning}}<a class="btn sm hl" href="/written/a/{{$p.MyRunning}}">{{icon "play"}}{{t "Continue"}}</a>
+    {{else}}
+    <form method="post" action="/written/start" class="pt-actions">
+      <input type="hidden" name="source" value="{{$p.Exam}}"><input type="hidden" name="year" value="{{$p.Year}}">
+      <button class="btn sm ghost" name="practice" value="1">{{icon "target"}}{{t "Practice"}}</button>
+      <button class="btn sm omr" name="practice" value="0">{{icon "clock"}}{{t "Timed"}}</button>
+    </form>
+    {{end}}
+  </article>
+  {{end}}
+</div>
+{{end}}
+{{end}}
+
+{{with $d.Mine}}
+<section class="card rise" style="margin-top:26px">
+  <div class="card-h"><h3 class="grow">{{t "Your written tests"}}</h3></div>
+  <div class="list">
+    {{range .}}
+    <a href="/written/a/{{.ID}}" style="text-decoration:none">
+      <span style="flex:1;min-width:0"><b class="small clip">{{.Title}}</b><br><span class="tiny muted">{{ago .StartedAt}} · {{tf "%d Q" .Questions}} · {{if .Practice}}{{t "practice"}}{{else}}{{t "timed"}}{{end}}</span></span>
+      {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>
+      {{else if lt .Marked .Questions}}<span class="chip tiny omr">{{tf "mark %d more" (sub .Questions .Marked)}}</span>
+      {{else}}<b class="mono">{{.Pct}}%</b>{{end}}
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

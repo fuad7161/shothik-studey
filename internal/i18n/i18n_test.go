@@ -74,6 +74,10 @@ func TestEveryKeyTranslated(t *testing.T) {
 		"Happening now", "shothik. global exams", "Custom mock · %d Q · %d min", "Pick 5 to 200 questions.", // global exams, schedule, custom mock
 		"No questions in those subjects yet. Try another one.", "This exam hasn't opened yet. Come back when the countdown ends.",
 		"Global exams", "Exam schedule",
+		"Written paper · %s", "Written practice · %s", "No written questions match that choice yet.", // written exams (Go code)
+		"Submitted. Now compare each answer with the model answer and mark yourself.", "Written test discarded.",
+		"Focus writing", "Essay", "Broad question", "Short question", "Translation", "Letter & application", // written.KindLabels
+		"Math problem", "Programming & CSE problem", "Other",
 		"Circular", "Application", "Admit card", "Exam day", "Result", "Notice", // prep.KindLabels
 		"just now", "%dm ago", "%dh ago", "%dd ago", "untimed", "%d min", "%ds", "%dm %02ds"} {
 		need[k] = "Go code"

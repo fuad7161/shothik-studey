@@ -1,0 +1,73 @@
+{{define "head"}}<script defer src="/static/js/written.js"></script>{{end}}
+{{define "content"}}{{$a := .Data.A}}{{$open := or (not $a.Running) $a.Practice}}
+<div id="wr" data-id="{{$a.ID}}" data-running="{{$a.Running}}" data-left="{{.Data.Left}}">
+<a class="syl-back rise" href="/written">{{icon "left"}}{{t "Written exams"}}</a>
+<header class="wr-head rise" style="--i:1">
+  <div class="grow">
+    <div class="eyebrow">{{if $a.Practice}}{{t "Written practice"}}{{else}}{{t "Written test"}}{{end}} · {{tf "%d questions" (len $a.Items)}} · {{tf "%s marks" (marks $a.TotalMarks)}}</div>
+    <h1>{{$a.Title}}</h1>
+  </div>
+  {{if and $a.Running $a.Deadline}}<div class="wr-timer mono" aria-live="off"><span class="lbl">{{t "Time left"}}</span><b id="wr-clock">--:--</b></div>{{end}}
+</header>
+
+{{if $a.Running}}
+<div class="g-notice rise" style="--i:2">{{icon "pen"}}<div class="small">{{if $a.Practice}}{{t "Write your answer first, here or on paper. Then open the model answer, tick the points you covered and mark yourself."}}{{else}}{{t "Type your answers or write on paper: the boxes can stay empty. Answers save automatically. The model answers open when you submit."}}{{end}}</div></div>
+{{else}}
+<section class="card wr-score timing rise" style="--i:2">
+  <div><div class="lbl">{{t "Your self-score"}}</div><div class="big-score mono"><span id="wr-score">{{marks $a.Score}}</span><small> / {{marks $a.TotalMarks}}</small></div></div>
+  <div class="small">{{tf "%d of %d questions marked." $a.Marked (len $a.Items)}} {{t "Be strict, like an examiner: marks you give yourself only help if they're honest."}}</div>
+</section>
+{{end}}
+
+{{range $a.Items}}{{$it := .}}
+<article class="card wr-q rise" id="q{{.Pos}}" style="--i:{{add .Pos 3}}" data-pos="{{.Pos}}" data-marks="{{.Marks}}">
+  <div class="wr-q-h">
+    <span class="bubble sm filled">{{add .Pos 1}}</span>
+    <span class="chip tiny omr">{{t .KindLabel}}</span>
+    <span class="chip tiny mono">{{tf "%s marks" (marks .Marks)}}</span>
+    {{with .WordLimit}}<span class="chip tiny dashed">{{tf "about %d words" .}}</span>{{end}}
+    <span class="tiny muted grow">{{.Subject}} · {{.Topic}}{{with .Source}} · {{.}}{{end}}</span>
+  </div>
+  <div class="wr-prompt {{if eq .Lang "bn"}}bn{{end}}">{{.Prompt}}</div>
+
+  {{if $a.Running}}
+  <textarea class="inp wr-answer {{if eq .Lang "bn"}}bn{{end}} {{if eq .Kind "code"}}code{{end}}" rows="7" placeholder="{{t "Your answer (optional: you can write on paper)"}}" aria-label="{{tf "Answer to question %d" (add .Pos 1)}}">{{.Answer}}</textarea>
+  <div class="wr-meta tiny muted"><span class="wc">0</span> {{t "words"}} · <span class="st"></span></div>
+  {{else if .Answer}}
+  <details class="wr-mine"><summary class="small">{{t "Your answer"}}</summary><div class="wr-prompt {{if eq .Kind "code"}}code{{end}}">{{.Answer}}</div></details>
+  {{end}}
+
+  {{if $open}}
+  {{if and $a.Running (not .Revealed)}}<button type="button" class="btn sm wr-reveal">{{icon "eye"}}{{t "Show model answer"}}</button>{{end}}
+  <div class="wr-key" {{if and $a.Running (not .Revealed)}}hidden{{end}}>
+    <div class="wr-model">
+      <div class="lbl">{{t "Model answer"}}</div>
+      <div class="wr-prompt {{if eq .Lang "bn"}}bn{{end}} {{if eq .Kind "code"}}code{{end}}">{{.Model}}</div>
+    </div>
+    <div class="wr-check">
+      <div class="lbl">{{t "Did you cover these points?"}}</div>
+      {{range $i, $p := .Points}}<label class="wr-pt"><input type="checkbox" value="{{$i}}" {{if $it.IsChecked $i}}checked{{end}}> <span>{{$p}}</span></label>{{end}}
+      <div class="wr-mark">
+        <label class="small">{{t "Your marks"}} <input class="inp wr-marks mono" type="number" min="0" max="{{.Marks}}" step="0.5" value="{{with .SelfMarks}}{{marks .}}{{end}}" {{if .SelfMarks}}data-edited="1"{{end}}></label>
+        <span class="tiny muted">/ {{marks .Marks}} · <span class="sug"></span></span>
+        <span class="tiny st2"></span>
+      </div>
+    </div>
+  </div>
+  {{end}}
+</article>
+{{end}}
+
+{{if $a.Running}}
+<div class="actions wr-actions">
+  <form method="post" action="/written/a/{{$a.ID}}/abandon" data-confirm="{{t "Discard this written test? Your answers will be lost."}}"><button class="btn ghost">{{icon "trash"}}{{t "Discard"}}</button></form>
+  <span class="grow"></span>
+  <form method="post" action="/written/a/{{$a.ID}}/submit" id="wr-submit" {{if not $a.Practice}}data-ask="{{t "Submit now? You can't change your answers after this."}}"{{end}}>
+    <button class="btn primary lg">{{icon "check"}}{{if $a.Practice}}{{t "Finish"}}{{else}}{{t "Submit answers"}}{{end}}</button>
+  </form>
+</div>
+{{else}}
+<div class="actions wr-actions"><span class="grow"></span><a class="btn primary" href="/written">{{icon "retry"}}{{t "Write another"}}</a></div>
+{{end}}
+</div>
+{{end}}

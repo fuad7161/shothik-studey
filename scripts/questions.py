@@ -33,10 +33,15 @@ def sources():
     return sorted(p.stem for p in SRC.glob("*.py") if not p.name.startswith("_"))
 
 
+def log_row(name, line):
+    """Is this SOURCES.md line the row of source <name>? (its CSV cell names <name>.csv or <name>_written.csv)"""
+    return f"`{name}.csv`" in line or f"`{name}_written.csv`" in line
+
+
 def log_status(name):
     """'imported 2026-12-15', 'extracted', or '' when the source has no row in SOURCES.md."""
     for line in LOG.read_text(encoding="utf-8").splitlines():
-        if f"`{name}.csv`" in line:
+        if log_row(name, line):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             return cells[-2]
     return ""
@@ -50,7 +55,7 @@ def mark_imported(name):
     today = datetime.date.today().isoformat()
     out = []
     for line in LOG.read_text(encoding="utf-8").splitlines():
-        if f"`{name}.csv`" in line:
+        if log_row(name, line):
             cells = line.strip().strip("|").split("|")
             cells[-2] = f" imported {today} "
             line = "|" + "|".join(cells) + "|"
@@ -58,39 +63,71 @@ def mark_imported(name):
     LOG.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+WRITTEN_HEADER = ["subject", "topic", "lang", "source", "year", "kind", "marks", "word_limit",
+                  "question", "answer", "points", "note"]
+WRITTEN_KINDS = {"focus", "essay", "broad", "short", "translation", "letter", "math", "code", "other"}
+
+
 def build(name):
-    """Write pending/<name>.csv from scripts/sources/<name>.py. Returns a list of problems."""
+    """Write pending/<name>.csv (MCQ ROWS) and/or pending/<name>_written.csv (WRITTEN)
+    from scripts/sources/<name>.py. Returns a list of problems."""
     spec = importlib.util.spec_from_file_location(name, SRC / f"{name}.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     topics = {(r["subject"], r["topic"])
               for r in csv.DictReader(open(ROOT / "content/topics.csv", encoding="utf-8"))}
-    bad, seen = [], set()
     PENDING.mkdir(parents=True, exist_ok=True)
-    out = PENDING / f"{name}.csv"
-    with open(out, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(HEADER)
-        for i, row in enumerate(m.ROWS, 1):
-            subj, topic, lang, q, a, b, c, d, ans, diff, note, expl = row
-            if (subj, topic) not in topics: bad.append(f"#{i}: unknown topic {subj} / {topic}")
-            if ans not in ("A", "B", "C", "D"): bad.append(f"#{i}: answer {ans!r}")
-            if len({a, b, c, d}) < 4: bad.append(f"#{i}: two options are the same")
-            # same rule as the importer: a generic stem ("Which sentence is correct?") may repeat
-            # with different options; the same stem with the same options is a repeat
-            key = (q, tuple(sorted((a, b, c, d))))
-            if key in seen: bad.append(f"#{i}: question repeated in this file")
-            if not expl.strip(): bad.append(f"#{i}: no explanation")
-            seen.add(key)
-            w.writerow([subj, topic, lang, m.SOURCE, m.YEAR, q, a, b, c, d, ans, diff, note, expl])
-    skipped = len(getattr(m, "SKIPPED", {}))
-    flagged = sum(1 for r in m.ROWS if r[10])
-    print(f"  built   {out.relative_to(ROOT)}: {len(m.ROWS)} questions, {flagged} with notes"
-          + (f", {skipped} skipped (cancelled)" if skipped else ""))
+    rows, written = getattr(m, "ROWS", []), getattr(m, "WRITTEN", [])
+    if not rows and not written:
+        print(f"  ✗       {name}: neither ROWS (MCQ) nor WRITTEN in the file")
+        return ["empty"]
+    bad = []
+    if rows:
+        seen = set()
+        out = PENDING / f"{name}.csv"
+        with open(out, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(HEADER)
+            for i, row in enumerate(rows, 1):
+                subj, topic, lang, q, a, b, c, d, ans, diff, note, expl = row
+                if (subj, topic) not in topics: bad.append(f"#{i}: unknown topic {subj} / {topic}")
+                if ans not in ("A", "B", "C", "D"): bad.append(f"#{i}: answer {ans!r}")
+                if len({a, b, c, d}) < 4: bad.append(f"#{i}: two options are the same")
+                # same rule as the importer: a generic stem ("Which sentence is correct?") may repeat
+                # with different options; the same stem with the same options is a repeat
+                key = (q, tuple(sorted((a, b, c, d))))
+                if key in seen: bad.append(f"#{i}: question repeated in this file")
+                if not expl.strip(): bad.append(f"#{i}: no explanation")
+                seen.add(key)
+                w.writerow([subj, topic, lang, m.SOURCE, m.YEAR, q, a, b, c, d, ans, diff, note, expl])
+        skipped = len(getattr(m, "SKIPPED", {}))
+        flagged = sum(1 for r in rows if r[10])
+        print(f"  built   {out.relative_to(ROOT)}: {len(rows)} questions, {flagged} with notes"
+              + (f", {skipped} skipped (cancelled)" if skipped else ""))
+        if bad:
+            out.unlink()
+    if written:
+        wbad, seen = [], set()
+        out = PENDING / f"{name}_written.csv"
+        with open(out, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(WRITTEN_HEADER)
+            for i, row in enumerate(written, 1):
+                subj, topic, lang, kind, marks, words, q, answer, points, note = row
+                if (subj, topic) not in topics: wbad.append(f"written #{i}: unknown topic {subj} / {topic}")
+                if kind not in WRITTEN_KINDS: wbad.append(f"written #{i}: kind {kind!r}")
+                if not (isinstance(marks, (int, float)) and 0 < marks <= 200): wbad.append(f"written #{i}: marks {marks!r}")
+                if not answer.strip(): wbad.append(f"written #{i}: no model answer")
+                if not points or any(("|" in p or not p.strip()) for p in points): wbad.append(f"written #{i}: key points missing or contain '|'")
+                if q in seen: wbad.append(f"written #{i}: question repeated in this file")
+                seen.add(q)
+                w.writerow([subj, topic, lang, m.SOURCE, m.YEAR, kind, marks, words or "", q, answer, " | ".join(points), note])
+        print(f"  built   {out.relative_to(ROOT)}: {len(written)} written questions, {sum(1 for r in written if r[9])} with notes")
+        if wbad:
+            out.unlink()
+        bad += wbad
     for p in bad:
         print("     ✗", p)
-    if bad:
-        out.unlink()
     return bad
 
 
@@ -208,13 +245,23 @@ def web(*args):
 
 
 SUMMARY = re.compile(r"(\d+) new, (\d+) linked.*?(\d+) duplicates skipped, (\d+) errors")
+WSUMMARY = re.compile(r"(\d+) new, (\d+) updated, (\d+) errors")
+
+
+def is_written(f):
+    return f.stem.endswith("_written")
+
+
+def source_name(f):
+    """SOURCES.md name of a pending CSV (x_written.csv belongs to source x)."""
+    return f.stem[:-len("_written")] if is_written(f) else f.stem
 
 
 def cmd_import(names):
     if not os.environ.get("DATABASE_URL"):
         print("✗ DATABASE_URL is not set: run this through make (it loads .env)")
         return 1
-    files = [PENDING / f"{n}.csv" for n in names] if names else sorted(PENDING.glob("*.csv"))
+    files = [PENDING / f"{n}{x}.csv" for n in names for x in ("", "_written")] if names else sorted(PENDING.glob("*.csv"))
     files = [f for f in files if f.exists()]
     if not files:
         print("Nothing waiting in content/questions/pending/. Run: make questions")
@@ -226,6 +273,21 @@ def cmd_import(names):
     print("Checking …")
     for f in files:
         t0 = time.monotonic()
+        if is_written(f):
+            r = web("import-written", "-dry-run", str(f))
+            m = WSUMMARY.search(r.stdout)
+            if not m:
+                print(f"  ✗ {f.name}: check failed\n{r.stdout}{r.stderr}")
+                return 1
+            new, upd, err = map(int, m.groups())
+            notes = r.stdout.count("  note  ")
+            print(f"  {f.stem:28} {new} new written, {upd} updated, {err} errors, {notes} to review  ({time.monotonic() - t0:.0f}s)")
+            if err:
+                print("\n".join(l for l in r.stdout.splitlines() if "ERROR" in l))
+                print(f"✗ fix {source_name(f)} first (edit scripts/sources/{source_name(f)}.py, then make questions)")
+                return 1
+            plan.append(f)
+            continue
         r = web("import", "-dry-run", str(f))
         m = SUMMARY.search(r.stdout)
         if r.returncode != 0 or not m:
@@ -259,14 +321,15 @@ def cmd_import(names):
     print("\nImporting …")
     for f in plan:
         t0 = time.monotonic()
-        r = web("import", str(f))
-        m = SUMMARY.search(r.stdout)
+        r = web("import-written" if is_written(f) else "import", str(f))
+        m = (WSUMMARY if is_written(f) else SUMMARY).search(r.stdout)
         if r.returncode != 0 or not m:
             print(f"  ✗ {f.name}: import failed; it stays in pending/\n{r.stdout}{r.stderr}")
             return 1
         shutil.move(str(f), IMPORTED / f.name)
-        mark_imported(f.stem)
-        print(f"  ✓ {f.stem}: {m.group(1)} new, {m.group(2)} asked again → moved to imported/, SOURCES.md updated ({time.monotonic() - t0:.0f}s)")
+        mark_imported(source_name(f))
+        again = "updated" if is_written(f) else "asked again"
+        print(f"  ✓ {f.stem}: {m.group(1)} new, {m.group(2)} {again} → moved to imported/, SOURCES.md updated ({time.monotonic() - t0:.0f}s)")
     print("\nDone. Questions with notes are in the admin review queue: /admin")
     return 0
 

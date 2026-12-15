@@ -22,15 +22,17 @@ import (
 	"shothik/internal/i18n"
 	"shothik/internal/platform/view"
 	"shothik/internal/prep"
+	"shothik/internal/written"
 )
 
 type Handler struct {
-	DB    *pgxpool.Pool
-	Auth  *auth.Service
-	Exams *exam.Service
-	Prep  *prep.Store
-	Log   *slog.Logger
-	View  *view.Renderer // templates root holds app/*.html
+	DB      *pgxpool.Pool
+	Auth    *auth.Service
+	Exams   *exam.Service
+	Prep    *prep.Store
+	Written *written.Service
+	Log     *slog.Logger
+	View    *view.Renderer // templates root holds app/*.html
 }
 
 func (h *Handler) Mount(mux *http.ServeMux) {
@@ -60,6 +62,12 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("GET /global", h.student(h.globalList))
 	mux.Handle("GET /exams/{id}/ranking", h.student(h.ranking))
 	mux.Handle("GET /schedule", h.student(h.schedule))
+	mux.Handle("GET /written", h.student(h.writtenHub))
+	mux.Handle("POST /written/start", h.student(h.writtenStart))
+	mux.Handle("GET /written/a/{id}", h.student(h.writtenShow))
+	mux.Handle("POST /written/a/{id}/save", h.student(h.writtenAPI))
+	mux.Handle("POST /written/a/{id}/submit", h.student(h.writtenSubmit))
+	mux.Handle("POST /written/a/{id}/abandon", h.student(h.writtenAbandon))
 }
 
 // student requires any logged-in user.

@@ -1,0 +1,47 @@
+{{define "content"}}{{$d := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Written exams</div>
+    <h1>Written <span class="hl-mark">questions</span>.</h1>
+    <p>Descriptive questions with a model answer and key points for self-marking. They come in with <code>make import-written FILE=…</code> (format: <code>content/WRITTEN_FORMAT.md</code>), or from a <code>WRITTEN</code> list in <code>scripts/sources/&lt;name&gt;.py</code> via <code>make questions</code> + <code>make import-questions</code>. Rows with a note wait here in review.</p>
+  </div>
+</header>
+
+<nav class="row wrap-r rise" style="gap:8px;margin-bottom:14px;--i:1">
+  <a class="chip {{if eq $d.Status ""}}omr{{end}}" href="/admin/written">All live <b class="mono">{{add (index $d.Counts "published") (index $d.Counts "review")}}</b></a>
+  <a class="chip {{if eq $d.Status "published"}}omr{{end}}" href="/admin/written?status=published">Published <b class="mono">{{index $d.Counts "published"}}</b></a>
+  <a class="chip {{if eq $d.Status "review"}}omr{{end}}" href="/admin/written?status=review">In review <b class="mono">{{index $d.Counts "review"}}</b></a>
+  <a class="chip {{if eq $d.Status "retired"}}omr{{end}}" href="/admin/written?status=retired">Retired <b class="mono">{{index $d.Counts "retired"}}</b></a>
+  <form class="row" style="gap:6px;margin-left:auto" method="get"><input type="hidden" name="status" value="{{$d.Status}}"><input class="inp sm" name="q" value="{{$d.Q}}" placeholder="Search question or exam"><button class="btn sm">{{icon "search"}}</button></form>
+</nav>
+
+<section class="card rise" style="--i:2">
+  {{if $d.List}}
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>#</th><th>Question</th><th>Type</th><th class="num">Marks</th><th>Source</th><th class="num">Points</th><th class="num">Used</th><th>Status</th></tr></thead>
+    <tbody>
+    {{range $d.List}}
+    <tr>
+      <td class="id">#{{.ID}}</td>
+      <td><div class="stem">{{trunc .Prompt 140}}</div><div class="meta">{{.Subject}} · {{.Topic}}</div>{{with .Note}}<div class="tiny" style="color:var(--omr)">note: {{.}}</div>{{end}}</td>
+      <td class="small">{{.KindLabel}}</td>
+      <td class="num">{{marks .Marks}}</td>
+      <td class="small">{{or .Source "practice"}}</td>
+      <td class="num">{{.Points}}</td>
+      <td class="num">{{.Answered}}</td>
+      <td>{{if $.User.IsStaff}}
+        <form method="post" action="/admin/written/{{.ID}}" class="row" style="gap:4px">
+          <input type="hidden" name="back" value="{{$.Path}}?status={{$d.Status}}&q={{$d.Q}}">
+          <select class="inp sm" name="status" onchange="this.form.submit()" aria-label="Status of #{{.ID}}">
+            <option value="published" {{if eq .Status "published"}}selected{{end}}>published</option>
+            <option value="review" {{if eq .Status "review"}}selected{{end}}>review</option>
+            <option value="retired" {{if eq .Status "retired"}}selected{{end}}>retired</option>
+          </select>
+        </form>{{else}}<span class="chip tiny">{{.Status}}</span>{{end}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  {{else}}<p class="muted small">No written questions here yet.</p>{{end}}
+</section>
+{{end}}

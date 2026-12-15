@@ -15,6 +15,7 @@
   <a href="#papers">{{icon "file"}}{{t "Past papers"}}{{with $d.Papers}}<span class="tcount">{{len .}}</span>{{end}}</a>
   <a href="#guide">{{icon "book"}}{{t "Guide"}}</a>
   <a href="#dates">{{icon "clock"}}{{t "Dates"}}{{with $d.Events}}<span class="tcount">{{len .}}</span>{{end}}</a>
+  <a href="/written?exam={{$e.Key}}">{{icon "pen"}}{{t "Written"}} ↗</a>
   <a href="/syllabus/{{$e.Key}}">{{icon "layers"}}{{t "Syllabus"}} ↗</a>
 </nav>
 

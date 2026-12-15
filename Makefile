@@ -1,4 +1,4 @@
-.PHONY: run build test vet fmt migrate admin import import-check export questions questions-status import-questions check-pdfs docker-build docker-run backup restore recover check-env
+.PHONY: run build test vet fmt migrate admin import import-check export questions questions-status import-questions check-pdfs import-written docker-build docker-run backup restore recover check-env
 
 # Every command that touches the database loads .env first (copy .env.example).
 # DATABASE_URL there is your Supabase database: the same one the live site uses.
@@ -39,6 +39,10 @@ import: check-env
 # make import-check FILE=content/bcs_44th.csv  only validate, save nothing
 import-check: check-env
 	$(ENV) go run ./cmd/web import -dry-run "$(FILE)"
+
+# make import-written FILE=content/written.csv   written-exam questions (content/WRITTEN_FORMAT.md)
+import-written: check-env
+	$(ENV) go run ./cmd/web import-written "$(FILE)"
 
 # make export [FILE=questions.csv]   all questions from the database in .env, in the import format
 export: check-env
