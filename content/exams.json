@@ -5,7 +5,8 @@
     {"key": "bank", "name": "Bank jobs", "name_bn": "ব্যাংকের চাকরি"},
     {"key": "teaching", "name": "Teaching", "name_bn": "শিক্ষকতা"},
     {"key": "security", "name": "Police & uniformed services", "name_bn": "পুলিশ ও ইউনিফর্মড সার্ভিস"},
-    {"key": "govt", "name": "Ministries, departments & state bodies", "name_bn": "মন্ত্রণালয়, অধিদপ্তর ও রাষ্ট্রীয় প্রতিষ্ঠান"}
+    {"key": "govt", "name": "Ministries, departments & state bodies", "name_bn": "মন্ত্রণালয়, অধিদপ্তর ও রাষ্ট্রীয় প্রতিষ্ঠান"},
+    {"key": "tech", "name": "ICT & tech jobs", "name_bn": "আইসিটি ও প্রযুক্তি পদ"}
   ],
   "exams": [
     {
@@ -265,6 +266,97 @@
         {"name": "Math", "name_bn": "গণিত", "marks": 25, "include": ["Math", "Mental Ability"]},
         {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "marks": 20, "include": ["GK", "Science", "Geography"]},
         {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 10, "include": ["ICT"]}
+      ]
+    },
+    {
+      "key": "bankit",
+      "category": "tech",
+      "short": "Bank AP",
+      "short_bn": "ব্যাংক এপি",
+      "name": "Bank Assistant Programmer",
+      "name_bn": "ব্যাংক সহকারী প্রোগ্রামার",
+      "about": "Assistant Programmer (and similar IT posts) in state-owned and specialised banks, mostly through the Bankers' Selection Committee at Bangladesh Bank. Three quarters of the MCQ is computer science.",
+      "about_bn": "রাষ্ট্রায়ত্ত ও বিশেষায়িত ব্যাংকের সহকারী প্রোগ্রামার (ও সমমানের আইটি পদ), সাধারণত বাংলাদেশ ব্যাংকের ব্যাংকার্স সিলেকশন কমিটির মাধ্যমে। এমসিকিউর চার ভাগের তিন ভাগই কম্পিউটার বিজ্ঞান।",
+      "total": 100,
+      "questions": 100,
+      "minutes": 60,
+      "negative": 0.25,
+      "tag": "typical",
+      "status": "The most common Bankers' Selection Committee pattern (2026 circulars); a written test of about 200 marks follows. Check the circular.",
+      "status_bn": "ব্যাংকার্স সিলেকশন কমিটির সবচেয়ে প্রচলিত কাঠামো (২০২৬ সালের বিজ্ঞপ্তি); এরপর প্রায় ২০০ নম্বরের লিখিত পরীক্ষা। বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Computer Science & Engineering", "name_bn": "কম্পিউটার বিজ্ঞান ও প্রকৌশল", "include": ["CSE", "ICT"], "marks": 75},
+        {"name": "Mathematics", "name_bn": "গণিত", "include": ["Math", "Mental Ability"], "marks": 15},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "include": ["GK", "Science", "Geography"], "marks": 10}
+      ]
+    },
+    {
+      "key": "bankso",
+      "category": "tech",
+      "short": "Bank IT Officer",
+      "short_bn": "ব্যাংক আইটি অফিসার",
+      "name": "Bank Senior Officer / Officer (IT)",
+      "name_bn": "ব্যাংক সিনিয়র অফিসার / অফিসার (আইটি)",
+      "about": "Senior Officer (IT) and Officer (IT) in state-owned banks through combined Bankers' Selection Committee exams. More general subjects than the Assistant Programmer exam.",
+      "about_bn": "ব্যাংকার্স সিলেকশন কমিটির সমন্বিত পরীক্ষার মাধ্যমে রাষ্ট্রায়ত্ত ব্যাংকের সিনিয়র অফিসার (আইটি) ও অফিসার (আইটি)। সহকারী প্রোগ্রামার পরীক্ষার চেয়ে সাধারণ বিষয় বেশি।",
+      "total": 100,
+      "questions": 100,
+      "minutes": 60,
+      "negative": 0.25,
+      "tag": "typical",
+      "status": "Split from recent combined-bank Senior Officer (IT) circulars. It changes from circular to circular: check the circular.",
+      "status_bn": "সাম্প্রতিক সমন্বিত ব্যাংক সিনিয়র অফিসার (আইটি) বিজ্ঞপ্তির নম্বর বণ্টন। বিজ্ঞপ্তিভেদে বদলায়: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Computer Science & Engineering", "name_bn": "কম্পিউটার বিজ্ঞান ও প্রকৌশল", "include": ["CSE", "ICT"], "marks": 60},
+        {"name": "Bangla", "name_bn": "বাংলা", "include": ["Bangla"], "marks": 10},
+        {"name": "English", "name_bn": "ইংরেজি", "include": ["English"], "marks": 10},
+        {"name": "Mathematics", "name_bn": "গণিত", "include": ["Math", "Mental Ability"], "marks": 10},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "include": ["GK", "Science", "Geography"], "marks": 10}
+      ]
+    },
+    {
+      "key": "govtprog",
+      "category": "tech",
+      "short": "Govt Programmer",
+      "short_bn": "সরকারি প্রোগ্রামার",
+      "name": "Govt Assistant Programmer & ICT Officer",
+      "name_bn": "সরকারি সহকারী প্রোগ্রামার ও আইসিটি অফিসার",
+      "about": "Assistant Programmer, Programmer, ICT Officer and Assistant Maintenance Engineer in ministries, the Department of ICT (DoICT), Bangladesh Computer Council and other government bodies.",
+      "about_bn": "মন্ত্রণালয়, তথ্য ও যোগাযোগ প্রযুক্তি অধিদপ্তর (ডিওআইসিটি), বাংলাদেশ কম্পিউটার কাউন্সিলসহ সরকারি প্রতিষ্ঠানের সহকারী প্রোগ্রামার, প্রোগ্রামার, আইসিটি অফিসার ও সহকারী রক্ষণাবেক্ষণ প্রকৌশলী।",
+      "total": 100,
+      "questions": 100,
+      "minutes": 60,
+      "negative": 0.25,
+      "tag": "typical",
+      "status": "Typical split. Each recruiting body sets its own test, and some go straight to a written or practical test: check the circular. A separate BCS ICT cadre has been proposed but not created yet.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। প্রতিটি প্রতিষ্ঠান নিজস্ব পরীক্ষা নেয়, কেউ কেউ সরাসরি লিখিত বা ব্যবহারিক পরীক্ষা নেয়: বিজ্ঞপ্তি দেখে নিন। আলাদা বিসিএস আইসিটি ক্যাডারের প্রস্তাব আছে, তবে এখনো গঠিত হয়নি।",
+      "sections": [
+        {"name": "Computer Science & Engineering", "name_bn": "কম্পিউটার বিজ্ঞান ও প্রকৌশল", "include": ["CSE", "ICT"], "marks": 60},
+        {"name": "Bangla", "name_bn": "বাংলা", "include": ["Bangla"], "marks": 10},
+        {"name": "English", "name_bn": "ইংরেজি", "include": ["English"], "marks": 10},
+        {"name": "Mathematics", "name_bn": "গণিত", "include": ["Math", "Mental Ability"], "marks": 10},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "include": ["GK", "Science", "Geography"], "marks": 10}
+      ]
+    },
+    {
+      "key": "computerop",
+      "category": "tech",
+      "short": "Computer Operator",
+      "short_bn": "কম্পিউটার অপারেটর",
+      "name": "Computer Operator & Office Typist",
+      "name_bn": "কম্পিউটার অপারেটর ও অফিস সহায়ক কাম মুদ্রাক্ষরিক",
+      "about": "Computer Operator, Data Entry / Control Operator and Office Assistant cum Computer Typist in government offices (SSC/HSC level). A computer typing test follows the written test.",
+      "about_bn": "সরকারি দপ্তরের কম্পিউটার অপারেটর, ডেটা এন্ট্রি / কন্ট্রোল অপারেটর ও অফিস সহায়ক কাম কম্পিউটার মুদ্রাক্ষরিক (এসএসসি/এইচএসসি মান)। লিখিত পরীক্ষার পর কম্পিউটারে টাইপিং পরীক্ষা হয়।",
+      "total": 100,
+      "tag": "typical",
+      "status": "Typical split. Marks and the typing speed required are set in each circular: check the circular.",
+      "status_bn": "সাধারণ নম্বর বণ্টন। নম্বর ও প্রয়োজনীয় টাইপিং গতি প্রতিটি বিজ্ঞপ্তিতে নির্ধারিত থাকে: বিজ্ঞপ্তি দেখে নিন।",
+      "sections": [
+        {"name": "Bangla", "name_bn": "বাংলা", "include": ["Bangla"], "marks": 20},
+        {"name": "English", "name_bn": "ইংরেজি", "include": ["English"], "marks": 20},
+        {"name": "Mathematics", "name_bn": "গণিত", "include": ["Math", "Mental Ability"], "marks": 20},
+        {"name": "General Knowledge", "name_bn": "সাধারণ জ্ঞান", "include": ["GK", "Science", "Geography"], "marks": 20},
+        {"name": "Computer & ICT", "name_bn": "কম্পিউটার ও তথ্যপ্রযুক্তি", "marks": 20, "include": ["ICT", "CSE"]}
       ]
     }
   ]

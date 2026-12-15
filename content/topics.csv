@@ -1,302 +1,320 @@
-subject,group,topic,topic_bn,priority,target,bcs,noncadre,bbad,bank,pvtbank,primary,ntrca,secondary,policesi,uniformed,govt,autonomous,covers,covers_bn
-Bangla,Literature,Charyapada,চর্যাপদ,High,250,H,H,-,-,-,H,H,H,H,M,H,H,"চর্যাপদ: discovery, poets, language, era","চর্যাপদ: আবিষ্কার, কবি, ভাষা, রচনাকাল"
-Bangla,Literature,Middle Age Literature,মধ্যযুগের সাহিত্য,High,350,H,H,-,-,-,-,H,H,H,M,H,H,"শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, অন্ধকার যুগ","শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, অন্ধকার যুগ"
-Bangla,Literature,"Arakan Court, Translation & Puthi Literature","আরাকান রাজসভা, অনুবাদ ও পুথি সাহিত্য",Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,"আরাকান রাজসভা, অনুবাদ সাহিত্য, পুথি, রোমান্টিক প্রণয়োপাখ্যান","আরাকান রাজসভা, অনুবাদ সাহিত্য, পুথি, রোমান্টিক প্রণয়োপাখ্যান"
-Bangla,Literature,Fort William College & Early Prose,ফোর্ট উইলিয়াম কলেজ ও আদি গদ্য,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,"ফোর্ট উইলিয়াম কলেজ, উইলিয়াম কেরি, প্রথম গদ্য","ফোর্ট উইলিয়াম কলেজ, উইলিয়াম কেরি, প্রথম গদ্য"
-Bangla,Literature,Michael Madhusudan Dutt,মাইকেল মধুসূদন দত্ত,High,200,H,H,-,-,-,H,H,H,H,H,H,H,"মেঘনাদবধ কাব্য, সনেট, নাটক, প্রহসন","মেঘনাদবধ কাব্য, সনেট, নাটক, প্রহসন"
-Bangla,Literature,Ishwar Chandra Vidyasagar,ঈশ্বরচন্দ্র বিদ্যাসাগর,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,"গদ্যের জনক, বিরামচিহ্ন, রচনাবলি","গদ্যের জনক, বিরামচিহ্ন, রচনাবলি"
-Bangla,Literature,Bankim Chandra Chattopadhyay,বঙ্কিমচন্দ্র চট্টোপাধ্যায়,High,200,H,H,-,-,-,-,H,H,H,M,H,H,"উপন্যাস, বঙ্গদর্শন, প্রবন্ধ","উপন্যাস, বঙ্গদর্শন, প্রবন্ধ"
-Bangla,Literature,Mir Mosharraf Hossain,মীর মশাররফ হোসেন,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,"বিষাদ-সিন্ধু, জমিদার দর্পণ","বিষাদ-সিন্ধু, জমিদার দর্পণ"
-Bangla,Literature,Rabindranath Tagore,রবীন্দ্রনাথ ঠাকুর,High,450,H,H,M,H,-,H,H,H,H,H,H,H,"কাব্য, উপন্যাস, ছোটগল্প, নাটক, নোবেল, গান","কাব্য, উপন্যাস, ছোটগল্প, নাটক, নোবেল, গান"
-Bangla,Literature,Kazi Nazrul Islam,কাজী নজরুল ইসলাম,High,400,H,H,M,H,-,H,H,H,H,H,H,H,"কাব্য, পত্রিকা, উপাধি, কারাবাস, গান","কাব্য, পত্রিকা, উপাধি, কারাবাস, গান"
-Bangla,Literature,Sarat Chandra Chattopadhyay,শরৎচন্দ্র চট্টোপাধ্যায়,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,উপন্যাস ও চরিত্র,উপন্যাস ও চরিত্র
-Bangla,Literature,Begum Rokeya & Women Writers,বেগম রোকেয়া ও নারী সাহিত্যিক,Medium,120,M,M,-,-,-,M,M,M,M,L,M,M,"সুলতানার স্বপ্ন, অবরোধবাসিনী, সুফিয়া কামাল","সুলতানার স্বপ্ন, অবরোধবাসিনী, সুফিয়া কামাল"
-Bangla,Literature,Thirties Poets & Jibanananda Das,তিরিশের কবি ও জীবনানন্দ দাশ,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,"তিরিশের পঞ্চকবি, রূপসী বাংলা, কল্লোল যুগ","তিরিশের পঞ্চকবি, রূপসী বাংলা, কল্লোল যুগ"
-Bangla,Literature,Jasimuddin & Folk-life Poets,জসীমউদ্‌দীন ও পল্লী-জীবনের কবি,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,"পল্লীকবি, নকশী কাঁথার মাঠ, বন্দে আলী মিয়া","পল্লীকবি, নকশী কাঁথার মাঠ, বন্দে আলী মিয়া"
-Bangla,Literature,Other Pre-1947 Writers,১৯৪৭-পূর্ব অন্যান্য সাহিত্যিক,Medium,300,M,L,-,-,-,-,M,M,-,-,-,-,"প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, তারাশঙ্কর, কায়কোবাদ, সুকান্ত, ফররুখ","প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, তারাশঙ্কর, কায়কোবাদ, সুকান্ত, ফররুখ"
-Bangla,Literature,Bangladesh-era Poets,বাংলাদেশ পর্বের কবি,High,350,H,H,-,-,-,H,H,H,H,M,H,H,"শামসুর রাহমান, আল মাহমুদ, শহীদ কাদরী, নির্মলেন্দু গুণ, হেলাল হাফিজ","শামসুর রাহমান, আল মাহমুদ, শহীদ কাদরী, নির্মলেন্দু গুণ, হেলাল হাফিজ"
-Bangla,Literature,Bangladesh-era Novelists & Story Writers,বাংলাদেশ পর্বের ঔপন্যাসিক ও গল্পকার,High,400,H,H,-,-,-,-,H,H,H,M,H,H,"সৈয়দ ওয়ালীউল্লাহ, শওকত ওসমান, জহির রায়হান, হুমায়ূন আহমেদ, আখতারুজ্জামান ইলিয়াস","সৈয়দ ওয়ালীউল্লাহ, শওকত ওসমান, জহির রায়হান, হুমায়ূন আহমেদ, আখতারুজ্জামান ইলিয়াস"
-Bangla,Literature,Bangladesh-era Dramatists,বাংলাদেশ পর্বের নাট্যকার,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,"মুনীর চৌধুরী, সৈয়দ শামসুল হক, সেলিম আল দীন","মুনীর চৌধুরী, সৈয়দ শামসুল হক, সেলিম আল দীন"
-Bangla,Literature,Language Movement & Liberation War Literature,ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য,High,250,H,H,-,-,-,H,H,H,H,H,H,H,একুশের সংকলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য,একুশের সংকলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য
-Bangla,Literature,"Essays, Autobiography & Travel Writing","প্রবন্ধ, আত্মজীবনী ও ভ্রমণসাহিত্য",Low,100,L,-,-,-,-,-,L,L,-,-,-,-,"প্রবন্ধ, আত্মজীবনী, ভ্রমণকাহিনি","প্রবন্ধ, আত্মজীবনী, ভ্রমণকাহিনি"
-Bangla,Literature,Pen Names & Titles,ছদ্মনাম ও উপাধি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,"ছদ্মনাম, উপাধি","ছদ্মনাম, উপাধি"
-Bangla,Literature,Famous Lines & Quotations,বিখ্যাত পঙ্‌ক্তি ও উক্তি,High,250,H,H,-,-,-,H,H,H,H,M,H,H,বিখ্যাত পঙ্‌ক্তি ও উক্তি: কার রচনা,বিখ্যাত পঙ্‌ক্তি ও উক্তি: কার রচনা
-Bangla,Literature,Periodicals & Magazines,সাময়িকপত্র ও পত্রিকা,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,"সমাচার দর্পণ, সবুজপত্র, কল্লোল, ধূমকেতু, সওগাত","সমাচার দর্পণ, সবুজপত্র, কল্লোল, ধূমকেতু, সওগাত"
-Bangla,Literature,Literary Firsts & Movements,সাহিত্যে প্রথম ও সাহিত্য আন্দোলন,Medium,150,M,M,-,-,-,-,M,M,M,L,M,M,"প্রথম উপন্যাস/নাটক/সনেট, সাহিত্য আন্দোলন","প্রথম উপন্যাস/নাটক/সনেট, সাহিত্য আন্দোলন"
-Bangla,Literature,Folk Literature,লোকসাহিত্য,Medium,120,M,L,-,-,-,-,M,M,-,-,-,-,"মৈমনসিংহ গীতিকা, লোকগীতি, ছড়া, ধাঁধা","মৈমনসিংহ গীতিকা, লোকগীতি, ছড়া, ধাঁধা"
-Bangla,Literature,Literary Characters,সাহিত্যের চরিত্র,Medium,150,M,M,-,-,-,-,M,M,M,L,M,M,বিখ্যাত চরিত্র: কোন রচনার,বিখ্যাত চরিত্র: কোন রচনার
-Bangla,Literature,Literary Forms,সাহিত্যের রূপভেদ,Low,80,L,-,-,-,-,-,L,L,-,-,-,-,"মহাকাব্য, গীতিকবিতা, সনেট, ছোটগল্পের বৈশিষ্ট্য","মহাকাব্য, গীতিকবিতা, সনেট, ছোটগল্পের বৈশিষ্ট্য"
-Bangla,Grammar,Bangla Language & Dialects,বাংলা ভাষা ও উপভাষা,High,200,H,H,-,-,-,H,H,H,H,H,H,H,"ভাষার উৎপত্তি, উপভাষা, সাধু-চলিত রীতি","ভাষার উৎপত্তি, উপভাষা, সাধু-চলিত রীতি"
-Bangla,Grammar,Phonetics & Letters,ধ্বনি ও বর্ণ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,"ধ্বনি, বর্ণ, উচ্চারণস্থান, ণত্ব-ষত্ব বিধান","ধ্বনি, বর্ণ, উচ্চারণস্থান, ণত্ব-ষত্ব বিধান"
-Bangla,Grammar,Sandhi,সন্ধি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,"স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি, নিপাতনে সিদ্ধ","স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি, নিপাতনে সিদ্ধ"
-Bangla,Grammar,Word Origin,শব্দের উৎস,High,250,H,H,-,-,-,H,H,H,H,H,H,H,"তৎসম, তদ্ভব, অর্ধ-তৎসম, দেশি, বিদেশি শব্দ","তৎসম, তদ্ভব, অর্ধ-তৎসম, দেশি, বিদেশি শব্দ"
-Bangla,Grammar,Samas,সমাস,High,300,H,H,M,H,-,H,H,H,H,H,H,H,সমাস ও ব্যাসবাক্য,সমাস ও ব্যাসবাক্য
-Bangla,Grammar,Prakriti & Pratyay,প্রকৃতি ও প্রত্যয়,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,কৃৎ ও তদ্ধিত প্রত্যয়,কৃৎ ও তদ্ধিত প্রত্যয়
-Bangla,Grammar,Upasarga,উপসর্গ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,"বাংলা, তৎসম ও বিদেশি উপসর্গ","বাংলা, তৎসম ও বিদেশি উপসর্গ"
-Bangla,Grammar,Parts of Speech,পদ প্রকরণ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,"পদ প্রকরণ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া","পদ প্রকরণ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া"
-Bangla,Grammar,Karak & Bibhakti,কারক ও বিভক্তি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,কারক ও বিভক্তি,কারক ও বিভক্তি
-Bangla,Grammar,"Verb, Tense & Mood","ক্রিয়া, কাল ও ভাব",Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,"ক্রিয়ার কাল, ভাব, ধাতু","ক্রিয়ার কাল, ভাব, ধাতু"
-Bangla,Grammar,Gender & Number,লিঙ্গ ও বচন,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,"লিঙ্গ, বচন","লিঙ্গ, বচন"
-Bangla,Grammar,Spelling,বানান,High,300,H,H,M,H,-,H,H,H,H,H,H,H,"শুদ্ধ বানান, প্রমিত বানানের নিয়ম","শুদ্ধ বানান, প্রমিত বানানের নিয়ম"
-Bangla,Grammar,Correct Sentence,শুদ্ধ বাক্য,High,250,H,H,M,H,-,H,H,H,H,H,H,H,"শুদ্ধ বাক্য, অপপ্রয়োগ, বাহুল্য দোষ","শুদ্ধ বাক্য, অপপ্রয়োগ, বাহুল্য দোষ"
-Bangla,Grammar,Synonyms,সমার্থক শব্দ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,সমার্থক শব্দ,সমার্থক শব্দ
-Bangla,Grammar,Antonyms,বিপরীতার্থক শব্দ,High,200,H,H,M,H,-,H,H,H,H,H,H,H,বিপরীতার্থক শব্দ,বিপরীতার্থক শব্দ
-Bangla,Grammar,One-word Substitution,এক কথায় প্রকাশ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,এক কথায় প্রকাশ,এক কথায় প্রকাশ
-Bangla,Grammar,Idioms,বাগধারা,High,300,H,H,M,H,-,H,H,H,H,H,H,H,বাগধারা,বাগধারা
-Bangla,Grammar,Proverbs,প্রবাদ-প্রবচন,Medium,100,L,M,-,-,-,M,M,M,M,M,M,M,প্রবাদ-প্রবচন,প্রবাদ-প্রবচন
-Bangla,Grammar,Sentence Types & Transformation,বাক্যের প্রকারভেদ ও রূপান্তর,Medium,150,M,L,-,-,-,M,M,M,-,-,-,-,"সরল, জটিল, যৌগিক বাক্য, বাচ্য","সরল, জটিল, যৌগিক বাক্য, বাচ্য"
-Bangla,Grammar,Punctuation,যতিচিহ্ন,Medium,100,M,M,-,-,-,M,M,M,M,M,M,M,যতিচিহ্ন ও বিরামকাল,যতিচিহ্ন ও বিরামকাল
-Bangla,Grammar,Similar-sounding Words,সমোচ্চারিত শব্দ,Medium,100,M,M,-,-,-,-,M,M,M,M,M,M,সমোচ্চারিত ভিন্নার্থক শব্দ,সমোচ্চারিত ভিন্নার্থক শব্দ
-Bangla,Grammar,Terminology,পারিভাষিক শব্দ,Medium,150,M,M,L,M,-,-,M,M,M,M,M,M,পারিভাষিক শব্দ (English → বাংলা),পারিভাষিক শব্দ (ইংরেজি → বাংলা)
-Bangla,Grammar,Prosody & Figures of Speech,ছন্দ ও অলংকার,Low,100,L,-,-,-,-,-,L,L,-,-,-,-,"ছন্দ, অলংকার","ছন্দ, অলংকার"
-Bangla,Grammar,Word Doubling & Onomatopoeia,দ্বিরুক্ত ও ধ্বন্যাত্মক শব্দ,Low,80,L,-,-,-,-,-,L,L,-,-,-,-,"দ্বিরুক্ত শব্দ, ধ্বন্যাত্মক শব্দ","দ্বিরুক্ত শব্দ, ধ্বন্যাত্মক শব্দ"
-English,Grammar,Noun & Number,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,"Kinds of noun, plural forms, collective nouns",
-English,Grammar,Pronoun,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,"Case, reflexive, relative pronouns",
-English,Grammar,Adjective & Degree,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,"Degrees of comparison, order of adjectives",
-English,Grammar,Adverb,,Medium,150,M,M,M,M,M,-,M,M,M,M,M,M,Kinds and position of adverbs,
-English,Grammar,Article,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,"a, an, the, omission",
-English,Grammar,Preposition,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,Appropriate prepositions,
-English,Grammar,Conjunction,,Medium,150,M,M,M,M,M,-,M,M,M,M,M,M,Coordinating and correlative conjunctions,
-English,Grammar,"Verb Forms: Gerund, Participle & Infinitive",,High,350,H,H,H,H,H,-,H,H,H,H,H,H,"Non-finite verbs, causative verbs",
-English,Grammar,Tense & Right Form of Verbs,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,"All tenses, sequence of tense",
-English,Grammar,Modals,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,"can, may, must, should, used to",
-English,Grammar,Subject-Verb Agreement,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,,
-English,Grammar,Voice,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,Active and passive,
-English,Grammar,Narration,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,Direct and indirect speech,
-English,Grammar,Conditional Sentences,,High,200,H,H,H,H,H,-,H,H,H,H,H,H,"If-clauses, wish, as if, it is time",
-English,Grammar,Sentence Types & Transformation,,Medium,200,M,L,M,M,M,-,M,M,-,-,-,-,"Simple, complex, compound",
-English,Grammar,Question Tag,,Medium,100,-,M,-,-,-,M,M,M,M,M,M,M,,
-English,Grammar,Parts of Speech Identification,,High,200,H,H,H,H,H,H,H,H,H,H,H,H,Same word as different parts of speech,
-English,Grammar,Sentence Correction,,High,400,H,H,H,H,H,-,H,H,H,H,H,H,"Error detection, correct sentence",
-English,Grammar,Phrasal & Group Verbs,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,"look after, put off, give in…",
-English,Grammar,Punctuation & Capitalization,,Low,80,-,-,-,-,-,L,L,L,-,-,-,-,,
-English,Vocabulary,Synonym,,High,500,H,H,H,H,H,H,H,H,H,H,H,H,,
-English,Vocabulary,Antonym,,High,400,H,H,H,H,H,H,H,H,H,H,H,H,,
-English,Vocabulary,Idioms & Phrases,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,,
-English,Vocabulary,One-word Substitution,,High,350,H,H,H,H,H,-,H,H,H,H,H,H,,
-English,Vocabulary,Spelling,,High,300,H,H,H,H,H,H,H,H,H,H,H,H,Correctly or wrongly spelt words,
-English,Vocabulary,Sentence Completion,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,Fill in the blank with the right word,
-English,Vocabulary,Word Analogy,,Medium,150,-,M,M,M,M,-,-,-,M,M,M,M,,
-English,Vocabulary,Foreign Words & Phrases,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,"Latin and French phrases: bona fide, de facto…",
-English,Vocabulary,Confusing Words,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,"Homonyms, homophones, affect/effect",
-English,Vocabulary,Proverbs,,Medium,100,L,M,-,-,-,M,M,M,M,M,M,M,,
-English,Vocabulary,Translation,,Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,Bangla → English and English → Bangla,
-English,Vocabulary,Reading Comprehension,,Medium,200,-,M,H,H,H,-,-,-,M,M,M,M,Short passage with questions,
-English,Literature,English Literature: Ages & Periods,,High,300,H,M,-,-,-,-,H,H,-,-,-,-,Names and dates of literary ages and movements,
-English,Literature,Old & Middle English Period,,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,"Beowulf, Chaucer",
-English,Literature,Elizabethan Age & Shakespeare,,High,400,H,H,-,-,-,-,H,H,M,-,H,H,"Shakespeare's plays and sonnets, Marlowe, Spenser",
-English,Literature,Puritan & Restoration Age,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,"Milton, Dryden, Bunyan",
-English,Literature,18th Century Literature,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,"Pope, Swift, Johnson, Defoe, rise of the novel",
-English,Literature,Romantic Age,,High,400,H,M,-,-,-,-,H,H,-,-,-,-,"Wordsworth, Coleridge, Byron, Shelley, Keats",
-English,Literature,Victorian Age,,High,350,H,M,-,-,-,-,H,H,-,-,-,-,"Tennyson, Browning, Dickens, Hardy, the Brontës",
-English,Literature,Modern & Postmodern Literature,,High,300,H,M,-,-,-,-,H,H,-,-,-,-,"Eliot, Yeats, Joyce, Woolf, Shaw, Beckett",
-English,Literature,American Literature,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,"Whitman, Hemingway, Frost, Faulkner",
-English,Literature,World Literature in English,,Low,150,L,-,-,-,-,-,L,L,-,-,-,-,"Greek classics, Irish, Indian and Commonwealth writers",
-English,Literature,Literary Terms & Devices,,High,250,H,M,-,-,-,-,H,H,-,-,-,-,"Sonnet, elegy, satire, metaphor, irony",
-English,Literature,Famous Lines & Quotations,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,Who wrote this line,
-GK,Bangladesh Affairs,Ancient Bengal,প্রাচীন বাংলা,High,350,H,H,-,-,-,H,H,H,H,H,H,H,"জনপদ, মৌর্য, গুপ্ত, শশাঙ্ক, পাল, সেন","জনপদ, মৌর্য, গুপ্ত, শশাঙ্ক, পাল, সেন"
-GK,Bangladesh Affairs,Sultanate & Mughal Bengal,সুলতানি ও মুঘল আমলের বাংলা,High,350,H,H,-,-,-,-,H,H,H,H,H,H,"Ilyas Shahi, Hussain Shahi, Subah Bangla","ইলিয়াস শাহি, হোসেন শাহি, সুবাহ বাংলা"
-GK,Bangladesh Affairs,Baro Bhuiyan & Nawabi Period,বারো ভূঁইয়া ও নবাবি আমল,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,"Isa Khan, Murshid Quli Khan, Siraj-ud-Daulah","ঈসা খাঁ, মুর্শিদকুলী খান, সিরাজউদ্দৌলা"
-GK,Bangladesh Affairs,British Rule in Bengal,বাংলায় ব্রিটিশ শাসন,High,300,H,H,-,-,-,H,H,H,H,H,H,H,"Plassey, Buxar, Permanent Settlement, Governors-General","পলাশী, বক্সার, চিরস্থায়ী বন্দোবস্ত, গভর্নর জেনারেল"
-GK,Bangladesh Affairs,Reform & Anti-British Movements,সংস্কার ও ব্রিটিশবিরোধী আন্দোলন,High,300,H,H,-,-,-,-,H,H,H,H,H,H,"Fakir-Sannyasi, Titumir, Faraizi, Sepoy Mutiny, 1905 partition, Khilafat","ফকির-সন্ন্যাসী, তিতুমীর, ফরায়েজি, সিপাহি বিদ্রোহ, বঙ্গভঙ্গ ১৯০৫, খিলাফত"
-GK,Bangladesh Affairs,Lahore Resolution & Partition of 1947,লাহোর প্রস্তাব ও ১৯৪৭-এর দেশভাগ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,,
-GK,Bangladesh Affairs,Language Movement 1952,ভাষা আন্দোলন ১৯৫২,High,300,H,H,H,H,L,H,H,H,H,H,H,H,,
-GK,Bangladesh Affairs,Pakistan-era Politics (1947–1970),পাকিস্তান আমলের রাজনীতি (১৯৪৭–১৯৭০),High,400,H,H,H,H,L,H,H,H,H,H,H,H,"1954 election, 6 points, Agartala case, 1969 uprising, 1970 election","১৯৫৪-এর নির্বাচন, ছয় দফা, আগরতলা মামলা, ১৯৬৯-এর গণঅভ্যুত্থান, ১৯৭০-এর নির্বাচন"
-GK,Bangladesh Affairs,Liberation War 1971,মুক্তিযুদ্ধ ১৯৭১,High,700,H,H,H,H,L,H,H,H,H,H,H,H,"Events, sectors, Mujibnagar govt, gallantry awards, surrender","ঘটনাপ্রবাহ, সেক্টর, মুজিবনগর সরকার, বীরত্বসূচক খেতাব, আত্মসমর্পণ"
-GK,Bangladesh Affairs,Political History since 1972,১৯৭২-পরবর্তী রাজনৈতিক ইতিহাস,Medium,300,M,M,-,-,-,-,M,M,M,M,M,M,"Governments, major events, 1990 and 2024 uprisings","সরকারসমূহ, প্রধান ঘটনা, ১৯৯০ ও ২০২৪-এর গণঅভ্যুত্থান"
-GK,Bangladesh Affairs,Constitution: Making & Features,সংবিধান: প্রণয়ন ও বৈশিষ্ট্য,High,250,H,H,H,H,L,H,H,H,H,H,H,H,"Drafting committee, adoption, preamble, state principles","খসড়া কমিটি, গৃহীত হওয়া, প্রস্তাবনা, রাষ্ট্র পরিচালনার মূলনীতি"
-GK,Bangladesh Affairs,Constitution: Articles & Parts,সংবিধান: অনুচ্ছেদ ও ভাগ,High,400,H,H,H,H,L,-,H,H,H,H,H,H,"Fundamental rights, parts, schedules, important articles","মৌলিক অধিকার, ভাগ, তফসিল, গুরুত্বপূর্ণ অনুচ্ছেদ"
-GK,Bangladesh Affairs,Constitutional Amendments,সংবিধান সংশোধনী,High,250,H,H,-,-,-,-,H,H,H,H,H,H,,
-GK,Bangladesh Affairs,Parliament,জাতীয় সংসদ,High,250,H,H,-,-,-,H,H,H,H,H,H,H,"Jatiya Sangsad, Speaker, standing committees, sessions","সংসদ, স্পিকার, স্থায়ী কমিটি, অধিবেশন"
-GK,Bangladesh Affairs,"President, Prime Minister & Executive","রাষ্ট্রপতি, প্রধানমন্ত্রী ও নির্বাহী বিভাগ",Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,"Powers, cabinet, ministries","ক্ষমতা, মন্ত্রিসভা, মন্ত্রণালয়"
-GK,Bangladesh Affairs,Judiciary & Law,বিচার বিভাগ ও আইন,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,"Supreme Court, lower courts, important laws","সুপ্রিম কোর্ট, অধস্তন আদালত, গুরুত্বপূর্ণ আইন"
-GK,Bangladesh Affairs,Constitutional Bodies,সাংবিধানিক প্রতিষ্ঠান,High,200,H,H,H,H,L,-,H,H,H,H,H,H,"Election Commission, PSC, Comptroller & Auditor General, Attorney General, Ombudsman","নির্বাচন কমিশন, পিএসসি, মহাহিসাব-নিরীক্ষক, অ্যাটর্নি জেনারেল, ন্যায়পাল"
-GK,Bangladesh Affairs,Local Government & Administration,স্থানীয় সরকার ও প্রশাসন,High,250,H,H,-,-,-,H,H,H,H,H,H,H,"Divisions, districts, upazilas, union parishad, city corporations","বিভাগ, জেলা, উপজেলা, ইউনিয়ন পরিষদ, সিটি কর্পোরেশন"
-GK,Bangladesh Affairs,Elections in Bangladesh,বাংলাদেশের নির্বাচন,Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,,
-GK,Bangladesh Affairs,Population & Census,জনসংখ্যা ও আদমশুমারি,High,200,H,H,H,H,L,-,H,H,H,H,H,H,"Census results, density, literacy, BBS","জনশুমারির ফল, জনঘনত্ব, সাক্ষরতা, বিবিএস"
-GK,Bangladesh Affairs,"Budget, GDP & Economic Indicators","বাজেট, জিডিপি ও অর্থনৈতিক সূচক",High,300,H,H,H,H,M,-,H,H,H,H,H,H,"Budget, GDP, per-capita income, inflation, Economic Review","বাজেট, জিডিপি, মাথাপিছু আয়, মূল্যস্ফীতি, অর্থনৈতিক সমীক্ষা"
-GK,Bangladesh Affairs,Agriculture & Food,কৃষি ও খাদ্য,High,250,H,H,H,H,L,H,H,H,H,H,H,H,"Crops, research institutes, fisheries, livestock","ফসল, গবেষণা প্রতিষ্ঠান, মৎস্য, প্রাণিসম্পদ"
-GK,Bangladesh Affairs,Industry & Trade,শিল্প ও বাণিজ্য,High,250,H,H,H,H,L,-,H,H,H,H,H,H,"RMG, export and import, EPZs, remittance","তৈরি পোশাক, রপ্তানি ও আমদানি, ইপিজেড, রেমিট্যান্স"
-GK,Bangladesh Affairs,Mineral & Energy Resources,খনিজ ও জ্বালানি সম্পদ,High,250,H,H,H,H,L,-,H,H,H,H,H,H,"Gas fields, coal, power plants, Rooppur","গ্যাসক্ষেত্র, কয়লা, বিদ্যুৎকেন্দ্র, রূপপুর"
-GK,Bangladesh Affairs,Transport & Communication,যোগাযোগ ও পরিবহন,High,250,H,H,H,H,L,H,H,H,H,H,H,H,"Padma Bridge, metro rail, ports, airports, Karnaphuli tunnel","পদ্মা সেতু, মেট্রোরেল, বন্দর, বিমানবন্দর, কর্ণফুলী টানেল"
-GK,Bangladesh Affairs,Development Plans & Mega Projects,উন্নয়ন পরিকল্পনা ও মেগা প্রকল্প,Medium,200,M,L,M,M,L,-,M,M,-,-,-,-,"Five-year plans, Delta Plan 2100, SDG progress","পঞ্চবার্ষিক পরিকল্পনা, ডেল্টা প্ল্যান ২১০০, এসডিজি অগ্রগতি"
-GK,Bangladesh Affairs,Banking & Finance,ব্যাংকিং ও অর্থায়ন,Medium,250,M,L,H,H,H,-,-,-,-,-,-,-,"Bangladesh Bank, banks, stock exchanges, monetary policy, mobile banking","বাংলাদেশ ব্যাংক, ব্যাংকসমূহ, স্টক এক্সচেঞ্জ, মুদ্রানীতি, মোবাইল ব্যাংকিং"
-GK,Bangladesh Affairs,Education & Health,শিক্ষা ও স্বাস্থ্য,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,"Universities, education policy, health indicators","বিশ্ববিদ্যালয়, শিক্ষানীতি, স্বাস্থ্য সূচক"
-GK,Bangladesh Affairs,"Culture, Festivals & Arts","সংস্কৃতি, উৎসব ও শিল্পকলা",Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,"Festivals, music, film, painting, crafts","উৎসব, সংগীত, চলচ্চিত্র, চিত্রকলা, কারুশিল্প"
-GK,Bangladesh Affairs,Archaeological Sites & Heritage,প্রত্নস্থান ও ঐতিহ্য,High,250,H,H,-,-,-,H,H,H,H,H,H,H,"Paharpur, Mahasthangarh, Mainamati, Sixty Dome Mosque, World Heritage","পাহাড়পুর, মহাস্থানগড়, ময়নামতি, ষাট গম্বুজ মসজিদ, বিশ্ব ঐতিহ্য"
-GK,Bangladesh Affairs,Ethnic Communities,ক্ষুদ্র নৃগোষ্ঠী,Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,Small ethnic groups and where they live,ক্ষুদ্র নৃগোষ্ঠী ও তাদের বসবাসের অঞ্চল
-GK,Bangladesh Affairs,National Symbols & Firsts,জাতীয় প্রতীক ও বাংলাদেশে প্রথম,High,250,H,H,H,H,L,H,H,H,H,H,H,H,"National symbols, anthem, first in Bangladesh","জাতীয় প্রতীক, জাতীয় সংগীত, বাংলাদেশে প্রথম"
-GK,Bangladesh Affairs,Notable Persons & National Awards,বিশিষ্ট ব্যক্তি ও জাতীয় পুরস্কার,Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,"Ekushey Padak, Independence Award, famous personalities","একুশে পদক, স্বাধীনতা পুরস্কার, বিখ্যাত ব্যক্তিত্ব"
-GK,Bangladesh Affairs,Sports in Bangladesh,বাংলাদেশের খেলাধুলা,Medium,150,M,M,M,M,L,-,M,M,M,M,M,M,,
-GK,Bangladesh Affairs,Media & Press,গণমাধ্যম ও সংবাদপত্র,Low,100,L,-,-,-,-,-,L,L,-,-,-,-,"Newspapers, BTV, Bangladesh Betar, BSS","সংবাদপত্র, বিটিভি, বাংলাদেশ বেতার, বাসস"
-GK,Bangladesh Affairs,Foreign Relations of Bangladesh,বাংলাদেশের পররাষ্ট্র সম্পর্ক,High,300,H,H,H,H,L,-,H,H,H,H,H,H,"Ganges Treaty, maritime boundary, Rohingya, CHT Accord, enclaves","গঙ্গা চুক্তি, সমুদ্রসীমা, রোহিঙ্গা, পার্বত্য শান্তিচুক্তি, ছিটমহল"
-GK,Bangladesh Affairs,Defence & Security,প্রতিরক্ষা ও নিরাপত্তা,Low,100,L,L,-,-,-,-,-,-,L,L,L,L,"Armed forces, BGB, Coast Guard, UN peacekeeping","সশস্ত্র বাহিনী, বিজিবি, কোস্ট গার্ড, জাতিসংঘ শান্তিরক্ষা"
-GK,Bangladesh Affairs,Organizations & Institutions,সংস্থা ও প্রতিষ্ঠান,Medium,150,M,M,M,M,L,-,M,M,M,M,M,M,"Govt bodies, NGOs, research institutes","সরকারি সংস্থা, এনজিও, গবেষণা প্রতিষ্ঠান"
-GK,Bangladesh Affairs,Bangladesh Current Affairs,বাংলাদেশ সাম্প্রতিক বিষয়াবলি,High,600,H,H,H,H,M,H,H,H,H,H,H,H,Last ~2 years: review and retire older ones,গত ~২ বছর: পুরোনো প্রশ্ন নিয়মিত হালনাগাদ হয়
-GK,International Affairs,Ancient Civilizations,প্রাচীন সভ্যতা,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,"Mesopotamia, Egypt, Indus, Greek, Roman, Chinese","মেসোপটেমিয়া, মিশর, সিন্ধু, গ্রিক, রোমান, চীনা"
-GK,International Affairs,Medieval & Modern World History,মধ্যযুগ ও আধুনিক বিশ্ব ইতিহাস,Medium,250,M,M,-,-,-,-,M,M,M,M,M,M,"Renaissance, French and Russian revolutions, empires","রেনেসাঁ, ফরাসি ও রুশ বিপ্লব, সাম্রাজ্য"
-GK,International Affairs,World War I & II,প্রথম ও দ্বিতীয় বিশ্বযুদ্ধ,High,300,H,H,H,H,L,-,H,H,H,H,H,H,,
-GK,International Affairs,Cold War & After,স্নায়ুযুদ্ধ ও পরবর্তী বিশ্ব,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,"Cold War, Soviet collapse, unipolar world","স্নায়ুযুদ্ধ, সোভিয়েত পতন, এককেন্দ্রিক বিশ্ব"
-GK,International Affairs,Subcontinent History & Independence Movements,উপমহাদেশের ইতিহাস ও স্বাধীনতা আন্দোলন,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,"Indian National Congress, Muslim League, leaders","ভারতীয় জাতীয় কংগ্রেস, মুসলিম লীগ, নেতৃবৃন্দ"
-GK,International Affairs,United Nations: Structure & Charter,জাতিসংঘ: কাঠামো ও সনদ,High,350,H,H,H,H,L,H,H,H,H,H,H,H,"Main organs, Secretary-General, veto, charter","প্রধান অঙ্গসংস্থা, মহাসচিব, ভেটো, সনদ"
-GK,International Affairs,UN Specialized Agencies,জাতিসংঘের বিশেষায়িত সংস্থা,High,300,H,H,H,H,L,-,H,H,H,H,H,H,"UNESCO, WHO, ILO, FAO, UNICEF, UNHCR: HQs and heads","ইউনেস্কো, ডব্লিউএইচও, আইএলও, এফএও, ইউনিসেফ, ইউএনএইচসিআর: সদর দপ্তর ও প্রধান"
-GK,International Affairs,UN Peacekeeping,জাতিসংঘ শান্তিরক্ষা,Medium,150,M,M,-,-,-,-,-,-,M,M,M,M,Missions and Bangladesh's role,মিশনসমূহ ও বাংলাদেশের ভূমিকা
-GK,International Affairs,Regional Organizations,আঞ্চলিক সংস্থা,High,350,H,H,H,H,L,-,H,H,H,H,H,H,"SAARC, ASEAN, BIMSTEC, EU, AU, GCC","সার্ক, আসিয়ান, বিমসটেক, ইইউ, এইউ, জিসিসি"
-GK,International Affairs,Political & Military Alliances,রাজনৈতিক ও সামরিক জোট,High,300,H,H,H,H,L,-,H,H,H,H,H,H,"NATO, OIC, Commonwealth, NAM, G7, G20, BRICS, SCO, QUAD","ন্যাটো, ওআইসি, কমনওয়েলথ, ন্যাম, জি-৭, জি-২০, ব্রিকস, এসসিও, কোয়াড"
-GK,International Affairs,International Financial Institutions,আন্তর্জাতিক আর্থিক প্রতিষ্ঠান,High,250,H,M,H,H,M,-,H,H,-,-,-,-,"IMF, World Bank, ADB, AIIB, WTO, IsDB","আইএমএফ, বিশ্বব্যাংক, এডিবি, এআইআইবি, ডব্লিউটিও, আইডিবি"
-GK,International Affairs,"Countries, Capitals & Currencies","দেশ, রাজধানী ও মুদ্রা",High,400,H,H,H,H,L,H,H,H,H,H,H,H,"Capitals, currencies, parliaments, news agencies","রাজধানী, মুদ্রা, আইনসভা, সংবাদ সংস্থা"
-GK,International Affairs,"Treaties, Agreements & Conferences","চুক্তি, সমঝোতা ও সম্মেলন",High,300,H,H,H,H,L,-,H,H,H,H,H,H,,
-GK,International Affairs,International Conflicts,আন্তর্জাতিক সংঘাত,High,300,H,H,H,H,L,-,H,H,H,H,H,H,"Palestine, Ukraine, Kashmir, Myanmar, Korea","ফিলিস্তিন, ইউক্রেন, কাশ্মীর, মিয়ানমার, কোরিয়া"
-GK,International Affairs,World Leaders,বিশ্বনেতা,Medium,200,M,M,M,M,L,-,M,M,M,M,M,M,Heads of state and government,রাষ্ট্রপ্রধান ও সরকারপ্রধান
-GK,International Affairs,Nobel Prize & International Awards,নোবেল ও আন্তর্জাতিক পুরস্কার,High,250,H,H,H,H,L,H,H,H,H,H,H,H,"Nobel, Oscar, Booker, Magsaysay","নোবেল, অস্কার, বুকার, ম্যাগসাইসাই"
-GK,International Affairs,International Sports,আন্তর্জাতিক খেলাধুলা,Medium,200,M,M,M,M,L,-,M,M,M,M,M,M,"Olympics, football and cricket World Cups","অলিম্পিক, ফুটবল ও ক্রিকেট বিশ্বকাপ"
-GK,International Affairs,"Famous Books, People & Discoveries","বিখ্যাত গ্রন্থ, ব্যক্তি ও আবিষ্কার",Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,,
-GK,International Affairs,World Economy & Trade,বিশ্ব অর্থনীতি ও বাণিজ্য,Medium,150,M,L,H,M,M,-,-,-,-,-,-,-,Trade blocs and global economic indicators,বাণিজ্য জোট ও বৈশ্বিক অর্থনৈতিক সূচক
-GK,International Affairs,International Days & Years,আন্তর্জাতিক দিবস ও বর্ষ,Medium,150,M,M,M,M,L,M,M,M,M,M,M,M,,
-GK,International Affairs,"World Firsts, Largest & Nicknames","বিশ্বে প্রথম, বৃহত্তম ও উপনাম",Medium,200,M,M,M,M,L,M,M,M,M,M,M,M,"Largest, smallest, first, nicknames of places","বৃহত্তম, ক্ষুদ্রতম, প্রথম, স্থানের উপনাম"
-GK,International Affairs,International Current Affairs,আন্তর্জাতিক সাম্প্রতিক বিষয়াবলি,High,500,H,H,H,H,M,H,H,H,H,H,H,H,Last ~2 years: review and retire older ones,গত ~২ বছর: পুরোনো প্রশ্ন নিয়মিত হালনাগাদ হয়
-GK,Economy & Banking,Economics Basics,অর্থনীতির মৌলিক ধারণা,Medium,200,M,M,H,H,H,-,L,L,-,-,M,M,"Demand and supply, inflation, GDP and national income, fiscal and monetary policy concepts","চাহিদা ও যোগান, মুদ্রাস্ফীতি, জিডিপি ও জাতীয় আয়, রাজস্বনীতি ও মুদ্রানীতির ধারণা"
-GK,Economy & Banking,Banking Terms & Concepts,ব্যাংকিং পরিভাষা ও ধারণা,Medium,250,L,L,H,H,H,-,-,-,-,-,L,L,"CRR, SLR, repo, bank rate, L/C, NPL, Basel, deposits and loans, mobile financial services","সিআরআর, এসএলআর, রেপো, ব্যাংক রেট, এলসি, খেলাপি ঋণ, ব্যাসেল, আমানত ও ঋণ, মোবাইল আর্থিক সেবা"
-Math,Arithmetic,Number System & Divisibility,সংখ্যা পদ্ধতি ও বিভাজ্যতা,High,400,H,H,H,H,H,H,H,H,H,H,H,H,"Natural, prime, rational numbers, remainders, digits","স্বাভাবিক, মৌলিক, মূলদ সংখ্যা, ভাগশেষ, অঙ্ক"
-Math,Arithmetic,LCM & HCF,ল.সা.গু ও গ.সা.গু,High,250,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Fractions & Decimals,ভগ্নাংশ ও দশমিক,Medium,200,L,M,H,H,H,H,-,-,M,M,M,M,,
-Math,Arithmetic,Square & Cube Roots,বর্গমূল ও ঘনমূল,Medium,150,L,M,M,M,M,M,-,-,M,M,M,M,Including surds,করণীসহ
-Math,Arithmetic,Simplification,সরলীকরণ,Medium,150,L,M,H,H,H,H,-,-,M,M,M,M,BODMAS,BODMAS নিয়ম
-Math,Arithmetic,Percentage,শতকরা,High,350,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Profit & Loss,লাভ-ক্ষতি,High,350,H,H,H,H,H,H,H,H,H,H,H,H,Including discount,বাট্টাসহ
-Math,Arithmetic,Ratio & Proportion,অনুপাত ও সমানুপাত,High,300,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Partnership,অংশীদারি কারবার,Medium,100,L,M,H,H,H,-,-,-,M,M,M,M,,
-Math,Arithmetic,Mixture & Alligation,মিশ্রণ,Medium,100,L,M,H,H,H,-,-,-,M,M,M,M,,
-Math,Arithmetic,Average,গড়,High,250,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Ages,বয়স,Medium,150,L,M,H,H,H,M,-,-,M,M,M,M,,
-Math,Arithmetic,Simple Interest,সরল মুনাফা,High,200,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Compound Interest,চক্রবৃদ্ধি মুনাফা,High,150,H,H,H,H,H,-,-,-,H,M,H,H,,
-Math,Arithmetic,Time & Work,সময় ও কাজ,High,250,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Pipes & Cisterns,নল ও চৌবাচ্চা,Medium,100,L,M,M,M,M,-,-,-,M,M,M,M,,
-Math,Arithmetic,"Speed, Time & Distance","গতিবেগ, সময় ও দূরত্ব",High,250,H,H,H,H,H,H,H,H,H,H,H,H,,
-Math,Arithmetic,Trains & Boats,ট্রেন ও নৌকা-স্রোত,Medium,150,L,M,H,H,H,-,-,-,M,M,M,M,Trains and boats and streams,"ট্রেন, নৌকা ও স্রোতের অঙ্ক"
-Math,Algebra,Algebraic Expressions & Identities,বীজগাণিতিক রাশি ও সূত্র,High,300,H,H,H,H,H,H,H,H,H,H,H,H,"(a+b)², a³+b³, finding values","(a+b)², a³+b³, মান নির্ণয়"
-Math,Algebra,Factorization,উৎপাদকে বিশ্লেষণ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,,
-Math,Algebra,Linear Equations,সরল সমীকরণ,High,250,H,H,H,H,H,H,H,H,H,H,H,H,Including word problems,কথায় প্রকাশিত সমস্যাসহ
-Math,Algebra,Quadratic Equations,দ্বিঘাত সমীকরণ,Medium,200,M,L,M,M,M,-,M,M,-,-,-,-,,
-Math,Algebra,Inequalities,অসমতা,Medium,100,M,L,M,M,M,-,-,-,-,-,-,-,,
-Math,Algebra,Indices,সূচক,High,200,H,H,H,H,H,-,H,H,H,L,H,H,,
-Math,Algebra,Logarithms,লগারিদম,High,200,H,M,H,H,H,-,H,H,-,-,-,-,,
-Math,Algebra,Series & Sequences,ধারা ও অনুক্রম,High,250,H,H,H,H,H,-,H,H,H,L,H,H,Arithmetic and geometric series,সমান্তর ও গুণোত্তর ধারা
-Math,Algebra,Sets & Venn Diagrams,সেট ও ভেনচিত্র,High,200,H,H,H,H,H,-,H,H,H,L,H,H,,
-Math,Algebra,Functions & Relations,ফাংশন ও অন্বয়,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,,
-Math,Algebra,Permutation & Combination,বিন্যাস ও সমাবেশ,Medium,150,M,L,M,M,M,-,-,-,-,-,-,-,,
-Math,Algebra,Probability,সম্ভাবনা,Medium,150,M,L,M,M,M,-,-,-,-,-,-,-,,
-Math,Algebra,Statistics,পরিসংখ্যান,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,"Mean, median, mode","গড়, মধ্যক, প্রচুরক"
-Math,Geometry,Lines & Angles,রেখা ও কোণ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,,
-Math,Geometry,Triangles,ত্রিভুজ,High,350,H,H,H,H,H,H,H,H,H,H,H,H,"Properties, Pythagoras, congruence, similarity","বৈশিষ্ট্য, পিথাগোরাস, সর্বসমতা, সদৃশতা"
-Math,Geometry,Quadrilaterals & Polygons,চতুর্ভুজ ও বহুভুজ,High,250,H,H,-,-,-,H,H,H,H,H,H,H,,
-Math,Geometry,Circles,বৃত্ত,High,200,H,H,H,H,H,-,H,H,H,H,H,H,,
-Math,Geometry,Coordinate Geometry,স্থানাঙ্ক জ্যামিতি,Low,100,L,-,L,L,L,-,-,-,-,-,-,-,,
-Math,Geometry,Area & Perimeter,ক্ষেত্রফল ও পরিসীমা,High,250,H,H,H,H,H,H,H,H,H,H,H,H,Plane figures,সমতলীয় ক্ষেত্র
-Math,Geometry,Volume & Surface Area,আয়তন ও পৃষ্ঠতলের ক্ষেত্রফল,Medium,200,M,M,M,M,M,-,-,-,M,M,M,M,"Cube, cuboid, cylinder, cone, sphere","ঘনক, আয়তঘন, বেলন, কোণক, গোলক"
-Math,Geometry,Trigonometric Ratios & Identities,ত্রিকোণমিতিক অনুপাত ও অভেদ,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,,
-Math,Geometry,Heights & Distances,উচ্চতা ও দূরত্ব,Medium,100,M,L,M,M,M,-,-,-,-,-,-,-,,
-Math,Data,Data Interpretation,উপাত্ত বিশ্লেষণ,Medium,200,M,L,H,H,H,-,-,-,-,-,-,-,"Tables, bar charts, pie charts","সারণি, স্তম্ভলেখ, পাই চিত্র"
-Mental Ability,Verbal Reasoning,Verbal Analogy,শব্দ সাদৃশ্য,High,250,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Verbal Reasoning,Classification & Odd One Out,শ্রেণিকরণ ও বেমানান নির্ণয়,High,250,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Verbal Reasoning,Coding-Decoding,কোডিং-ডিকোডিং,High,250,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Verbal Reasoning,Blood Relations,রক্তের সম্পর্ক,High,200,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Verbal Reasoning,Direction Sense,দিক নির্ণয়,High,200,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Verbal Reasoning,Seating Arrangement & Ranking,আসন বিন্যাস ও ক্রম নির্ণয়,Medium,250,M,L,M,M,M,-,-,-,-,-,-,-,,
-Mental Ability,Verbal Reasoning,Syllogism,সিলোজিজম (ন্যায়অনুমান),Medium,200,M,L,M,M,M,-,-,-,-,-,-,-,,
-Mental Ability,Verbal Reasoning,Statements & Conclusions,বিবৃতি ও সিদ্ধান্ত,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,"Assumptions, arguments, courses of action","অনুমান, যুক্তি, করণীয় নির্ধারণ"
-Mental Ability,Numerical Reasoning,Number Series,সংখ্যা ধারা,High,300,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Numerical Reasoning,Letter & Alphanumeric Series,বর্ণ ও বর্ণ-সংখ্যা ধারা,High,200,H,M,M,M,M,-,-,-,M,-,M,M,,
-Mental Ability,Numerical Reasoning,Clock,ঘড়ি,Medium,150,M,L,L,L,L,-,-,-,L,-,L,L,,
-Mental Ability,Numerical Reasoning,Calendar,ক্যালেন্ডার,Medium,150,M,L,L,L,L,-,-,-,L,-,L,L,,
-Mental Ability,Numerical Reasoning,Mathematical Operations & Symbols,গাণিতিক প্রক্রিয়া ও প্রতীক,Medium,100,M,L,L,L,L,-,-,-,-,-,-,-,,
-Mental Ability,Problem Solving,Logical Puzzles,যৌক্তিক ধাঁধা,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,,
-Mental Ability,Problem Solving,Mechanical Reasoning,যান্ত্রিক দক্ষতা,Medium,120,M,L,-,-,-,-,-,-,-,-,-,-,"Gears, levers, pulleys, simple machines","গিয়ার, লিভার, কপিকল, সরল যন্ত্র"
-Mental Ability,Spatial Ability,Figure Series & Patterns,চিত্র ধারা ও প্যাটার্ন,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
-Mental Ability,Spatial Ability,Cubes & Dice,ঘনক ও লুডুর ছক্কা,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
-Mental Ability,Spatial Ability,Mirror & Water Images,দর্পণ ও জলে প্রতিবিম্ব,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
-Mental Ability,Spatial Ability,Counting Figures,চিত্র গণনা,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
-Mental Ability,Spatial Ability,Paper Folding & Embedded Figures,কাগজ ভাঁজ ও লুকানো চিত্র,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
-Science,Physics,Units & Measurement,একক ও পরিমাপ,Medium,150,M,L,-,-,-,L,L,L,L,L,L,L,"SI units, instruments","এসআই একক, পরিমাপ যন্ত্র"
-Science,Physics,Motion & Force,গতি ও বল,High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Newton's laws, friction, momentum","নিউটনের সূত্র, ঘর্ষণ, ভরবেগ"
-Science,Physics,"Work, Energy & Power","কাজ, শক্তি ও ক্ষমতা",Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,,
-Science,Physics,Gravitation,মহাকর্ষ ও অভিকর্ষ,Medium,120,M,L,-,-,-,-,L,L,L,L,L,L,,
-Science,Physics,Properties of Matter,পদার্থের ধর্ম,Medium,120,M,L,-,-,-,-,L,L,L,L,L,L,"Pressure, density, buoyancy, surface tension","চাপ, ঘনত্ব, প্লবতা, পৃষ্ঠটান"
-Science,Physics,Heat & Temperature,তাপ ও তাপমাত্রা,High,200,H,M,-,-,-,M,M,M,M,M,M,M,,
-Science,Physics,Light & Optics,আলো,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Reflection, refraction, lenses, colours","প্রতিফলন, প্রতিসরণ, লেন্স, বর্ণ"
-Science,Physics,Sound & Waves,শব্দ ও তরঙ্গ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,,
-Science,Physics,Electricity,বিদ্যুৎ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Current, resistance, circuits, units","প্রবাহ, রোধ, বর্তনী, একক"
-Science,Physics,Magnetism & Electromagnetism,চুম্বকত্ব ও তড়িৎচুম্বক,Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,,
-Science,Physics,Modern Physics,আধুনিক পদার্থবিজ্ঞান,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,"Atom, radioactivity, nuclear energy, semiconductors","পরমাণু, তেজস্ক্রিয়তা, পারমাণবিক শক্তি, অর্ধপরিবাহী"
-Science,Physics,Astronomy & Solar System,জ্যোতির্বিজ্ঞান ও সৌরজগৎ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Planets, satellites, space missions","গ্রহ, উপগ্রহ, মহাকাশ অভিযান"
-Science,Chemistry,States of Matter,পদার্থের অবস্থা,Medium,120,M,L,-,-,-,L,L,L,-,-,-,-,,
-Science,Chemistry,Atomic Structure & Periodic Table,পরমাণুর গঠন ও পর্যায় সারণি,High,200,H,M,-,-,-,-,M,M,M,M,M,M,,
-Science,Chemistry,"Elements, Compounds & Gases","মৌল, যৌগ ও গ্যাস",High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Metals, non-metals, alloys, important gases","ধাতু, অধাতু, সংকর ধাতু, গুরুত্বপূর্ণ গ্যাস"
-Science,Chemistry,"Chemical Reactions, Acids, Bases & Salts","রাসায়নিক বিক্রিয়া, এসিড, ক্ষার ও লবণ",High,200,H,M,-,-,-,-,M,M,M,M,M,M,"pH, oxidation, chemical changes","pH, জারণ, রাসায়নিক পরিবর্তন"
-Science,Chemistry,Everyday Chemistry,দৈনন্দিন রসায়ন,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Fertilizers, soap, fuels, plastics, food additives","সার, সাবান, জ্বালানি, প্লাস্টিক, খাদ্য সংযোজক"
-Science,Chemistry,Organic Chemistry Basics,জৈব রসায়নের মৌলিক ধারণা,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,,
-Science,Biology,Cells & Classification of Life,কোষ ও জীবের শ্রেণিবিন্যাস,High,200,H,M,-,-,-,M,M,M,M,M,M,M,,
-Science,Biology,Plant Life,উদ্ভিদজগৎ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Photosynthesis, plant parts, scientific names","সালোকসংশ্লেষণ, উদ্ভিদের অঙ্গ, বৈজ্ঞানিক নাম"
-Science,Biology,Animal Life,প্রাণিজগৎ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Classification, scientific names, characteristics","শ্রেণিবিন্যাস, বৈজ্ঞানিক নাম, বৈশিষ্ট্য"
-Science,Biology,Microorganisms,অণুজীব,High,150,H,M,-,-,-,-,M,M,M,M,M,M,"Bacteria, viruses, fungi","ব্যাকটেরিয়া, ভাইরাস, ছত্রাক"
-Science,Biology,Genetics & Evolution,বংশগতি ও বিবর্তন,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,"DNA, heredity, blood groups","ডিএনএ, বংশগতি, রক্তের গ্রুপ"
-Science,Biology,Human Body Systems,মানবদেহ,High,350,H,M,-,-,-,M,M,M,M,M,M,M,"Digestion, blood, heart, nervous system, glands","পরিপাক, রক্ত, হৃৎপিণ্ড, স্নায়ুতন্ত্র, গ্রন্থি"
-Science,Biology,"Nutrition, Vitamins & Minerals","পুষ্টি, ভিটামিন ও খনিজ",High,200,H,M,-,-,-,M,M,M,M,M,M,M,,
-Science,Biology,Diseases & Health,রোগ ও স্বাস্থ্য,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Causes, vaccines, epidemics","রোগের কারণ, টিকা, মহামারি"
-Science,Biology,Biotechnology,জীবপ্রযুক্তি,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,,
-Science,General,Inventions & Discoveries,আবিষ্কার ও উদ্ভাবন,High,200,H,M,M,M,-,M,M,M,M,M,M,M,Inventors and scientists,আবিষ্কারক ও বিজ্ঞানী
-Science,General,Everyday Science,দৈনন্দিন বিজ্ঞান,Medium,150,M,L,-,-,-,M,L,L,L,L,L,L,Science behind daily-life things,দৈনন্দিন জীবনের পেছনের বিজ্ঞান
-ICT,Fundamentals,Computer Basics & History,কম্পিউটারের মৌলিক ধারণা ও ইতিহাস,High,300,H,H,H,H,H,M,M,M,H,H,H,H,,
-ICT,Fundamentals,Generations & Types of Computers,কম্পিউটারের প্রজন্ম ও প্রকারভেদ,Medium,150,M,M,M,M,M,-,L,L,M,M,M,M,,
-ICT,Hardware,Input & Output Devices,ইনপুট ও আউটপুট যন্ত্র,High,250,H,H,H,H,H,M,M,M,H,H,H,H,,
-ICT,Hardware,"CPU, Memory & Storage","সিপিইউ, মেমোরি ও স্টোরেজ",High,350,H,H,H,H,H,-,M,M,H,H,H,H,"Processor, RAM, ROM, cache, storage units","প্রসেসর, র‍্যাম, রম, ক্যাশ, স্টোরেজের একক"
-ICT,Fundamentals,Number Systems & Codes,সংখ্যা পদ্ধতি ও কোড,High,300,H,H,H,H,H,-,M,M,H,H,H,H,"Binary, octal, hex, ASCII, Unicode","বাইনারি, অক্টাল, হেক্সাডেসিমাল, ASCII, ইউনিকোড"
-ICT,Fundamentals,Logic Gates & Boolean Algebra,লজিক গেট ও বুলিয়ান অ্যালজেবরা,High,200,H,M,H,H,H,-,M,M,-,-,-,-,,
-ICT,Software,Software Basics,সফটওয়্যারের মৌলিক ধারণা,High,200,H,H,H,H,H,-,M,M,H,H,H,H,"System vs application software, licences","সিস্টেম ও অ্যাপ্লিকেশন সফটওয়্যার, লাইসেন্স"
-ICT,Software,Operating Systems,অপারেটিং সিস্টেম,Medium,200,M,M,M,M,M,-,L,L,M,M,M,M,,
-ICT,Software,MS Office & Productivity Tools,এমএস অফিস ও প্রোডাক্টিভিটি টুল,High,300,L,H,H,H,H,M,-,-,H,H,H,H,"Word, Excel, PowerPoint, shortcuts","ওয়ার্ড, এক্সেল, পাওয়ারপয়েন্ট, শর্টকাট"
-ICT,Software,Programming Languages & Concepts,প্রোগ্রামিং ভাষা ও ধারণা,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,,
-ICT,Software,Database & SQL,ডেটাবেজ ও এসকিউএল,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,,
-ICT,Networking,Data Communication,ডেটা কমিউনিকেশন,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,"Transmission modes, media, bandwidth","ট্রান্সমিশন মোড, মাধ্যম, ব্যান্ডউইথ"
-ICT,Networking,Network Types & Topology,নেটওয়ার্কের ধরন ও টপোলজি,High,250,H,H,H,H,H,-,M,M,H,H,H,H,"LAN, MAN, WAN, topologies, devices","ল্যান, ম্যান, ওয়ান, টপোলজি, নেটওয়ার্ক যন্ত্র"
-ICT,Networking,Internet & Web,ইন্টারনেট ও ওয়েব,High,300,H,H,H,H,H,M,M,M,H,H,H,H,"Protocols, IP, DNS, browsers, HTML","প্রোটোকল, আইপি, ডিএনএস, ব্রাউজার, এইচটিএমএল"
-ICT,Networking,Email & Social Media,ইমেইল ও সামাজিক মাধ্যম,Medium,100,L,M,M,M,M,L,-,-,M,M,M,M,,
-ICT,Networking,Mobile & Wireless Technology,মোবাইল ও তারবিহীন প্রযুক্তি,Medium,150,M,L,M,M,M,-,L,L,-,-,-,-,"2G–5G, Wi-Fi, Bluetooth, satellites","২জি–৫জি, ওয়াই-ফাই, ব্লুটুথ, স্যাটেলাইট"
-ICT,Modern ICT,Cyber Security & Cyber Crime,সাইবার নিরাপত্তা ও সাইবার অপরাধ,High,250,H,H,H,H,H,-,M,M,H,H,H,H,"Virus, malware, phishing, encryption","ভাইরাস, ম্যালওয়্যার, ফিশিং, এনক্রিপশন"
-ICT,Modern ICT,Artificial Intelligence & Machine Learning,কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং,High,300,H,H,H,H,H,L,M,M,H,H,H,H,"AI history and the Turing test, machine learning types (supervised, unsupervised, reinforcement), neural networks and deep learning, generative AI and chatbots (ChatGPT, LLMs), AI applications and terms","এআই-এর ইতিহাস ও টুরিং টেস্ট, মেশিন লার্নিংয়ের ধরন (সুপারভাইজড, আনসুপারভাইজড, রিইনফোর্সমেন্ট), নিউরাল নেটওয়ার্ক ও ডিপ লার্নিং, জেনারেটিভ এআই ও চ্যাটবট (চ্যাটজিপিটি, এলএলএম), এআই-এর প্রয়োগ ও পরিভাষা"
-ICT,Modern ICT,Emerging Technologies,উদীয়মান প্রযুক্তি,High,200,H,H,H,H,H,-,M,M,H,H,H,H,"IoT, blockchain and cryptocurrency, cloud computing, big data, robotics, VR/AR, quantum computing, 4th Industrial Revolution","আইওটি, ব্লকচেইন ও ক্রিপ্টোকারেন্সি, ক্লাউড কম্পিউটিং, বিগ ডেটা, রোবটিক্স, ভিআর/এআর, কোয়ান্টাম কম্পিউটিং, চতুর্থ শিল্পবিপ্লব"
-ICT,Modern ICT,E-Governance & Digital Services,ই-গভর্নেন্স ও ডিজিটাল সেবা,Medium,150,M,M,M,M,M,-,-,-,M,M,M,M,"Digital Bangladesh, Smart Bangladesh 2041, a2i, online govt services","ডিজিটাল বাংলাদেশ, স্মার্ট বাংলাদেশ ২০৪১, এটুআই, অনলাইন সরকারি সেবা"
-ICT,Modern ICT,ICT Laws & Ethics,আইসিটি আইন ও নৈতিকতা,Medium,100,M,M,-,-,-,-,-,-,M,M,M,M,"ICT Act, cyber security law, intellectual property","আইসিটি আইন, সাইবার নিরাপত্তা আইন, মেধাস্বত্ব"
-ICT,Fundamentals,ICT Abbreviations & Terms,আইসিটি সংক্ষিপ্ত রূপ ও পরিভাষা,High,200,H,H,H,H,H,M,M,M,H,H,H,H,Full forms and meanings,পূর্ণরূপ ও অর্থ
-Geography,Physical Geography,Earth & Universe,পৃথিবী ও মহাবিশ্ব,High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Earth's layers, latitude and longitude, time zones","পৃথিবীর স্তর, অক্ষাংশ ও দ্রাঘিমাংশ, সময় অঞ্চল"
-Geography,Physical Geography,"Landforms, Rocks & Soils","ভূমিরূপ, শিলা ও মৃত্তিকা",Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,,
-Geography,Physical Geography,Atmosphere & Weather,বায়ুমণ্ডল ও আবহাওয়া,High,200,H,M,-,-,-,-,M,M,M,M,M,M,"Layers of the atmosphere, winds, rainfall","বায়ুমণ্ডলের স্তর, বায়ুপ্রবাহ, বৃষ্টিপাত"
-Geography,Physical Geography,Climate Zones,জলবায়ু অঞ্চল,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,,
-Geography,Physical Geography,"Oceans, Seas & Currents","মহাসাগর, সাগর ও স্রোত",Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,,
-Geography,World Geography,"Continents, Rivers, Mountains & Straits","মহাদেশ, নদী, পর্বত ও প্রণালী",High,300,H,M,M,M,-,M,M,M,M,M,M,M,"World physical features, borders","বিশ্বের প্রাকৃতিক বৈশিষ্ট্য, সীমানা"
-Geography,World Geography,Population & Urbanization,জনসংখ্যা ও নগরায়ণ,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,,
-Geography,World Geography,World Natural Resources,বিশ্বের প্রাকৃতিক সম্পদ,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,"Oil, minerals, major producers","তেল, খনিজ, প্রধান উৎপাদনকারী দেশ"
-Geography,Bangladesh Geography,"Bangladesh: Location, Area & Borders","বাংলাদেশ: অবস্থান, আয়তন ও সীমানা",High,200,H,M,M,M,-,M,M,M,M,M,M,M,,
-Geography,Bangladesh Geography,"Bangladesh: Rivers, Haors & Wetlands","বাংলাদেশ: নদী, হাওর ও জলাভূমি",High,250,H,M,M,M,-,M,M,M,M,M,M,M,,
-Geography,Bangladesh Geography,"Bangladesh: Hills, Islands & Forests","বাংলাদেশ: পাহাড়, দ্বীপ ও বন",High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Natural regions, Sundarbans, Saint Martin's","প্রাকৃতিক অঞ্চল, সুন্দরবন, সেন্টমার্টিন"
-Geography,Bangladesh Geography,Bangladesh: Climate & Seasons,বাংলাদেশ: জলবায়ু ও ঋতু,Medium,100,M,L,-,-,-,L,L,L,-,-,-,-,,
-Geography,Environment,Environment & Pollution,পরিবেশ ও দূষণ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,"Air, water, soil and noise pollution, ozone layer","বায়ু, পানি, মাটি ও শব্দদূষণ, ওজোন স্তর"
-Geography,Environment,Climate Change & Global Warming,জলবায়ু পরিবর্তন ও বৈশ্বিক উষ্ণায়ন,High,250,H,M,M,M,-,-,M,M,M,M,M,M,"Greenhouse gases, sea-level rise, impact on Bangladesh","গ্রিনহাউস গ্যাস, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, বাংলাদেশের ওপর প্রভাব"
-Geography,Environment,International Climate Agreements,আন্তর্জাতিক জলবায়ু চুক্তি,High,200,H,M,M,M,-,-,M,M,M,M,M,M,"COP, Kyoto, Paris, IPCC, UNFCCC","কপ, কিয়োটো, প্যারিস, আইপিসিসি, ইউএনএফসিসিসি"
-Geography,Environment,Biodiversity & Conservation,জীববৈচিত্র্য ও সংরক্ষণ,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,"Protected areas, Ramsar sites, endangered species","সংরক্ষিত এলাকা, রামসার সাইট, বিপন্ন প্রজাতি"
-Geography,Disaster Management,Natural Disasters,প্রাকৃতিক দুর্যোগ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,"Cyclone, flood, earthquake, tsunami, drought","ঘূর্ণিঝড়, বন্যা, ভূমিকম্প, সুনামি, খরা"
-Geography,Disaster Management,Disaster Management in Bangladesh,বাংলাদেশের দুর্যোগ ব্যবস্থাপনা,High,200,H,M,-,-,-,-,M,M,M,M,M,M,"Policy, Standing Orders on Disaster, warning signals, shelters","নীতি, দুর্যোগবিষয়ক স্থায়ী আদেশাবলি, সতর্কসংকেত, আশ্রয়কেন্দ্র"
-Geography,Physical Geography,"Maps, GIS & Remote Sensing","মানচিত্র, জিআইএস ও দূর অনুধাবন",Low,80,L,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Ethics & Values,Ethics: Concepts & Philosophers,নৈতিকতা: ধারণা ও দার্শনিক,High,200,H,-,-,-,-,-,-,-,-,-,-,-,"Branches of ethics, Plato, Aristotle, Kant","নীতিবিদ্যার শাখা, প্লেটো, অ্যারিস্টটল, কান্ট"
-Ethics,Ethics & Values,Values & Morality,মূল্যবোধ ও নৈতিকতা,High,200,H,-,-,-,-,-,-,-,-,-,-,-,"Types of values, sources of morality","মূল্যবোধের প্রকারভেদ, নৈতিকতার উৎস"
-Ethics,Ethics & Values,"Religion, Culture & Values","ধর্ম, সংস্কৃতি ও মূল্যবোধ",Medium,100,M,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Ethics & Values,Family & Social Values,পরিবার ও সামাজিক মূল্যবোধ,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,Socialization and the family's role,সামাজিকীকরণ ও পরিবারের ভূমিকা
-Ethics,Ethics & Values,Emotional Intelligence & Leadership,আবেগীয় বুদ্ধিমত্তা ও নেতৃত্ব,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Good Governance,Good Governance: Concepts & Elements,সুশাসন: ধারণা ও উপাদান,High,250,H,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Good Governance,"Rule of Law, Human Rights & Democracy","আইনের শাসন, মানবাধিকার ও গণতন্ত্র",High,200,H,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Good Governance,"Accountability, Transparency & RTI","জবাবদিহি, স্বচ্ছতা ও তথ্য অধিকার",High,150,H,-,-,-,-,-,-,-,-,-,-,-,Right to Information Act,তথ্য অধিকার আইন
-Ethics,Good Governance,National Integrity Strategy,জাতীয় শুদ্ধাচার কৌশল,High,150,H,-,-,-,-,-,-,-,-,-,-,-,,
-Ethics,Good Governance,Corruption & Anti-Corruption,দুর্নীতি ও দুর্নীতি দমন,Medium,150,M,-,-,-,-,-,-,-,-,-,-,-,Anti-Corruption Commission,দুর্নীতি দমন কমিশন
-Ethics,Good Governance,Public Service Ethics,জনসেবার নৈতিকতা,Medium,150,M,-,-,-,-,-,-,-,-,-,-,-,"Code of conduct, civil service values","আচরণবিধি, সিভিল সার্ভিসের মূল্যবোধ"
-Ethics,Good Governance,E-Governance & Citizen Charter,ই-গভর্নেন্স ও সিটিজেন চার্টার,Medium,100,M,-,-,-,-,-,-,-,-,-,-,-,,
+subject,group,topic,topic_bn,priority,target,bcs,noncadre,bbad,bank,pvtbank,primary,ntrca,secondary,policesi,uniformed,govt,autonomous,bankit,bankso,govtprog,computerop,covers,covers_bn
+Bangla,Literature,Charyapada,চর্যাপদ,High,250,H,H,-,-,-,H,H,H,H,M,H,H,-,-,H,H,"চর্যাপদ: discovery, poets, language, era","চর্যাপদ: আবিষ্কার, কবি, ভাষা, রচনাকাল"
+Bangla,Literature,Middle Age Literature,মধ্যযুগের সাহিত্য,High,350,H,H,-,-,-,-,H,H,H,M,H,H,-,-,H,H,"শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, অন্ধকার যুগ","শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, অন্ধকার যুগ"
+Bangla,Literature,"Arakan Court, Translation & Puthi Literature","আরাকান রাজসভা, অনুবাদ ও পুথি সাহিত্য",Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"আরাকান রাজসভা, অনুবাদ সাহিত্য, পুথি, রোমান্টিক প্রণয়োপাখ্যান","আরাকান রাজসভা, অনুবাদ সাহিত্য, পুথি, রোমান্টিক প্রণয়োপাখ্যান"
+Bangla,Literature,Fort William College & Early Prose,ফোর্ট উইলিয়াম কলেজ ও আদি গদ্য,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"ফোর্ট উইলিয়াম কলেজ, উইলিয়াম কেরি, প্রথম গদ্য","ফোর্ট উইলিয়াম কলেজ, উইলিয়াম কেরি, প্রথম গদ্য"
+Bangla,Literature,Michael Madhusudan Dutt,মাইকেল মধুসূদন দত্ত,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"মেঘনাদবধ কাব্য, সনেট, নাটক, প্রহসন","মেঘনাদবধ কাব্য, সনেট, নাটক, প্রহসন"
+Bangla,Literature,Ishwar Chandra Vidyasagar,ঈশ্বরচন্দ্র বিদ্যাসাগর,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,-,-,M,M,"গদ্যের জনক, বিরামচিহ্ন, রচনাবলি","গদ্যের জনক, বিরামচিহ্ন, রচনাবলি"
+Bangla,Literature,Bankim Chandra Chattopadhyay,বঙ্কিমচন্দ্র চট্টোপাধ্যায়,High,200,H,H,-,-,-,-,H,H,H,M,H,H,-,-,H,H,"উপন্যাস, বঙ্গদর্শন, প্রবন্ধ","উপন্যাস, বঙ্গদর্শন, প্রবন্ধ"
+Bangla,Literature,Mir Mosharraf Hossain,মীর মশাররফ হোসেন,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,-,-,M,M,"বিষাদ-সিন্ধু, জমিদার দর্পণ","বিষাদ-সিন্ধু, জমিদার দর্পণ"
+Bangla,Literature,Rabindranath Tagore,রবীন্দ্রনাথ ঠাকুর,High,450,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"কাব্য, উপন্যাস, ছোটগল্প, নাটক, নোবেল, গান","কাব্য, উপন্যাস, ছোটগল্প, নাটক, নোবেল, গান"
+Bangla,Literature,Kazi Nazrul Islam,কাজী নজরুল ইসলাম,High,400,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"কাব্য, পত্রিকা, উপাধি, কারাবাস, গান","কাব্য, পত্রিকা, উপাধি, কারাবাস, গান"
+Bangla,Literature,Sarat Chandra Chattopadhyay,শরৎচন্দ্র চট্টোপাধ্যায়,Medium,120,M,M,-,-,-,-,M,M,M,L,M,M,-,-,M,M,উপন্যাস ও চরিত্র,উপন্যাস ও চরিত্র
+Bangla,Literature,Begum Rokeya & Women Writers,বেগম রোকেয়া ও নারী সাহিত্যিক,Medium,120,M,M,-,-,-,M,M,M,M,L,M,M,-,-,M,M,"সুলতানার স্বপ্ন, অবরোধবাসিনী, সুফিয়া কামাল","সুলতানার স্বপ্ন, অবরোধবাসিনী, সুফিয়া কামাল"
+Bangla,Literature,Thirties Poets & Jibanananda Das,তিরিশের কবি ও জীবনানন্দ দাশ,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"তিরিশের পঞ্চকবি, রূপসী বাংলা, কল্লোল যুগ","তিরিশের পঞ্চকবি, রূপসী বাংলা, কল্লোল যুগ"
+Bangla,Literature,Jasimuddin & Folk-life Poets,জসীমউদ্‌দীন ও পল্লী-জীবনের কবি,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"পল্লীকবি, নকশী কাঁথার মাঠ, বন্দে আলী মিয়া","পল্লীকবি, নকশী কাঁথার মাঠ, বন্দে আলী মিয়া"
+Bangla,Literature,Other Pre-1947 Writers,১৯৪৭-পূর্ব অন্যান্য সাহিত্যিক,Medium,300,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, তারাশঙ্কর, কায়কোবাদ, সুকান্ত, ফররুখ","প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, তারাশঙ্কর, কায়কোবাদ, সুকান্ত, ফররুখ"
+Bangla,Literature,Bangladesh-era Poets,বাংলাদেশ পর্বের কবি,High,350,H,H,-,-,-,H,H,H,H,M,H,H,-,-,H,H,"শামসুর রাহমান, আল মাহমুদ, শহীদ কাদরী, নির্মলেন্দু গুণ, হেলাল হাফিজ","শামসুর রাহমান, আল মাহমুদ, শহীদ কাদরী, নির্মলেন্দু গুণ, হেলাল হাফিজ"
+Bangla,Literature,Bangladesh-era Novelists & Story Writers,বাংলাদেশ পর্বের ঔপন্যাসিক ও গল্পকার,High,400,H,H,-,-,-,-,H,H,H,M,H,H,-,-,H,H,"সৈয়দ ওয়ালীউল্লাহ, শওকত ওসমান, জহির রায়হান, হুমায়ূন আহমেদ, আখতারুজ্জামান ইলিয়াস","সৈয়দ ওয়ালীউল্লাহ, শওকত ওসমান, জহির রায়হান, হুমায়ূন আহমেদ, আখতারুজ্জামান ইলিয়াস"
+Bangla,Literature,Bangladesh-era Dramatists,বাংলাদেশ পর্বের নাট্যকার,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"মুনীর চৌধুরী, সৈয়দ শামসুল হক, সেলিম আল দীন","মুনীর চৌধুরী, সৈয়দ শামসুল হক, সেলিম আল দীন"
+Bangla,Literature,Language Movement & Liberation War Literature,ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,একুশের সংকলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য,একুশের সংকলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য
+Bangla,Literature,"Essays, Autobiography & Travel Writing","প্রবন্ধ, আত্মজীবনী ও ভ্রমণসাহিত্য",Low,100,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"প্রবন্ধ, আত্মজীবনী, ভ্রমণকাহিনি","প্রবন্ধ, আত্মজীবনী, ভ্রমণকাহিনি"
+Bangla,Literature,Pen Names & Titles,ছদ্মনাম ও উপাধি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"ছদ্মনাম, উপাধি","ছদ্মনাম, উপাধি"
+Bangla,Literature,Famous Lines & Quotations,বিখ্যাত পঙ্‌ক্তি ও উক্তি,High,250,H,H,-,-,-,H,H,H,H,M,H,H,-,-,H,H,বিখ্যাত পঙ্‌ক্তি ও উক্তি: কার রচনা,বিখ্যাত পঙ্‌ক্তি ও উক্তি: কার রচনা
+Bangla,Literature,Periodicals & Magazines,সাময়িকপত্র ও পত্রিকা,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"সমাচার দর্পণ, সবুজপত্র, কল্লোল, ধূমকেতু, সওগাত","সমাচার দর্পণ, সবুজপত্র, কল্লোল, ধূমকেতু, সওগাত"
+Bangla,Literature,Literary Firsts & Movements,সাহিত্যে প্রথম ও সাহিত্য আন্দোলন,Medium,150,M,M,-,-,-,-,M,M,M,L,M,M,-,-,M,M,"প্রথম উপন্যাস/নাটক/সনেট, সাহিত্য আন্দোলন","প্রথম উপন্যাস/নাটক/সনেট, সাহিত্য আন্দোলন"
+Bangla,Literature,Folk Literature,লোকসাহিত্য,Medium,120,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"মৈমনসিংহ গীতিকা, লোকগীতি, ছড়া, ধাঁধা","মৈমনসিংহ গীতিকা, লোকগীতি, ছড়া, ধাঁধা"
+Bangla,Literature,Literary Characters,সাহিত্যের চরিত্র,Medium,150,M,M,-,-,-,-,M,M,M,L,M,M,-,-,M,M,বিখ্যাত চরিত্র: কোন রচনার,বিখ্যাত চরিত্র: কোন রচনার
+Bangla,Literature,Literary Forms,সাহিত্যের রূপভেদ,Low,80,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"মহাকাব্য, গীতিকবিতা, সনেট, ছোটগল্পের বৈশিষ্ট্য","মহাকাব্য, গীতিকবিতা, সনেট, ছোটগল্পের বৈশিষ্ট্য"
+Bangla,Grammar,Bangla Language & Dialects,বাংলা ভাষা ও উপভাষা,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"ভাষার উৎপত্তি, উপভাষা, সাধু-চলিত রীতি","ভাষার উৎপত্তি, উপভাষা, সাধু-চলিত রীতি"
+Bangla,Grammar,Phonetics & Letters,ধ্বনি ও বর্ণ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"ধ্বনি, বর্ণ, উচ্চারণস্থান, ণত্ব-ষত্ব বিধান","ধ্বনি, বর্ণ, উচ্চারণস্থান, ণত্ব-ষত্ব বিধান"
+Bangla,Grammar,Sandhi,সন্ধি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি, নিপাতনে সিদ্ধ","স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি, নিপাতনে সিদ্ধ"
+Bangla,Grammar,Word Origin,শব্দের উৎস,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"তৎসম, তদ্ভব, অর্ধ-তৎসম, দেশি, বিদেশি শব্দ","তৎসম, তদ্ভব, অর্ধ-তৎসম, দেশি, বিদেশি শব্দ"
+Bangla,Grammar,Samas,সমাস,High,300,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,সমাস ও ব্যাসবাক্য,সমাস ও ব্যাসবাক্য
+Bangla,Grammar,Prakriti & Pratyay,প্রকৃতি ও প্রত্যয়,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,কৃৎ ও তদ্ধিত প্রত্যয়,কৃৎ ও তদ্ধিত প্রত্যয়
+Bangla,Grammar,Upasarga,উপসর্গ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"বাংলা, তৎসম ও বিদেশি উপসর্গ","বাংলা, তৎসম ও বিদেশি উপসর্গ"
+Bangla,Grammar,Parts of Speech,পদ প্রকরণ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"পদ প্রকরণ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া","পদ প্রকরণ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া"
+Bangla,Grammar,Karak & Bibhakti,কারক ও বিভক্তি,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,কারক ও বিভক্তি,কারক ও বিভক্তি
+Bangla,Grammar,"Verb, Tense & Mood","ক্রিয়া, কাল ও ভাব",Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"ক্রিয়ার কাল, ভাব, ধাতু","ক্রিয়ার কাল, ভাব, ধাতু"
+Bangla,Grammar,Gender & Number,লিঙ্গ ও বচন,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"লিঙ্গ, বচন","লিঙ্গ, বচন"
+Bangla,Grammar,Spelling,বানান,High,300,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"শুদ্ধ বানান, প্রমিত বানানের নিয়ম","শুদ্ধ বানান, প্রমিত বানানের নিয়ম"
+Bangla,Grammar,Correct Sentence,শুদ্ধ বাক্য,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,"শুদ্ধ বাক্য, অপপ্রয়োগ, বাহুল্য দোষ","শুদ্ধ বাক্য, অপপ্রয়োগ, বাহুল্য দোষ"
+Bangla,Grammar,Synonyms,সমার্থক শব্দ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,সমার্থক শব্দ,সমার্থক শব্দ
+Bangla,Grammar,Antonyms,বিপরীতার্থক শব্দ,High,200,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,বিপরীতার্থক শব্দ,বিপরীতার্থক শব্দ
+Bangla,Grammar,One-word Substitution,এক কথায় প্রকাশ,High,250,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,এক কথায় প্রকাশ,এক কথায় প্রকাশ
+Bangla,Grammar,Idioms,বাগধারা,High,300,H,H,M,H,-,H,H,H,H,H,H,H,-,H,H,H,বাগধারা,বাগধারা
+Bangla,Grammar,Proverbs,প্রবাদ-প্রবচন,Medium,100,L,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,প্রবাদ-প্রবচন,প্রবাদ-প্রবচন
+Bangla,Grammar,Sentence Types & Transformation,বাক্যের প্রকারভেদ ও রূপান্তর,Medium,150,M,L,-,-,-,M,M,M,-,-,-,-,-,-,-,-,"সরল, জটিল, যৌগিক বাক্য, বাচ্য","সরল, জটিল, যৌগিক বাক্য, বাচ্য"
+Bangla,Grammar,Punctuation,যতিচিহ্ন,Medium,100,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,যতিচিহ্ন ও বিরামকাল,যতিচিহ্ন ও বিরামকাল
+Bangla,Grammar,Similar-sounding Words,সমোচ্চারিত শব্দ,Medium,100,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,সমোচ্চারিত ভিন্নার্থক শব্দ,সমোচ্চারিত ভিন্নার্থক শব্দ
+Bangla,Grammar,Terminology,পারিভাষিক শব্দ,Medium,150,M,M,L,M,-,-,M,M,M,M,M,M,-,M,M,M,পারিভাষিক শব্দ (English → বাংলা),পারিভাষিক শব্দ (ইংরেজি → বাংলা)
+Bangla,Grammar,Prosody & Figures of Speech,ছন্দ ও অলংকার,Low,100,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"ছন্দ, অলংকার","ছন্দ, অলংকার"
+Bangla,Grammar,Word Doubling & Onomatopoeia,দ্বিরুক্ত ও ধ্বন্যাত্মক শব্দ,Low,80,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"দ্বিরুক্ত শব্দ, ধ্বন্যাত্মক শব্দ","দ্বিরুক্ত শব্দ, ধ্বন্যাত্মক শব্দ"
+English,Grammar,Noun & Number,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,"Kinds of noun, plural forms, collective nouns",
+English,Grammar,Pronoun,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,"Case, reflexive, relative pronouns",
+English,Grammar,Adjective & Degree,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,"Degrees of comparison, order of adjectives",
+English,Grammar,Adverb,,Medium,150,M,M,M,M,M,-,M,M,M,M,M,M,-,M,M,M,Kinds and position of adverbs,
+English,Grammar,Article,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,"a, an, the, omission",
+English,Grammar,Preposition,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,Appropriate prepositions,
+English,Grammar,Conjunction,,Medium,150,M,M,M,M,M,-,M,M,M,M,M,M,-,M,M,M,Coordinating and correlative conjunctions,
+English,Grammar,"Verb Forms: Gerund, Participle & Infinitive",,High,350,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,"Non-finite verbs, causative verbs",
+English,Grammar,Tense & Right Form of Verbs,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,"All tenses, sequence of tense",
+English,Grammar,Modals,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,-,M,-,-,"can, may, must, should, used to",
+English,Grammar,Subject-Verb Agreement,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,,
+English,Grammar,Voice,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,Active and passive,
+English,Grammar,Narration,,High,250,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,Direct and indirect speech,
+English,Grammar,Conditional Sentences,,High,200,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,"If-clauses, wish, as if, it is time",
+English,Grammar,Sentence Types & Transformation,,Medium,200,M,L,M,M,M,-,M,M,-,-,-,-,-,M,-,-,"Simple, complex, compound",
+English,Grammar,Question Tag,,Medium,100,-,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+English,Grammar,Parts of Speech Identification,,High,200,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,Same word as different parts of speech,
+English,Grammar,Sentence Correction,,High,400,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,"Error detection, correct sentence",
+English,Grammar,Phrasal & Group Verbs,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,"look after, put off, give in…",
+English,Grammar,Punctuation & Capitalization,,Low,80,-,-,-,-,-,L,L,L,-,-,-,-,-,-,-,-,,
+English,Vocabulary,Synonym,,High,500,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,,
+English,Vocabulary,Antonym,,High,400,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,,
+English,Vocabulary,Idioms & Phrases,,High,350,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,,
+English,Vocabulary,One-word Substitution,,High,350,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,,
+English,Vocabulary,Spelling,,High,300,H,H,H,H,H,H,H,H,H,H,H,H,-,H,H,H,Correctly or wrongly spelt words,
+English,Vocabulary,Sentence Completion,,High,300,H,H,H,H,H,-,H,H,H,H,H,H,-,H,H,H,Fill in the blank with the right word,
+English,Vocabulary,Word Analogy,,Medium,150,-,M,M,M,M,-,-,-,M,M,M,M,-,M,M,M,,
+English,Vocabulary,Foreign Words & Phrases,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,-,M,-,-,"Latin and French phrases: bona fide, de facto…",
+English,Vocabulary,Confusing Words,,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,-,M,-,-,"Homonyms, homophones, affect/effect",
+English,Vocabulary,Proverbs,,Medium,100,L,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+English,Vocabulary,Translation,,Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,Bangla → English and English → Bangla,
+English,Vocabulary,Reading Comprehension,,Medium,200,-,M,H,H,H,-,-,-,M,M,M,M,-,H,M,M,Short passage with questions,
+English,Literature,English Literature: Ages & Periods,,High,300,H,M,-,-,-,-,H,H,-,-,-,-,-,-,-,-,Names and dates of literary ages and movements,
+English,Literature,Old & Middle English Period,,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"Beowulf, Chaucer",
+English,Literature,Elizabethan Age & Shakespeare,,High,400,H,H,-,-,-,-,H,H,M,-,H,H,-,-,H,H,"Shakespeare's plays and sonnets, Marlowe, Spenser",
+English,Literature,Puritan & Restoration Age,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"Milton, Dryden, Bunyan",
+English,Literature,18th Century Literature,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"Pope, Swift, Johnson, Defoe, rise of the novel",
+English,Literature,Romantic Age,,High,400,H,M,-,-,-,-,H,H,-,-,-,-,-,-,-,-,"Wordsworth, Coleridge, Byron, Shelley, Keats",
+English,Literature,Victorian Age,,High,350,H,M,-,-,-,-,H,H,-,-,-,-,-,-,-,-,"Tennyson, Browning, Dickens, Hardy, the Brontës",
+English,Literature,Modern & Postmodern Literature,,High,300,H,M,-,-,-,-,H,H,-,-,-,-,-,-,-,-,"Eliot, Yeats, Joyce, Woolf, Shaw, Beckett",
+English,Literature,American Literature,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"Whitman, Hemingway, Frost, Faulkner",
+English,Literature,World Literature in English,,Low,150,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"Greek classics, Irish, Indian and Commonwealth writers",
+English,Literature,Literary Terms & Devices,,High,250,H,M,-,-,-,-,H,H,-,-,-,-,-,-,-,-,"Sonnet, elegy, satire, metaphor, irony",
+English,Literature,Famous Lines & Quotations,,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,Who wrote this line,
+GK,Bangladesh Affairs,Ancient Bengal,প্রাচীন বাংলা,High,350,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"জনপদ, মৌর্য, গুপ্ত, শশাঙ্ক, পাল, সেন","জনপদ, মৌর্য, গুপ্ত, শশাঙ্ক, পাল, সেন"
+GK,Bangladesh Affairs,Sultanate & Mughal Bengal,সুলতানি ও মুঘল আমলের বাংলা,High,350,H,H,-,-,-,-,H,H,H,H,H,H,-,-,H,H,"Ilyas Shahi, Hussain Shahi, Subah Bangla","ইলিয়াস শাহি, হোসেন শাহি, সুবাহ বাংলা"
+GK,Bangladesh Affairs,Baro Bhuiyan & Nawabi Period,বারো ভূঁইয়া ও নবাবি আমল,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Isa Khan, Murshid Quli Khan, Siraj-ud-Daulah","ঈসা খাঁ, মুর্শিদকুলী খান, সিরাজউদ্দৌলা"
+GK,Bangladesh Affairs,British Rule in Bengal,বাংলায় ব্রিটিশ শাসন,High,300,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"Plassey, Buxar, Permanent Settlement, Governors-General","পলাশী, বক্সার, চিরস্থায়ী বন্দোবস্ত, গভর্নর জেনারেল"
+GK,Bangladesh Affairs,Reform & Anti-British Movements,সংস্কার ও ব্রিটিশবিরোধী আন্দোলন,High,300,H,H,-,-,-,-,H,H,H,H,H,H,-,-,H,H,"Fakir-Sannyasi, Titumir, Faraizi, Sepoy Mutiny, 1905 partition, Khilafat","ফকির-সন্ন্যাসী, তিতুমীর, ফরায়েজি, সিপাহি বিদ্রোহ, বঙ্গভঙ্গ ১৯০৫, খিলাফত"
+GK,Bangladesh Affairs,Lahore Resolution & Partition of 1947,লাহোর প্রস্তাব ও ১৯৪৭-এর দেশভাগ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,,
+GK,Bangladesh Affairs,Language Movement 1952,ভাষা আন্দোলন ১৯৫২,High,300,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,,
+GK,Bangladesh Affairs,Pakistan-era Politics (1947–1970),পাকিস্তান আমলের রাজনীতি (১৯৪৭–১৯৭০),High,400,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"1954 election, 6 points, Agartala case, 1969 uprising, 1970 election","১৯৫৪-এর নির্বাচন, ছয় দফা, আগরতলা মামলা, ১৯৬৯-এর গণঅভ্যুত্থান, ১৯৭০-এর নির্বাচন"
+GK,Bangladesh Affairs,Liberation War 1971,মুক্তিযুদ্ধ ১৯৭১,High,700,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Events, sectors, Mujibnagar govt, gallantry awards, surrender","ঘটনাপ্রবাহ, সেক্টর, মুজিবনগর সরকার, বীরত্বসূচক খেতাব, আত্মসমর্পণ"
+GK,Bangladesh Affairs,Political History since 1972,১৯৭২-পরবর্তী রাজনৈতিক ইতিহাস,Medium,300,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Governments, major events, 1990 and 2024 uprisings","সরকারসমূহ, প্রধান ঘটনা, ১৯৯০ ও ২০২৪-এর গণঅভ্যুত্থান"
+GK,Bangladesh Affairs,Constitution: Making & Features,সংবিধান: প্রণয়ন ও বৈশিষ্ট্য,High,250,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Drafting committee, adoption, preamble, state principles","খসড়া কমিটি, গৃহীত হওয়া, প্রস্তাবনা, রাষ্ট্র পরিচালনার মূলনীতি"
+GK,Bangladesh Affairs,Constitution: Articles & Parts,সংবিধান: অনুচ্ছেদ ও ভাগ,High,400,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Fundamental rights, parts, schedules, important articles","মৌলিক অধিকার, ভাগ, তফসিল, গুরুত্বপূর্ণ অনুচ্ছেদ"
+GK,Bangladesh Affairs,Constitutional Amendments,সংবিধান সংশোধনী,High,250,H,H,-,-,-,-,H,H,H,H,H,H,-,-,H,H,,
+GK,Bangladesh Affairs,Parliament,জাতীয় সংসদ,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"Jatiya Sangsad, Speaker, standing committees, sessions","সংসদ, স্পিকার, স্থায়ী কমিটি, অধিবেশন"
+GK,Bangladesh Affairs,"President, Prime Minister & Executive","রাষ্ট্রপতি, প্রধানমন্ত্রী ও নির্বাহী বিভাগ",Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Powers, cabinet, ministries","ক্ষমতা, মন্ত্রিসভা, মন্ত্রণালয়"
+GK,Bangladesh Affairs,Judiciary & Law,বিচার বিভাগ ও আইন,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Supreme Court, lower courts, important laws","সুপ্রিম কোর্ট, অধস্তন আদালত, গুরুত্বপূর্ণ আইন"
+GK,Bangladesh Affairs,Constitutional Bodies,সাংবিধানিক প্রতিষ্ঠান,High,200,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Election Commission, PSC, Comptroller & Auditor General, Attorney General, Ombudsman","নির্বাচন কমিশন, পিএসসি, মহাহিসাব-নিরীক্ষক, অ্যাটর্নি জেনারেল, ন্যায়পাল"
+GK,Bangladesh Affairs,Local Government & Administration,স্থানীয় সরকার ও প্রশাসন,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"Divisions, districts, upazilas, union parishad, city corporations","বিভাগ, জেলা, উপজেলা, ইউনিয়ন পরিষদ, সিটি কর্পোরেশন"
+GK,Bangladesh Affairs,Elections in Bangladesh,বাংলাদেশের নির্বাচন,Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,,
+GK,Bangladesh Affairs,Population & Census,জনসংখ্যা ও আদমশুমারি,High,200,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Census results, density, literacy, BBS","জনশুমারির ফল, জনঘনত্ব, সাক্ষরতা, বিবিএস"
+GK,Bangladesh Affairs,"Budget, GDP & Economic Indicators","বাজেট, জিডিপি ও অর্থনৈতিক সূচক",High,300,H,H,H,H,M,-,H,H,H,H,H,H,H,H,H,H,"Budget, GDP, per-capita income, inflation, Economic Review","বাজেট, জিডিপি, মাথাপিছু আয়, মূল্যস্ফীতি, অর্থনৈতিক সমীক্ষা"
+GK,Bangladesh Affairs,Agriculture & Food,কৃষি ও খাদ্য,High,250,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Crops, research institutes, fisheries, livestock","ফসল, গবেষণা প্রতিষ্ঠান, মৎস্য, প্রাণিসম্পদ"
+GK,Bangladesh Affairs,Industry & Trade,শিল্প ও বাণিজ্য,High,250,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"RMG, export and import, EPZs, remittance","তৈরি পোশাক, রপ্তানি ও আমদানি, ইপিজেড, রেমিট্যান্স"
+GK,Bangladesh Affairs,Mineral & Energy Resources,খনিজ ও জ্বালানি সম্পদ,High,250,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Gas fields, coal, power plants, Rooppur","গ্যাসক্ষেত্র, কয়লা, বিদ্যুৎকেন্দ্র, রূপপুর"
+GK,Bangladesh Affairs,Transport & Communication,যোগাযোগ ও পরিবহন,High,250,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Padma Bridge, metro rail, ports, airports, Karnaphuli tunnel","পদ্মা সেতু, মেট্রোরেল, বন্দর, বিমানবন্দর, কর্ণফুলী টানেল"
+GK,Bangladesh Affairs,Development Plans & Mega Projects,উন্নয়ন পরিকল্পনা ও মেগা প্রকল্প,Medium,200,M,L,M,M,L,-,M,M,-,-,-,-,M,M,-,-,"Five-year plans, Delta Plan 2100, SDG progress","পঞ্চবার্ষিক পরিকল্পনা, ডেল্টা প্ল্যান ২১০০, এসডিজি অগ্রগতি"
+GK,Bangladesh Affairs,Banking & Finance,ব্যাংকিং ও অর্থায়ন,Medium,250,M,L,H,H,H,-,-,-,-,-,-,-,H,H,-,-,"Bangladesh Bank, banks, stock exchanges, monetary policy, mobile banking","বাংলাদেশ ব্যাংক, ব্যাংকসমূহ, স্টক এক্সচেঞ্জ, মুদ্রানীতি, মোবাইল ব্যাংকিং"
+GK,Bangladesh Affairs,Education & Health,শিক্ষা ও স্বাস্থ্য,Medium,150,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Universities, education policy, health indicators","বিশ্ববিদ্যালয়, শিক্ষানীতি, স্বাস্থ্য সূচক"
+GK,Bangladesh Affairs,"Culture, Festivals & Arts","সংস্কৃতি, উৎসব ও শিল্পকলা",Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Festivals, music, film, painting, crafts","উৎসব, সংগীত, চলচ্চিত্র, চিত্রকলা, কারুশিল্প"
+GK,Bangladesh Affairs,Archaeological Sites & Heritage,প্রত্নস্থান ও ঐতিহ্য,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,"Paharpur, Mahasthangarh, Mainamati, Sixty Dome Mosque, World Heritage","পাহাড়পুর, মহাস্থানগড়, ময়নামতি, ষাট গম্বুজ মসজিদ, বিশ্ব ঐতিহ্য"
+GK,Bangladesh Affairs,Ethnic Communities,ক্ষুদ্র নৃগোষ্ঠী,Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,Small ethnic groups and where they live,ক্ষুদ্র নৃগোষ্ঠী ও তাদের বসবাসের অঞ্চল
+GK,Bangladesh Affairs,National Symbols & Firsts,জাতীয় প্রতীক ও বাংলাদেশে প্রথম,High,250,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"National symbols, anthem, first in Bangladesh","জাতীয় প্রতীক, জাতীয় সংগীত, বাংলাদেশে প্রথম"
+GK,Bangladesh Affairs,Notable Persons & National Awards,বিশিষ্ট ব্যক্তি ও জাতীয় পুরস্কার,Medium,200,M,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Ekushey Padak, Independence Award, famous personalities","একুশে পদক, স্বাধীনতা পুরস্কার, বিখ্যাত ব্যক্তিত্ব"
+GK,Bangladesh Affairs,Sports in Bangladesh,বাংলাদেশের খেলাধুলা,Medium,150,M,M,M,M,L,-,M,M,M,M,M,M,M,M,M,M,,
+GK,Bangladesh Affairs,Media & Press,গণমাধ্যম ও সংবাদপত্র,Low,100,L,-,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"Newspapers, BTV, Bangladesh Betar, BSS","সংবাদপত্র, বিটিভি, বাংলাদেশ বেতার, বাসস"
+GK,Bangladesh Affairs,Foreign Relations of Bangladesh,বাংলাদেশের পররাষ্ট্র সম্পর্ক,High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Ganges Treaty, maritime boundary, Rohingya, CHT Accord, enclaves","গঙ্গা চুক্তি, সমুদ্রসীমা, রোহিঙ্গা, পার্বত্য শান্তিচুক্তি, ছিটমহল"
+GK,Bangladesh Affairs,Defence & Security,প্রতিরক্ষা ও নিরাপত্তা,Low,100,L,L,-,-,-,-,-,-,L,L,L,L,-,-,L,L,"Armed forces, BGB, Coast Guard, UN peacekeeping","সশস্ত্র বাহিনী, বিজিবি, কোস্ট গার্ড, জাতিসংঘ শান্তিরক্ষা"
+GK,Bangladesh Affairs,Organizations & Institutions,সংস্থা ও প্রতিষ্ঠান,Medium,150,M,M,M,M,L,-,M,M,M,M,M,M,M,M,M,M,"Govt bodies, NGOs, research institutes","সরকারি সংস্থা, এনজিও, গবেষণা প্রতিষ্ঠান"
+GK,Bangladesh Affairs,Bangladesh Current Affairs,বাংলাদেশ সাম্প্রতিক বিষয়াবলি,High,600,H,H,H,H,M,H,H,H,H,H,H,H,H,H,H,H,Last ~2 years: review and retire older ones,গত ~২ বছর: পুরোনো প্রশ্ন নিয়মিত হালনাগাদ হয়
+GK,International Affairs,Ancient Civilizations,প্রাচীন সভ্যতা,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Mesopotamia, Egypt, Indus, Greek, Roman, Chinese","মেসোপটেমিয়া, মিশর, সিন্ধু, গ্রিক, রোমান, চীনা"
+GK,International Affairs,Medieval & Modern World History,মধ্যযুগ ও আধুনিক বিশ্ব ইতিহাস,Medium,250,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Renaissance, French and Russian revolutions, empires","রেনেসাঁ, ফরাসি ও রুশ বিপ্লব, সাম্রাজ্য"
+GK,International Affairs,World War I & II,প্রথম ও দ্বিতীয় বিশ্বযুদ্ধ,High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,,
+GK,International Affairs,Cold War & After,স্নায়ুযুদ্ধ ও পরবর্তী বিশ্ব,Medium,150,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,"Cold War, Soviet collapse, unipolar world","স্নায়ুযুদ্ধ, সোভিয়েত পতন, এককেন্দ্রিক বিশ্ব"
+GK,International Affairs,Subcontinent History & Independence Movements,উপমহাদেশের ইতিহাস ও স্বাধীনতা আন্দোলন,Medium,200,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Indian National Congress, Muslim League, leaders","ভারতীয় জাতীয় কংগ্রেস, মুসলিম লীগ, নেতৃবৃন্দ"
+GK,International Affairs,United Nations: Structure & Charter,জাতিসংঘ: কাঠামো ও সনদ,High,350,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Main organs, Secretary-General, veto, charter","প্রধান অঙ্গসংস্থা, মহাসচিব, ভেটো, সনদ"
+GK,International Affairs,UN Specialized Agencies,জাতিসংঘের বিশেষায়িত সংস্থা,High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"UNESCO, WHO, ILO, FAO, UNICEF, UNHCR: HQs and heads","ইউনেস্কো, ডব্লিউএইচও, আইএলও, এফএও, ইউনিসেফ, ইউএনএইচসিআর: সদর দপ্তর ও প্রধান"
+GK,International Affairs,UN Peacekeeping,জাতিসংঘ শান্তিরক্ষা,Medium,150,M,M,-,-,-,-,-,-,M,M,M,M,-,-,M,M,Missions and Bangladesh's role,মিশনসমূহ ও বাংলাদেশের ভূমিকা
+GK,International Affairs,Regional Organizations,আঞ্চলিক সংস্থা,High,350,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"SAARC, ASEAN, BIMSTEC, EU, AU, GCC","সার্ক, আসিয়ান, বিমসটেক, ইইউ, এইউ, জিসিসি"
+GK,International Affairs,Political & Military Alliances,রাজনৈতিক ও সামরিক জোট,High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"NATO, OIC, Commonwealth, NAM, G7, G20, BRICS, SCO, QUAD","ন্যাটো, ওআইসি, কমনওয়েলথ, ন্যাম, জি-৭, জি-২০, ব্রিকস, এসসিও, কোয়াড"
+GK,International Affairs,International Financial Institutions,আন্তর্জাতিক আর্থিক প্রতিষ্ঠান,High,250,H,M,H,H,M,-,H,H,-,-,-,-,H,H,-,-,"IMF, World Bank, ADB, AIIB, WTO, IsDB","আইএমএফ, বিশ্বব্যাংক, এডিবি, এআইআইবি, ডব্লিউটিও, আইডিবি"
+GK,International Affairs,"Countries, Capitals & Currencies","দেশ, রাজধানী ও মুদ্রা",High,400,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Capitals, currencies, parliaments, news agencies","রাজধানী, মুদ্রা, আইনসভা, সংবাদ সংস্থা"
+GK,International Affairs,"Treaties, Agreements & Conferences","চুক্তি, সমঝোতা ও সম্মেলন",High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,,
+GK,International Affairs,International Conflicts,আন্তর্জাতিক সংঘাত,High,300,H,H,H,H,L,-,H,H,H,H,H,H,H,H,H,H,"Palestine, Ukraine, Kashmir, Myanmar, Korea","ফিলিস্তিন, ইউক্রেন, কাশ্মীর, মিয়ানমার, কোরিয়া"
+GK,International Affairs,World Leaders,বিশ্বনেতা,Medium,200,M,M,M,M,L,-,M,M,M,M,M,M,M,M,M,M,Heads of state and government,রাষ্ট্রপ্রধান ও সরকারপ্রধান
+GK,International Affairs,Nobel Prize & International Awards,নোবেল ও আন্তর্জাতিক পুরস্কার,High,250,H,H,H,H,L,H,H,H,H,H,H,H,H,H,H,H,"Nobel, Oscar, Booker, Magsaysay","নোবেল, অস্কার, বুকার, ম্যাগসাইসাই"
+GK,International Affairs,International Sports,আন্তর্জাতিক খেলাধুলা,Medium,200,M,M,M,M,L,-,M,M,M,M,M,M,M,M,M,M,"Olympics, football and cricket World Cups","অলিম্পিক, ফুটবল ও ক্রিকেট বিশ্বকাপ"
+GK,International Affairs,"Famous Books, People & Discoveries","বিখ্যাত গ্রন্থ, ব্যক্তি ও আবিষ্কার",Medium,150,M,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,,
+GK,International Affairs,World Economy & Trade,বিশ্ব অর্থনীতি ও বাণিজ্য,Medium,150,M,L,H,M,M,-,-,-,-,-,-,-,M,M,-,-,Trade blocs and global economic indicators,বাণিজ্য জোট ও বৈশ্বিক অর্থনৈতিক সূচক
+GK,International Affairs,International Days & Years,আন্তর্জাতিক দিবস ও বর্ষ,Medium,150,M,M,M,M,L,M,M,M,M,M,M,M,M,M,M,M,,
+GK,International Affairs,"World Firsts, Largest & Nicknames","বিশ্বে প্রথম, বৃহত্তম ও উপনাম",Medium,200,M,M,M,M,L,M,M,M,M,M,M,M,M,M,M,M,"Largest, smallest, first, nicknames of places","বৃহত্তম, ক্ষুদ্রতম, প্রথম, স্থানের উপনাম"
+GK,International Affairs,International Current Affairs,আন্তর্জাতিক সাম্প্রতিক বিষয়াবলি,High,500,H,H,H,H,M,H,H,H,H,H,H,H,H,H,H,H,Last ~2 years: review and retire older ones,গত ~২ বছর: পুরোনো প্রশ্ন নিয়মিত হালনাগাদ হয়
+GK,Economy & Banking,Economics Basics,অর্থনীতির মৌলিক ধারণা,Medium,200,M,M,H,H,H,-,L,L,-,-,M,M,H,H,M,M,"Demand and supply, inflation, GDP and national income, fiscal and monetary policy concepts","চাহিদা ও যোগান, মুদ্রাস্ফীতি, জিডিপি ও জাতীয় আয়, রাজস্বনীতি ও মুদ্রানীতির ধারণা"
+GK,Economy & Banking,Banking Terms & Concepts,ব্যাংকিং পরিভাষা ও ধারণা,Medium,250,L,L,H,H,H,-,-,-,-,-,L,L,H,H,L,L,"CRR, SLR, repo, bank rate, L/C, NPL, Basel, deposits and loans, mobile financial services","সিআরআর, এসএলআর, রেপো, ব্যাংক রেট, এলসি, খেলাপি ঋণ, ব্যাসেল, আমানত ও ঋণ, মোবাইল আর্থিক সেবা"
+Math,Arithmetic,Number System & Divisibility,সংখ্যা পদ্ধতি ও বিভাজ্যতা,High,400,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,"Natural, prime, rational numbers, remainders, digits","স্বাভাবিক, মৌলিক, মূলদ সংখ্যা, ভাগশেষ, অঙ্ক"
+Math,Arithmetic,LCM & HCF,ল.সা.গু ও গ.সা.গু,High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Fractions & Decimals,ভগ্নাংশ ও দশমিক,Medium,200,L,M,H,H,H,H,-,-,M,M,M,M,H,H,M,M,,
+Math,Arithmetic,Square & Cube Roots,বর্গমূল ও ঘনমূল,Medium,150,L,M,M,M,M,M,-,-,M,M,M,M,M,M,M,M,Including surds,করণীসহ
+Math,Arithmetic,Simplification,সরলীকরণ,Medium,150,L,M,H,H,H,H,-,-,M,M,M,M,H,H,M,M,BODMAS,BODMAS নিয়ম
+Math,Arithmetic,Percentage,শতকরা,High,350,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Profit & Loss,লাভ-ক্ষতি,High,350,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,Including discount,বাট্টাসহ
+Math,Arithmetic,Ratio & Proportion,অনুপাত ও সমানুপাত,High,300,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Partnership,অংশীদারি কারবার,Medium,100,L,M,H,H,H,-,-,-,M,M,M,M,H,H,M,M,,
+Math,Arithmetic,Mixture & Alligation,মিশ্রণ,Medium,100,L,M,H,H,H,-,-,-,M,M,M,M,H,H,M,M,,
+Math,Arithmetic,Average,গড়,High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Ages,বয়স,Medium,150,L,M,H,H,H,M,-,-,M,M,M,M,H,H,M,M,,
+Math,Arithmetic,Simple Interest,সরল মুনাফা,High,200,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Compound Interest,চক্রবৃদ্ধি মুনাফা,High,150,H,H,H,H,H,-,-,-,H,M,H,H,H,H,H,H,,
+Math,Arithmetic,Time & Work,সময় ও কাজ,High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Pipes & Cisterns,নল ও চৌবাচ্চা,Medium,100,L,M,M,M,M,-,-,-,M,M,M,M,M,M,M,M,,
+Math,Arithmetic,"Speed, Time & Distance","গতিবেগ, সময় ও দূরত্ব",High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,,
+Math,Arithmetic,Trains & Boats,ট্রেন ও নৌকা-স্রোত,Medium,150,L,M,H,H,H,-,-,-,M,M,M,M,H,H,M,M,Trains and boats and streams,"ট্রেন, নৌকা ও স্রোতের অঙ্ক"
+Math,Algebra,Algebraic Expressions & Identities,বীজগাণিতিক রাশি ও সূত্র,High,300,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,"(a+b)², a³+b³, finding values","(a+b)², a³+b³, মান নির্ণয়"
+Math,Algebra,Factorization,উৎপাদকে বিশ্লেষণ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,,
+Math,Algebra,Linear Equations,সরল সমীকরণ,High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,Including word problems,কথায় প্রকাশিত সমস্যাসহ
+Math,Algebra,Quadratic Equations,দ্বিঘাত সমীকরণ,Medium,200,M,L,M,M,M,-,M,M,-,-,-,-,M,M,-,-,,
+Math,Algebra,Inequalities,অসমতা,Medium,100,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Math,Algebra,Indices,সূচক,High,200,H,H,H,H,H,-,H,H,H,L,H,H,H,H,H,H,,
+Math,Algebra,Logarithms,লগারিদম,High,200,H,M,H,H,H,-,H,H,-,-,-,-,H,H,-,-,,
+Math,Algebra,Series & Sequences,ধারা ও অনুক্রম,High,250,H,H,H,H,H,-,H,H,H,L,H,H,H,H,H,H,Arithmetic and geometric series,সমান্তর ও গুণোত্তর ধারা
+Math,Algebra,Sets & Venn Diagrams,সেট ও ভেনচিত্র,High,200,H,H,H,H,H,-,H,H,H,L,H,H,H,H,H,H,,
+Math,Algebra,Functions & Relations,ফাংশন ও অন্বয়,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Math,Algebra,Permutation & Combination,বিন্যাস ও সমাবেশ,Medium,150,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Math,Algebra,Probability,সম্ভাবনা,Medium,150,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Math,Algebra,Statistics,পরিসংখ্যান,Medium,150,M,L,M,M,M,-,M,M,-,-,-,-,M,M,-,-,"Mean, median, mode","গড়, মধ্যক, প্রচুরক"
+Math,Geometry,Lines & Angles,রেখা ও কোণ,High,200,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,,
+Math,Geometry,Triangles,ত্রিভুজ,High,350,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,"Properties, Pythagoras, congruence, similarity","বৈশিষ্ট্য, পিথাগোরাস, সর্বসমতা, সদৃশতা"
+Math,Geometry,Quadrilaterals & Polygons,চতুর্ভুজ ও বহুভুজ,High,250,H,H,-,-,-,H,H,H,H,H,H,H,-,-,H,H,,
+Math,Geometry,Circles,বৃত্ত,High,200,H,H,H,H,H,-,H,H,H,H,H,H,H,H,H,H,,
+Math,Geometry,Coordinate Geometry,স্থানাঙ্ক জ্যামিতি,Low,100,L,-,L,L,L,-,-,-,-,-,-,-,L,L,-,-,,
+Math,Geometry,Area & Perimeter,ক্ষেত্রফল ও পরিসীমা,High,250,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,H,Plane figures,সমতলীয় ক্ষেত্র
+Math,Geometry,Volume & Surface Area,আয়তন ও পৃষ্ঠতলের ক্ষেত্রফল,Medium,200,M,M,M,M,M,-,-,-,M,M,M,M,M,M,M,M,"Cube, cuboid, cylinder, cone, sphere","ঘনক, আয়তঘন, বেলন, কোণক, গোলক"
+Math,Geometry,Trigonometric Ratios & Identities,ত্রিকোণমিতিক অনুপাত ও অভেদ,Medium,200,M,L,-,-,-,-,M,M,-,-,-,-,-,-,-,-,,
+Math,Geometry,Heights & Distances,উচ্চতা ও দূরত্ব,Medium,100,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Math,Data,Data Interpretation,উপাত্ত বিশ্লেষণ,Medium,200,M,L,H,H,H,-,-,-,-,-,-,-,H,H,-,-,"Tables, bar charts, pie charts","সারণি, স্তম্ভলেখ, পাই চিত্র"
+Mental Ability,Verbal Reasoning,Verbal Analogy,শব্দ সাদৃশ্য,High,250,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Verbal Reasoning,Classification & Odd One Out,শ্রেণিকরণ ও বেমানান নির্ণয়,High,250,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Verbal Reasoning,Coding-Decoding,কোডিং-ডিকোডিং,High,250,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Verbal Reasoning,Blood Relations,রক্তের সম্পর্ক,High,200,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Verbal Reasoning,Direction Sense,দিক নির্ণয়,High,200,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Verbal Reasoning,Seating Arrangement & Ranking,আসন বিন্যাস ও ক্রম নির্ণয়,Medium,250,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Mental Ability,Verbal Reasoning,Syllogism,সিলোজিজম (ন্যায়অনুমান),Medium,200,M,L,M,M,M,-,-,-,-,-,-,-,M,M,-,-,,
+Mental Ability,Verbal Reasoning,Statements & Conclusions,বিবৃতি ও সিদ্ধান্ত,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,L,L,-,-,"Assumptions, arguments, courses of action","অনুমান, যুক্তি, করণীয় নির্ধারণ"
+Mental Ability,Numerical Reasoning,Number Series,সংখ্যা ধারা,High,300,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Numerical Reasoning,Letter & Alphanumeric Series,বর্ণ ও বর্ণ-সংখ্যা ধারা,High,200,H,M,M,M,M,-,-,-,M,-,M,M,M,M,M,M,,
+Mental Ability,Numerical Reasoning,Clock,ঘড়ি,Medium,150,M,L,L,L,L,-,-,-,L,-,L,L,L,L,L,L,,
+Mental Ability,Numerical Reasoning,Calendar,ক্যালেন্ডার,Medium,150,M,L,L,L,L,-,-,-,L,-,L,L,L,L,L,L,,
+Mental Ability,Numerical Reasoning,Mathematical Operations & Symbols,গাণিতিক প্রক্রিয়া ও প্রতীক,Medium,100,M,L,L,L,L,-,-,-,-,-,-,-,L,L,-,-,,
+Mental Ability,Problem Solving,Logical Puzzles,যৌক্তিক ধাঁধা,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,L,L,-,-,,
+Mental Ability,Problem Solving,Mechanical Reasoning,যান্ত্রিক দক্ষতা,Medium,120,M,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,"Gears, levers, pulleys, simple machines","গিয়ার, লিভার, কপিকল, সরল যন্ত্র"
+Mental Ability,Spatial Ability,Figure Series & Patterns,চিত্র ধারা ও প্যাটার্ন,Medium,150,M,L,L,L,L,-,-,-,-,-,-,-,L,L,-,-,Needs images,ছবিসহ প্রশ্ন
+Mental Ability,Spatial Ability,Cubes & Dice,ঘনক ও লুডুর ছক্কা,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
+Mental Ability,Spatial Ability,Mirror & Water Images,দর্পণ ও জলে প্রতিবিম্ব,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
+Mental Ability,Spatial Ability,Counting Figures,চিত্র গণনা,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
+Mental Ability,Spatial Ability,Paper Folding & Embedded Figures,কাগজ ভাঁজ ও লুকানো চিত্র,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Needs images,ছবিসহ প্রশ্ন
+Science,Physics,Units & Measurement,একক ও পরিমাপ,Medium,150,M,L,-,-,-,L,L,L,L,L,L,L,-,-,L,L,"SI units, instruments","এসআই একক, পরিমাপ যন্ত্র"
+Science,Physics,Motion & Force,গতি ও বল,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Newton's laws, friction, momentum","নিউটনের সূত্র, ঘর্ষণ, ভরবেগ"
+Science,Physics,"Work, Energy & Power","কাজ, শক্তি ও ক্ষমতা",Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,-,-,L,L,,
+Science,Physics,Gravitation,মহাকর্ষ ও অভিকর্ষ,Medium,120,M,L,-,-,-,-,L,L,L,L,L,L,-,-,L,L,,
+Science,Physics,Properties of Matter,পদার্থের ধর্ম,Medium,120,M,L,-,-,-,-,L,L,L,L,L,L,-,-,L,L,"Pressure, density, buoyancy, surface tension","চাপ, ঘনত্ব, প্লবতা, পৃষ্ঠটান"
+Science,Physics,Heat & Temperature,তাপ ও তাপমাত্রা,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+Science,Physics,Light & Optics,আলো,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Reflection, refraction, lenses, colours","প্রতিফলন, প্রতিসরণ, লেন্স, বর্ণ"
+Science,Physics,Sound & Waves,শব্দ ও তরঙ্গ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+Science,Physics,Electricity,বিদ্যুৎ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Current, resistance, circuits, units","প্রবাহ, রোধ, বর্তনী, একক"
+Science,Physics,Magnetism & Electromagnetism,চুম্বকত্ব ও তড়িৎচুম্বক,Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,-,-,L,L,,
+Science,Physics,Modern Physics,আধুনিক পদার্থবিজ্ঞান,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"Atom, radioactivity, nuclear energy, semiconductors","পরমাণু, তেজস্ক্রিয়তা, পারমাণবিক শক্তি, অর্ধপরিবাহী"
+Science,Physics,Astronomy & Solar System,জ্যোতির্বিজ্ঞান ও সৌরজগৎ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Planets, satellites, space missions","গ্রহ, উপগ্রহ, মহাকাশ অভিযান"
+Science,Chemistry,States of Matter,পদার্থের অবস্থা,Medium,120,M,L,-,-,-,L,L,L,-,-,-,-,-,-,-,-,,
+Science,Chemistry,Atomic Structure & Periodic Table,পরমাণুর গঠন ও পর্যায় সারণি,High,200,H,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,,
+Science,Chemistry,"Elements, Compounds & Gases","মৌল, যৌগ ও গ্যাস",High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Metals, non-metals, alloys, important gases","ধাতু, অধাতু, সংকর ধাতু, গুরুত্বপূর্ণ গ্যাস"
+Science,Chemistry,"Chemical Reactions, Acids, Bases & Salts","রাসায়নিক বিক্রিয়া, এসিড, ক্ষার ও লবণ",High,200,H,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"pH, oxidation, chemical changes","pH, জারণ, রাসায়নিক পরিবর্তন"
+Science,Chemistry,Everyday Chemistry,দৈনন্দিন রসায়ন,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Fertilizers, soap, fuels, plastics, food additives","সার, সাবান, জ্বালানি, প্লাস্টিক, খাদ্য সংযোজক"
+Science,Chemistry,Organic Chemistry Basics,জৈব রসায়নের মৌলিক ধারণা,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Science,Biology,Cells & Classification of Life,কোষ ও জীবের শ্রেণিবিন্যাস,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+Science,Biology,Plant Life,উদ্ভিদজগৎ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Photosynthesis, plant parts, scientific names","সালোকসংশ্লেষণ, উদ্ভিদের অঙ্গ, বৈজ্ঞানিক নাম"
+Science,Biology,Animal Life,প্রাণিজগৎ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Classification, scientific names, characteristics","শ্রেণিবিন্যাস, বৈজ্ঞানিক নাম, বৈশিষ্ট্য"
+Science,Biology,Microorganisms,অণুজীব,High,150,H,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Bacteria, viruses, fungi","ব্যাকটেরিয়া, ভাইরাস, ছত্রাক"
+Science,Biology,Genetics & Evolution,বংশগতি ও বিবর্তন,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"DNA, heredity, blood groups","ডিএনএ, বংশগতি, রক্তের গ্রুপ"
+Science,Biology,Human Body Systems,মানবদেহ,High,350,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Digestion, blood, heart, nervous system, glands","পরিপাক, রক্ত, হৃৎপিণ্ড, স্নায়ুতন্ত্র, গ্রন্থি"
+Science,Biology,"Nutrition, Vitamins & Minerals","পুষ্টি, ভিটামিন ও খনিজ",High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,,
+Science,Biology,Diseases & Health,রোগ ও স্বাস্থ্য,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Causes, vaccines, epidemics","রোগের কারণ, টিকা, মহামারি"
+Science,Biology,Biotechnology,জীবপ্রযুক্তি,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Science,General,Inventions & Discoveries,আবিষ্কার ও উদ্ভাবন,High,200,H,M,M,M,-,M,M,M,M,M,M,M,M,M,M,M,Inventors and scientists,আবিষ্কারক ও বিজ্ঞানী
+Science,General,Everyday Science,দৈনন্দিন বিজ্ঞান,Medium,150,M,L,-,-,-,M,L,L,L,L,L,L,-,-,L,L,Science behind daily-life things,দৈনন্দিন জীবনের পেছনের বিজ্ঞান
+ICT,Fundamentals,Computer Basics & History,কম্পিউটারের মৌলিক ধারণা ও ইতিহাস,High,300,H,H,H,H,H,M,M,M,H,H,H,H,M,M,M,H,,
+ICT,Fundamentals,Generations & Types of Computers,কম্পিউটারের প্রজন্ম ও প্রকারভেদ,Medium,150,M,M,M,M,M,-,L,L,M,M,M,M,L,L,L,M,,
+ICT,Hardware,Input & Output Devices,ইনপুট ও আউটপুট যন্ত্র,High,250,H,H,H,H,H,M,M,M,H,H,H,H,M,M,M,H,,
+ICT,Hardware,"CPU, Memory & Storage","সিপিইউ, মেমোরি ও স্টোরেজ",High,350,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"Processor, RAM, ROM, cache, storage units","প্রসেসর, র‍্যাম, রম, ক্যাশ, স্টোরেজের একক"
+ICT,Fundamentals,Number Systems & Codes,সংখ্যা পদ্ধতি ও কোড,High,300,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"Binary, octal, hex, ASCII, Unicode","বাইনারি, অক্টাল, হেক্সাডেসিমাল, ASCII, ইউনিকোড"
+ICT,Fundamentals,Logic Gates & Boolean Algebra,লজিক গেট ও বুলিয়ান অ্যালজেবরা,High,200,H,M,H,H,H,-,M,M,-,-,-,-,M,M,-,-,,
+ICT,Software,Software Basics,সফটওয়্যারের মৌলিক ধারণা,High,200,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"System vs application software, licences","সিস্টেম ও অ্যাপ্লিকেশন সফটওয়্যার, লাইসেন্স"
+ICT,Software,Operating Systems,অপারেটিং সিস্টেম,Medium,200,M,M,M,M,M,-,L,L,M,M,M,M,L,L,L,M,,
+ICT,Software,MS Office & Productivity Tools,এমএস অফিস ও প্রোডাক্টিভিটি টুল,High,300,L,H,H,H,H,M,-,-,H,H,H,H,M,M,M,H,"Word, Excel, PowerPoint, shortcuts","ওয়ার্ড, এক্সেল, পাওয়ারপয়েন্ট, শর্টকাট"
+ICT,Software,Programming Languages & Concepts,প্রোগ্রামিং ভাষা ও ধারণা,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,L,L,-,-,,
+ICT,Software,Database & SQL,ডেটাবেজ ও এসকিউএল,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,L,L,-,-,,
+ICT,Networking,Data Communication,ডেটা কমিউনিকেশন,Medium,200,M,L,M,M,M,-,L,L,-,-,-,-,L,L,-,-,"Transmission modes, media, bandwidth","ট্রান্সমিশন মোড, মাধ্যম, ব্যান্ডউইথ"
+ICT,Networking,Network Types & Topology,নেটওয়ার্কের ধরন ও টপোলজি,High,250,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"LAN, MAN, WAN, topologies, devices","ল্যান, ম্যান, ওয়ান, টপোলজি, নেটওয়ার্ক যন্ত্র"
+ICT,Networking,Internet & Web,ইন্টারনেট ও ওয়েব,High,300,H,H,H,H,H,M,M,M,H,H,H,H,M,M,M,H,"Protocols, IP, DNS, browsers, HTML","প্রোটোকল, আইপি, ডিএনএস, ব্রাউজার, এইচটিএমএল"
+ICT,Networking,Email & Social Media,ইমেইল ও সামাজিক মাধ্যম,Medium,100,L,M,M,M,M,L,-,-,M,M,M,M,L,L,L,M,,
+ICT,Networking,Mobile & Wireless Technology,মোবাইল ও তারবিহীন প্রযুক্তি,Medium,150,M,L,M,M,M,-,L,L,-,-,-,-,L,L,-,-,"2G–5G, Wi-Fi, Bluetooth, satellites","২জি–৫জি, ওয়াই-ফাই, ব্লুটুথ, স্যাটেলাইট"
+ICT,Modern ICT,Cyber Security & Cyber Crime,সাইবার নিরাপত্তা ও সাইবার অপরাধ,High,250,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"Virus, malware, phishing, encryption","ভাইরাস, ম্যালওয়্যার, ফিশিং, এনক্রিপশন"
+ICT,Modern ICT,Artificial Intelligence & Machine Learning,কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং,High,300,H,H,H,H,H,L,M,M,H,H,H,H,M,M,M,H,"AI history and the Turing test, machine learning types (supervised, unsupervised, reinforcement), neural networks and deep learning, generative AI and chatbots (ChatGPT, LLMs), AI applications and terms","এআই-এর ইতিহাস ও টুরিং টেস্ট, মেশিন লার্নিংয়ের ধরন (সুপারভাইজড, আনসুপারভাইজড, রিইনফোর্সমেন্ট), নিউরাল নেটওয়ার্ক ও ডিপ লার্নিং, জেনারেটিভ এআই ও চ্যাটবট (চ্যাটজিপিটি, এলএলএম), এআই-এর প্রয়োগ ও পরিভাষা"
+ICT,Modern ICT,Emerging Technologies,উদীয়মান প্রযুক্তি,High,200,H,H,H,H,H,-,M,M,H,H,H,H,M,M,M,H,"IoT, blockchain and cryptocurrency, cloud computing, big data, robotics, VR/AR, quantum computing, 4th Industrial Revolution","আইওটি, ব্লকচেইন ও ক্রিপ্টোকারেন্সি, ক্লাউড কম্পিউটিং, বিগ ডেটা, রোবটিক্স, ভিআর/এআর, কোয়ান্টাম কম্পিউটিং, চতুর্থ শিল্পবিপ্লব"
+ICT,Modern ICT,E-Governance & Digital Services,ই-গভর্নেন্স ও ডিজিটাল সেবা,Medium,150,M,M,M,M,M,-,-,-,M,M,M,M,L,L,L,M,"Digital Bangladesh, Smart Bangladesh 2041, a2i, online govt services","ডিজিটাল বাংলাদেশ, স্মার্ট বাংলাদেশ ২০৪১, এটুআই, অনলাইন সরকারি সেবা"
+ICT,Modern ICT,ICT Laws & Ethics,আইসিটি আইন ও নৈতিকতা,Medium,100,M,M,-,-,-,-,-,-,M,M,M,M,-,-,L,M,"ICT Act, cyber security law, intellectual property","আইসিটি আইন, সাইবার নিরাপত্তা আইন, মেধাস্বত্ব"
+ICT,Fundamentals,ICT Abbreviations & Terms,আইসিটি সংক্ষিপ্ত রূপ ও পরিভাষা,High,200,H,H,H,H,H,M,M,M,H,H,H,H,M,M,M,H,Full forms and meanings,পূর্ণরূপ ও অর্থ
+Geography,Physical Geography,Earth & Universe,পৃথিবী ও মহাবিশ্ব,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Earth's layers, latitude and longitude, time zones","পৃথিবীর স্তর, অক্ষাংশ ও দ্রাঘিমাংশ, সময় অঞ্চল"
+Geography,Physical Geography,"Landforms, Rocks & Soils","ভূমিরূপ, শিলা ও মৃত্তিকা",Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,-,-,-,-,,
+Geography,Physical Geography,Atmosphere & Weather,বায়ুমণ্ডল ও আবহাওয়া,High,200,H,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Layers of the atmosphere, winds, rainfall","বায়ুমণ্ডলের স্তর, বায়ুপ্রবাহ, বৃষ্টিপাত"
+Geography,Physical Geography,Climate Zones,জলবায়ু অঞ্চল,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,-,-,-,-,,
+Geography,Physical Geography,"Oceans, Seas & Currents","মহাসাগর, সাগর ও স্রোত",Medium,150,M,L,-,-,-,-,L,L,L,L,L,L,-,-,L,L,,
+Geography,World Geography,"Continents, Rivers, Mountains & Straits","মহাদেশ, নদী, পর্বত ও প্রণালী",High,300,H,M,M,M,-,M,M,M,M,M,M,M,M,M,M,M,"World physical features, borders","বিশ্বের প্রাকৃতিক বৈশিষ্ট্য, সীমানা"
+Geography,World Geography,Population & Urbanization,জনসংখ্যা ও নগরায়ণ,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Geography,World Geography,World Natural Resources,বিশ্বের প্রাকৃতিক সম্পদ,Low,100,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,"Oil, minerals, major producers","তেল, খনিজ, প্রধান উৎপাদনকারী দেশ"
+Geography,Bangladesh Geography,"Bangladesh: Location, Area & Borders","বাংলাদেশ: অবস্থান, আয়তন ও সীমানা",High,200,H,M,M,M,-,M,M,M,M,M,M,M,M,M,M,M,,
+Geography,Bangladesh Geography,"Bangladesh: Rivers, Haors & Wetlands","বাংলাদেশ: নদী, হাওর ও জলাভূমি",High,250,H,M,M,M,-,M,M,M,M,M,M,M,M,M,M,M,,
+Geography,Bangladesh Geography,"Bangladesh: Hills, Islands & Forests","বাংলাদেশ: পাহাড়, দ্বীপ ও বন",High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Natural regions, Sundarbans, Saint Martin's","প্রাকৃতিক অঞ্চল, সুন্দরবন, সেন্টমার্টিন"
+Geography,Bangladesh Geography,Bangladesh: Climate & Seasons,বাংলাদেশ: জলবায়ু ও ঋতু,Medium,100,M,L,-,-,-,L,L,L,-,-,-,-,-,-,-,-,,
+Geography,Environment,Environment & Pollution,পরিবেশ ও দূষণ,High,200,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Air, water, soil and noise pollution, ozone layer","বায়ু, পানি, মাটি ও শব্দদূষণ, ওজোন স্তর"
+Geography,Environment,Climate Change & Global Warming,জলবায়ু পরিবর্তন ও বৈশ্বিক উষ্ণায়ন,High,250,H,M,M,M,-,-,M,M,M,M,M,M,M,M,M,M,"Greenhouse gases, sea-level rise, impact on Bangladesh","গ্রিনহাউস গ্যাস, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, বাংলাদেশের ওপর প্রভাব"
+Geography,Environment,International Climate Agreements,আন্তর্জাতিক জলবায়ু চুক্তি,High,200,H,M,M,M,-,-,M,M,M,M,M,M,M,M,M,M,"COP, Kyoto, Paris, IPCC, UNFCCC","কপ, কিয়োটো, প্যারিস, আইপিসিসি, ইউএনএফসিসিসি"
+Geography,Environment,Biodiversity & Conservation,জীববৈচিত্র্য ও সংরক্ষণ,Medium,150,M,L,-,-,-,-,L,L,-,-,-,-,-,-,-,-,"Protected areas, Ramsar sites, endangered species","সংরক্ষিত এলাকা, রামসার সাইট, বিপন্ন প্রজাতি"
+Geography,Disaster Management,Natural Disasters,প্রাকৃতিক দুর্যোগ,High,250,H,M,-,-,-,M,M,M,M,M,M,M,-,-,M,M,"Cyclone, flood, earthquake, tsunami, drought","ঘূর্ণিঝড়, বন্যা, ভূমিকম্প, সুনামি, খরা"
+Geography,Disaster Management,Disaster Management in Bangladesh,বাংলাদেশের দুর্যোগ ব্যবস্থাপনা,High,200,H,M,-,-,-,-,M,M,M,M,M,M,-,-,M,M,"Policy, Standing Orders on Disaster, warning signals, shelters","নীতি, দুর্যোগবিষয়ক স্থায়ী আদেশাবলি, সতর্কসংকেত, আশ্রয়কেন্দ্র"
+Geography,Physical Geography,"Maps, GIS & Remote Sensing","মানচিত্র, জিআইএস ও দূর অনুধাবন",Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Ethics & Values,Ethics: Concepts & Philosophers,নৈতিকতা: ধারণা ও দার্শনিক,High,200,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,"Branches of ethics, Plato, Aristotle, Kant","নীতিবিদ্যার শাখা, প্লেটো, অ্যারিস্টটল, কান্ট"
+Ethics,Ethics & Values,Values & Morality,মূল্যবোধ ও নৈতিকতা,High,200,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,"Types of values, sources of morality","মূল্যবোধের প্রকারভেদ, নৈতিকতার উৎস"
+Ethics,Ethics & Values,"Religion, Culture & Values","ধর্ম, সংস্কৃতি ও মূল্যবোধ",Medium,100,M,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Ethics & Values,Family & Social Values,পরিবার ও সামাজিক মূল্যবোধ,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Socialization and the family's role,সামাজিকীকরণ ও পরিবারের ভূমিকা
+Ethics,Ethics & Values,Emotional Intelligence & Leadership,আবেগীয় বুদ্ধিমত্তা ও নেতৃত্ব,Low,80,L,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Good Governance,Good Governance: Concepts & Elements,সুশাসন: ধারণা ও উপাদান,High,250,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Good Governance,"Rule of Law, Human Rights & Democracy","আইনের শাসন, মানবাধিকার ও গণতন্ত্র",High,200,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Good Governance,"Accountability, Transparency & RTI","জবাবদিহি, স্বচ্ছতা ও তথ্য অধিকার",High,150,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Right to Information Act,তথ্য অধিকার আইন
+Ethics,Good Governance,National Integrity Strategy,জাতীয় শুদ্ধাচার কৌশল,High,150,H,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+Ethics,Good Governance,Corruption & Anti-Corruption,দুর্নীতি ও দুর্নীতি দমন,Medium,150,M,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,Anti-Corruption Commission,দুর্নীতি দমন কমিশন
+Ethics,Good Governance,Public Service Ethics,জনসেবার নৈতিকতা,Medium,150,M,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,"Code of conduct, civil service values","আচরণবিধি, সিভিল সার্ভিসের মূল্যবোধ"
+Ethics,Good Governance,E-Governance & Citizen Charter,ই-গভর্নেন্স ও সিটিজেন চার্টার,Medium,100,M,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,,
+CSE,Programming,C Programming,সি প্রোগ্রামিং,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,-,"Data types, operators, control flow, loops, functions, arrays, pointers, strings, structures; ""what is the output?"" questions","ডেটা টাইপ, অপারেটর, কন্ট্রোল ফ্লো, লুপ, ফাংশন, অ্যারে, পয়েন্টার, স্ট্রিং, স্ট্রাকচার; ""আউটপুট কী হবে?"" ধরনের প্রশ্ন"
+CSE,Programming,Object-Oriented Programming,অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,-,"Class, object, constructor, inheritance, polymorphism, encapsulation, abstraction, interfaces (C++/Java)","ক্লাস, অবজেক্ট, কনস্ট্রাক্টর, ইনহেরিট্যান্স, পলিমরফিজম, এনক্যাপসুলেশন, অ্যাবস্ট্রাকশন, ইন্টারফেস (সি++/জাভা)"
+CSE,Programming,Java & Python Basics,জাভা ও পাইথন,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,M,-,"Syntax, data types, collections, exception handling, simple programs","সিনট্যাক্স, ডেটা টাইপ, কালেকশন, এক্সেপশন হ্যান্ডলিং, ছোট প্রোগ্রাম"
+CSE,Data Structures & Algorithms,Data Structures,ডেটা স্ট্রাকচার,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,-,"Array, linked list, stack, queue, tree, binary search tree, heap, hashing, graph","অ্যারে, লিংকড লিস্ট, স্ট্যাক, কিউ, ট্রি, বাইনারি সার্চ ট্রি, হিপ, হ্যাশিং, গ্রাফ"
+CSE,Data Structures & Algorithms,Algorithms & Complexity,অ্যালগরিদম ও জটিলতা,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,-,"Big-O, searching, sorting, recursion, greedy, divide and conquer, dynamic programming, BFS/DFS, shortest path, MST","বিগ-ও, সার্চিং, সর্টিং, রিকার্সন, গ্রিডি, ডিভাইড অ্যান্ড কনকার, ডায়নামিক প্রোগ্রামিং, বিএফএস/ডিএফএস, শর্টেস্ট পাথ, এমএসটি"
+CSE,Database,Database Design & Normalization,ডেটাবেজ ডিজাইন ও নরমালাইজেশন,High,250,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,L,"ER model, keys, relational model, normal forms (1NF–BCNF), transactions, ACID, indexing","ইআর মডেল, কি, রিলেশনাল মডেল, নরমাল ফর্ম (১এনএফ–বিসিএনএফ), ট্রানজেকশন, এসিআইডি, ইনডেক্সিং"
+CSE,Database,SQL Queries,এসকিউএল কোয়েরি,High,250,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,L,"SELECT, WHERE, JOIN, GROUP BY, HAVING, subqueries, DDL and DML, views","সিলেক্ট, হোয়্যার, জয়েন, গ্রুপ বাই, হ্যাভিং, সাবকোয়েরি, ডিডিএল ও ডিএমএল, ভিউ"
+CSE,Systems,Operating System Concepts,অপারেটিং সিস্টেমের ধারণা,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,-,"Process, thread, CPU scheduling, synchronisation, deadlock, memory management, paging, virtual memory, file systems","প্রসেস, থ্রেড, সিপিইউ শিডিউলিং, সিনক্রোনাইজেশন, ডেডলক, মেমোরি ব্যবস্থাপনা, পেজিং, ভার্চুয়াল মেমোরি, ফাইল সিস্টেম"
+CSE,Systems,Computer Architecture & Organization,কম্পিউটার আর্কিটেকচার ও অর্গানাইজেশন,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,M,-,"CPU, instruction cycle, addressing modes, pipelining, cache, memory hierarchy, I/O","সিপিইউ, ইনস্ট্রাকশন সাইকেল, অ্যাড্রেসিং মোড, পাইপলাইনিং, ক্যাশ, মেমোরি হায়ারার্কি, ইনপুট/আউটপুট"
+CSE,Systems,Digital Logic Design,ডিজিটাল লজিক ডিজাইন,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,M,-,"Number systems, Boolean algebra, K-map, combinational circuits, flip-flops, counters, registers","সংখ্যা পদ্ধতি, বুলিয়ান অ্যালজেবরা, কে-ম্যাপ, কম্বিনেশনাল সার্কিট, ফ্লিপ-ফ্লপ, কাউন্টার, রেজিস্টার"
+CSE,Systems,Microprocessor & Assembly,মাইক্রোপ্রসেসর ও অ্যাসেম্বলি,Low,100,-,-,-,-,-,-,-,-,-,-,-,-,L,L,L,-,"8086 architecture, registers, instructions, interrupts","৮০৮৬ আর্কিটেকচার, রেজিস্টার, ইনস্ট্রাকশন, ইন্টারাপ্ট"
+CSE,Networking & Security,Computer Networks,কম্পিউটার নেটওয়ার্ক,High,300,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,L,"OSI and TCP/IP layers, IP addressing and subnetting, routing, TCP vs UDP, HTTP, DNS, DHCP, FTP, SMTP, network devices","ওএসআই ও টিসিপি/আইপি স্তর, আইপি অ্যাড্রেস ও সাবনেটিং, রাউটিং, টিসিপি বনাম ইউডিপি, এইচটিটিপি, ডিএনএস, ডিএইচসিপি, এফটিপি, এসএমটিপি, নেটওয়ার্ক যন্ত্র"
+CSE,Networking & Security,Information Security & Cryptography,তথ্য নিরাপত্তা ও ক্রিপ্টোগ্রাফি,High,250,-,-,-,-,-,-,-,-,-,-,-,-,H,H,H,L,"CIA triad, symmetric and public-key encryption, hashing, digital signatures, firewalls, common attacks (SQL injection, XSS, DoS)","সিআইএ ট্রায়াড, সিমেট্রিক ও পাবলিক-কি এনক্রিপশন, হ্যাশিং, ডিজিটাল সিগনেচার, ফায়ারওয়াল, সাধারণ আক্রমণ (এসকিউএল ইনজেকশন, এক্সএসএস, ডস)"
+CSE,Software Engineering & Web,Software Engineering,সফটওয়্যার ইঞ্জিনিয়ারিং,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,H,-,"SDLC, waterfall and agile models, requirements, UML diagrams, testing types, version control (Git)","এসডিএলসি, ওয়াটারফল ও অ্যাজাইল মডেল, রিকোয়ারমেন্ট, ইউএমএল ডায়াগ্রাম, টেস্টিংয়ের ধরন, ভার্সন কন্ট্রোল (গিট)"
+CSE,Software Engineering & Web,Web Technologies,ওয়েব প্রযুক্তি,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,H,L,"HTML, CSS, JavaScript, HTTP methods and status codes, client–server, REST APIs, PHP basics","এইচটিএমএল, সিএসএস, জাভাস্ক্রিপ্ট, এইচটিটিপি মেথড ও স্ট্যাটাস কোড, ক্লায়েন্ট–সার্ভার, রেস্ট এপিআই, পিএইচপির মৌলিক ধারণা"
+CSE,Theory,Discrete Mathematics,বিচ্ছিন্ন গণিত,Medium,200,-,-,-,-,-,-,-,-,-,-,-,-,M,M,M,-,"Sets, propositional logic, relations, functions, counting and combinatorics, graph theory, recurrences","সেট, প্রপোজিশনাল লজিক, রিলেশন, ফাংশন, গণনা ও বিন্যাস-সমাবেশ, গ্রাফ তত্ত্ব, রিকারেন্স"
+CSE,Theory,Theory of Computation & Compilers,থিওরি অব কম্পিউটেশন ও কম্পাইলার,Low,100,-,-,-,-,-,-,-,-,-,-,-,-,L,L,L,-,"Finite automata, regular expressions, context-free grammars, Turing machines, compiler phases","ফাইনাইট অটোমেটা, রেগুলার এক্সপ্রেশন, কনটেক্সট-ফ্রি গ্রামার, টুরিং মেশিন, কম্পাইলারের ধাপ"
+CSE,Theory,Numerical Methods & Probability,নিউমেরিক্যাল মেথড ও সম্ভাবনা,Low,100,-,-,-,-,-,-,-,-,-,-,-,-,L,L,L,-,"Bisection, Newton–Raphson, interpolation, basic probability and statistics for CSE","বাইসেকশন, নিউটন–র‍্যাফসন, ইন্টারপোলেশন, সিএসই-র জন্য মৌলিক সম্ভাবনা ও পরিসংখ্যান"

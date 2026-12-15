@@ -28,7 +28,7 @@ const (
 )
 
 // SubjectOrder is the order subjects are shown in.
-var SubjectOrder = []string{"Bangla", "English", "GK", "Math", "Mental Ability", "Science", "ICT", "Geography", "Ethics"}
+var SubjectOrder = []string{"Bangla", "English", "GK", "Math", "Mental Ability", "Science", "ICT", "CSE", "Geography", "Ethics"}
 
 type Topic struct {
 	Subject  string
@@ -62,6 +62,7 @@ func (t Topic) Desc(lang string) string {
 var subjectBn = map[string]string{
 	"Bangla": "বাংলা", "English": "ইংরেজি", "GK": "সাধারণ জ্ঞান", "Math": "গণিত",
 	"Mental Ability": "মানসিক দক্ষতা", "Science": "সাধারণ বিজ্ঞান", "ICT": "তথ্য ও যোগাযোগ প্রযুক্তি",
+	"CSE":       "কম্পিউটার বিজ্ঞান ও প্রকৌশল",
 	"Geography": "ভূগোল ও পরিবেশ", "Ethics": "নৈতিকতা ও সুশাসন",
 }
 
@@ -79,6 +80,9 @@ var groupBn = map[string]string{
 	"Bangladesh Geography": "বাংলাদেশের ভূগোল", "Environment": "পরিবেশ",
 	"Disaster Management": "দুর্যোগ ব্যবস্থাপনা",
 	"Ethics & Values":     "নৈতিকতা ও মূল্যবোধ", "Good Governance": "সুশাসন",
+	"Programming": "প্রোগ্রামিং", "Data Structures & Algorithms": "ডেটা স্ট্রাকচার ও অ্যালগরিদম",
+	"Database": "ডেটাবেজ", "Systems": "সিস্টেম", "Networking & Security": "নেটওয়ার্কিং ও নিরাপত্তা",
+	"Software Engineering & Web": "সফটওয়্যার ইঞ্জিনিয়ারিং ও ওয়েব", "Theory": "তাত্ত্বিক কম্পিউটার বিজ্ঞান",
 }
 
 // SubjectName is a subject's display name in lang.

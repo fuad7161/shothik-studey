@@ -211,6 +211,75 @@
         {"t": "English and math together are half the marks.", "t_bn": "ইংরেজি ও গণিত মিলে অর্ধেক নম্বর।"},
         {"t": "Basic computer questions are common: don't skip ICT.", "t_bn": "কম্পিউটারের মৌলিক প্রশ্ন প্রায়ই আসে: আইসিটি বাদ দেবেন না।"}
       ]
+    },
+    {
+      "key": "bankit",
+      "papers": ["Bank Assistant Programmer"],
+      "site": "https://www.bb.org.bd", "site_name": "Bangladesh Bank (Bankers' Selection Committee notices)",
+      "eligibility": "Usually a bachelor's degree in CSE, EEE, ICT or a related subject (some circulars accept a master's in computer science), with no third division/class. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত সিএসই, ইইই, আইসিটি বা সংশ্লিষ্ট বিষয়ে স্নাতক (কিছু বিজ্ঞপ্তিতে কম্পিউটার বিজ্ঞানে স্নাতকোত্তরও চলে), কোনো পরীক্ষায় তৃতীয় বিভাগ/শ্রেণি নয়। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ: 100 marks in 1 hour, mostly computer science, −0.25 per wrong answer.", "t_bn": "প্রিলিমিনারি এমসিকিউ: ১ ঘণ্টায় ১০০ নম্বর, বেশির ভাগ কম্পিউটার বিজ্ঞান, প্রতি ভুলে −০.২৫।"},
+        {"t": "Written test (about 200 marks in recent circulars): mostly CSE problems, algorithms, SQL and code, plus math and English.", "t_bn": "লিখিত পরীক্ষা (সাম্প্রতিক বিজ্ঞপ্তিতে প্রায় ২০০ নম্বর): মূলত সিএসই সমস্যা, অ্যালগরিদম, এসকিউএল ও কোড, সঙ্গে গণিত ও ইংরেজি।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Three quarters of the MCQ is CSE: data structures, algorithms, databases, operating systems, networking and C/OOP come up most.", "t_bn": "এমসিকিউর চার ভাগের তিন ভাগ সিএসই: ডেটা স্ট্রাকচার, অ্যালগরিদম, ডেটাবেজ, অপারেটিং সিস্টেম, নেটওয়ার্কিং ও সি/ওওপি থেকে সবচেয়ে বেশি প্রশ্ন আসে।"},
+        {"t": "Practise tracing C code by hand: \"what is the output?\" questions are common.", "t_bn": "হাতে সি কোড ট্রেস করার অভ্যাস করুন: \"আউটপুট কী হবে?\" ধরনের প্রশ্ন প্রায়ই আসে।"},
+        {"t": "For the written test, write algorithms and SQL queries on paper, without an IDE.", "t_bn": "লিখিত পরীক্ষার জন্য আইডিই ছাড়া কাগজে অ্যালগরিদম ও এসকিউএল কোয়েরি লেখার অভ্যাস করুন।"},
+        {"t": "The 15 math marks are SSC level: easy marks if you keep practising.", "t_bn": "গণিতের ১৫ নম্বর এসএসসি মানের: নিয়মিত অনুশীলন করলে সহজ নম্বর।"}
+      ]
+    },
+    {
+      "key": "bankso",
+      "papers": ["Bank Officer (IT)"],
+      "site": "https://www.bb.org.bd", "site_name": "Bangladesh Bank (Bankers' Selection Committee notices)",
+      "eligibility": "Usually a bachelor's degree in CSE, EEE, ICT or a related subject, with no third division/class. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত সিএসই, ইইই, আইসিটি বা সংশ্লিষ্ট বিষয়ে স্নাতক, কোনো পরীক্ষায় তৃতীয় বিভাগ/শ্রেণি নয়। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Preliminary MCQ: CSE plus Bangla, English, math and general knowledge.", "t_bn": "প্রিলিমিনারি এমসিকিউ: সিএসই, সঙ্গে বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান।"},
+        {"t": "Written test: CSE problems plus focus writing and translation.", "t_bn": "লিখিত পরীক্ষা: সিএসই সমস্যা, সঙ্গে ফোকাস রাইটিং ও অনুবাদ।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "CSE is 60 marks, but Bangla, English, math and GK decide close results: don't skip them.", "t_bn": "সিএসই ৬০ নম্বরের, তবে কাছাকাছি ফলাফলে বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞানই পার্থক্য গড়ে: এগুলো বাদ দেবেন না।"},
+        {"t": "Networking (subnetting), SQL and operating systems are the most asked CSE areas: practise them with past questions.", "t_bn": "নেটওয়ার্কিং (সাবনেটিং), এসকিউএল ও অপারেটিং সিস্টেম থেকে সবচেয়ে বেশি প্রশ্ন আসে: বিগত প্রশ্ন দিয়ে অনুশীলন করুন।"},
+        {"t": "For the written part, practise focus writing and translation along with CSE problems.", "t_bn": "লিখিত অংশের জন্য সিএসই সমস্যার পাশাপাশি ফোকাস রাইটিং ও অনুবাদ অনুশীলন করুন।"}
+      ]
+    },
+    {
+      "key": "govtprog",
+      "papers": ["Assistant Programmer"],
+      "site": "http://alljobs.teletalk.com.bd", "site_name": "Teletalk all jobs (application portal for most government circulars)",
+      "eligibility": "Usually a bachelor's degree in CSE, ICT, EEE or a related subject; some posts ask for a master's or experience. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত সিএসই, আইসিটি, ইইই বা সংশ্লিষ্ট বিষয়ে স্নাতক; কিছু পদে স্নাতকোত্তর বা অভিজ্ঞতা লাগে। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "MCQ test (when there are many applicants).", "t_bn": "এমসিকিউ পরীক্ষা (আবেদনকারী বেশি হলে)।"},
+        {"t": "Written and/or practical test: programming, databases, networking, troubleshooting.", "t_bn": "লিখিত ও/অথবা ব্যবহারিক পরীক্ষা: প্রোগ্রামিং, ডেটাবেজ, নেটওয়ার্কিং, সমস্যা সমাধান।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Know the basics deeply: operating systems, networking, databases and one programming language.", "t_bn": "মৌলিক বিষয় ভালোভাবে জানুন: অপারেটিং সিস্টেম, নেটওয়ার্কিং, ডেটাবেজ ও একটি প্রোগ্রামিং ভাষা।"},
+        {"t": "Practical tests may ask you to write a small program, a SQL query or fix a network setting: practise on a real computer.", "t_bn": "ব্যবহারিক পরীক্ষায় ছোট প্রোগ্রাম, এসকিউএল কোয়েরি লেখা বা নেটওয়ার্ক সেটিং ঠিক করতে বলা হতে পারে: আসল কম্পিউটারে অনুশীলন করুন।"},
+        {"t": "For the viva, know the government's digital services (a2i, the national portal, e-Nothi).", "t_bn": "ভাইভার জন্য সরকারের ডিজিটাল সেবা (এটুআই, জাতীয় তথ্য বাতায়ন, ই-নথি) সম্পর্কে জানুন।"}
+      ]
+    },
+    {
+      "key": "computerop",
+      "papers": ["Computer Operator"],
+      "site": "http://alljobs.teletalk.com.bd", "site_name": "Teletalk all jobs (application portal for most government circulars)",
+      "eligibility": "Usually SSC or HSC with a computer certificate, and a minimum typing speed in Bangla and English set by the circular. Age limit as in the circular.",
+      "eligibility_bn": "সাধারণত এসএসসি বা এইচএসসি ও কম্পিউটার সনদ, সঙ্গে বিজ্ঞপ্তিতে নির্ধারিত ন্যূনতম বাংলা ও ইংরেজি টাইপিং গতি। বয়সসীমা বিজ্ঞপ্তি অনুযায়ী।",
+      "stages": [
+        {"t": "Written test (MCQ or short answers).", "t_bn": "লিখিত পরীক্ষা (এমসিকিউ বা সংক্ষিপ্ত উত্তর)।"},
+        {"t": "Computer typing test: Bangla and English speed and accuracy, sometimes Word and Excel tasks.", "t_bn": "কম্পিউটারে টাইপিং পরীক্ষা: বাংলা ও ইংরেজি গতি ও নির্ভুলতা, কখনো ওয়ার্ড ও এক্সেলের কাজ।"},
+        {"t": "Viva voce.", "t_bn": "মৌখিক পরীক্ষা।"}
+      ],
+      "tips": [
+        {"t": "Typing speed decides many results: practise Bangla (Bijoy or Avro) and English typing every day.", "t_bn": "অনেক ফল টাইপিং গতির ওপর নির্ভর করে: প্রতিদিন বাংলা (বিজয় বা অভ্র) ও ইংরেজি টাইপিং অনুশীলন করুন।"},
+        {"t": "Know MS Word, Excel and PowerPoint: shortcuts, formatting and basic formulas.", "t_bn": "এমএস ওয়ার্ড, এক্সেল ও পাওয়ারপয়েন্ট জানুন: শর্টকাট, ফরম্যাটিং ও মৌলিক সূত্র।"},
+        {"t": "The written test is SSC level: accuracy matters more than depth.", "t_bn": "লিখিত পরীক্ষা এসএসসি মানের: গভীরতার চেয়ে নির্ভুলতা জরুরি।"}
+      ]
     }
   ]
 }
