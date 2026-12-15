@@ -4,6 +4,7 @@ package catalog
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 
 	"github.com/jackc/pgx/v5"
@@ -134,6 +135,60 @@ func EnsureTopic(ctx context.Context, q db.DBTX, subjectID int64, name string) (
 		ON CONFLICT (subject_id, lower(name)) DO UPDATE SET name = topics.name
 		RETURNING id`, subjectID, name).Scan(&id)
 	return id, err == nil, err
+}
+
+// EnsureTopics is EnsureTopic for many topics in two queries (imports: the
+// database is a long round trip away). It returns the topic id for each input
+// pair, in input order; missing topics are created with the spelling of their
+// first occurrence, like EnsureTopic.
+func EnsureTopics(ctx context.Context, q db.DBTX, subjectIDs []int64, names []string) ([]int64, error) {
+	if len(subjectIDs) != len(names) {
+		return nil, errors.New("EnsureTopics: subjects and names differ in length")
+	}
+	clean := make([]string, len(names))
+	for i, n := range names {
+		if clean[i] = cleanName(n); clean[i] == "" {
+			return nil, fmt.Errorf("topic name is empty (item %d)", i+1)
+		}
+	}
+	if len(clean) == 0 {
+		return nil, nil
+	}
+	if _, err := q.Exec(ctx, `
+		INSERT INTO topics (subject_id, name)
+		SELECT sid, name FROM (
+			SELECT DISTINCT ON (sid, lower(name)) sid, name, i
+			FROM unnest($1::bigint[], $2::text[]) WITH ORDINALITY AS t(sid, name, i)
+			ORDER BY sid, lower(name), i) firsts
+		ORDER BY i
+		ON CONFLICT (subject_id, lower(name)) DO NOTHING`, subjectIDs, clean); err != nil {
+		return nil, err
+	}
+	rows, err := q.Query(ctx, `
+		SELECT t.i, tp.id
+		FROM unnest($1::bigint[], $2::text[]) WITH ORDINALITY AS t(sid, name, i)
+		JOIN topics tp ON tp.subject_id = t.sid AND lower(tp.name) = lower(t.name)`, subjectIDs, clean)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	ids := make([]int64, len(clean))
+	for rows.Next() {
+		var i, id int64
+		if err := rows.Scan(&i, &id); err != nil {
+			return nil, err
+		}
+		ids[i-1] = id
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	for i, id := range ids {
+		if id == 0 {
+			return nil, fmt.Errorf("topic %q could not be created", clean[i])
+		}
+	}
+	return ids, nil
 }
 
 func AddSubject(ctx context.Context, q db.DBTX, name, nameBn string) error {

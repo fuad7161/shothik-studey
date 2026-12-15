@@ -90,6 +90,8 @@ Do it **weekly**, and always **before** a big import. To automate it on Linux, r
 ```
 Only the newest **10** backups are kept, locally and in B2 (each `.dump` with its `-questions.csv`); older ones are deleted automatically, but only after the new backup was made, checked and uploaded. Change the number with `KEEP=20 make backup`.
 
+A backup can't hang: a dropped connection is noticed within about a minute, each pg_dump attempt is stopped after 10 minutes (`DUMP_TIMEOUT=900` to change), and a failed dump is retried 3 times (`ATTEMPTS`). Ctrl+C stops it at once. Half-written files are always deleted, so `backups/` holds only complete, checked backups. `make import-questions` imports nothing if the backup fails.
+
 **Off-site copy to Backblaze B2:**
 1. backblaze.com → B2 Cloud Storage → **Create bucket** `shothik-backups`, **Private**. Optionally set Lifecycle to "keep only the last version".
 2. **Application Keys → Add a new key**, limited to that bucket, Read and Write. Note the `keyID` and `applicationKey` (shown once).

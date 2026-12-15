@@ -155,7 +155,31 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 		if err != nil {
 			return err
 		}
+		// Writes are queued and sent in two round trips: new questions first
+		// (their ids are needed by rows that repeat them), then the extra
+		// sources of repeated questions. Topics are looked up once each.
 		var inserted, linked, skipped, failed int
+		// every topic the new rows need, found or created in one go
+		var topicSubjects []int64
+		var topicNames []string
+		topicAt := make([]int, len(results)) // row → index into the topic lists
+		for i, res := range results {
+			if res.Status == StatusNew {
+				topicAt[i] = len(topicNames)
+				topicSubjects = append(topicSubjects, subjects[strings.ToLower(question.Clean(rows[i].Subject))])
+				topicNames = append(topicNames, rows[i].Topic)
+			}
+		}
+		topicIDs, err := catalog.EnsureTopics(ctx, tx, topicSubjects, topicNames)
+		if err != nil {
+			return fmt.Errorf("topics: %w", err)
+		}
+		create := question.NewCreator(tx)
+		type pendingLink struct {
+			res *Result
+			src question.Source
+		}
+		var links []pendingLink
 		for i := range results {
 			res := &results[i]
 			row := rows[i]
@@ -169,25 +193,10 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 			}
 			src := question.Source{Exam: question.Clean(row.Source), Year: question.Clean(row.Year)}
 			if res.Status == StatusLinked {
-				if res.linkTo >= 0 {
-					res.QuestionID = results[res.linkTo].QuestionID // created or found earlier in this commit
-				}
-				if res.QuestionID == 0 {
-					failed++
-					res.Status = StatusError
-					res.Errors = append(res.Errors, "the row it repeats was not imported")
-					continue
-				}
-				if _, err := question.AddSource(ctx, tx, res.QuestionID, src); err != nil {
-					return err
-				}
-				linked++
+				links = append(links, pendingLink{res, src})
 				continue
 			}
-			topicID, _, err := catalog.EnsureTopic(ctx, tx, subjects[strings.ToLower(question.Clean(row.Subject))], row.Topic)
-			if err != nil {
-				return fmt.Errorf("line %d: %w", row.Line, err)
-			}
+			topicID := topicIDs[topicAt[i]]
 			st := "review"
 			if publish && !res.ToReview {
 				st = "published"
@@ -198,12 +207,28 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 			if errs := in.Validate(); len(errs) > 0 {
 				return fmt.Errorf("line %d: %s", row.Line, strings.Join(errs, "; "))
 			}
-			id, err := question.Create(ctx, tx, in)
-			if err != nil {
-				return fmt.Errorf("line %d: %w", row.Line, err)
-			}
-			res.QuestionID = id
+			create.Create(in, &res.QuestionID)
 			inserted++
+		}
+		if err := create.Flush(ctx); err != nil {
+			return fmt.Errorf("saving new questions: %w", err)
+		}
+		for _, l := range links {
+			res := l.res
+			if res.linkTo >= 0 {
+				res.QuestionID = results[res.linkTo].QuestionID // created or found earlier in this commit
+			}
+			if res.QuestionID == 0 {
+				failed++
+				res.Status = StatusError
+				res.Errors = append(res.Errors, "the row it repeats was not imported")
+				continue
+			}
+			create.AddSource(res.QuestionID, l.src)
+			linked++
+		}
+		if err := create.Flush(ctx); err != nil {
+			return fmt.Errorf("saving sources: %w", err)
 		}
 		rep, _ := json.Marshal(results)
 		_, err = tx.Exec(ctx, `
@@ -287,11 +312,38 @@ func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, e
 	}
 	tr.Close()
 
+	// Look up every possible duplicate in the bank at once (two queries for the
+	// whole file, not two per row: the database is a long round trip away).
+	valid := make([]Result, len(rows))
+	var stems []string
+	for i, row := range rows {
+		valid[i] = validateRow(row, subjects, names)
+		if valid[i].Status != StatusError {
+			stems = append(stems, valid[i].Stem)
+		}
+	}
+	dups, err := question.FindDuplicates(ctx, q, stems)
+	if err != nil {
+		return nil, err
+	}
+	var dupIDs []int64
+	for _, r := range valid {
+		if r.Status != StatusError {
+			if id := dups.Find(r.Stem, r.Options); id > 0 {
+				dupIDs = append(dupIDs, id)
+			}
+		}
+	}
+	sources, err := question.SourcesOf(ctx, q, dupIDs)
+	if err != nil {
+		return nil, err
+	}
+
 	seenQ := map[string]int{}   // question key → index of its first row in this file
 	seenSrc := map[string]int{} // question key + source → line, to spot exact repeats in the file
 	results := make([]Result, len(rows))
 	for i, row := range rows {
-		res := validateRow(row, subjects, names)
+		res := valid[i]
 		res.linkTo = -1
 		if res.Status != StatusError {
 			sid := subjects[strings.ToLower(res.Subject)]
@@ -311,17 +363,9 @@ func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, e
 			} else {
 				seenSrc[skey] = row.Line
 				seenQ[qkey] = i
-				id, err := question.FindDuplicate(ctx, q, res.Stem, res.Options)
-				if err != nil {
-					return nil, err
-				}
-				if id > 0 {
+				if id := dups.Find(res.Stem, res.Options); id > 0 {
 					res.QuestionID = id
-					has, err := question.HasSource(ctx, q, id, question.Source{Exam: question.Clean(row.Source), Year: question.Clean(row.Year)})
-					if err != nil {
-						return nil, err
-					}
-					if has {
+					if sources.Has(id, question.Source{Exam: question.Clean(row.Source), Year: question.Clean(row.Year)}) {
 						res.Status = StatusDuplicate
 						res.Warnings = append(res.Warnings, fmt.Sprintf("already in the bank as #%d with the same source", id))
 					} else {

@@ -15,7 +15,7 @@ After an import, the source's row in SOURCES.md is marked "imported <date>".
 Run it through make: make loads .env, so DATABASE_URL is the live database.
 Environment: YES=1 skips the question, NO_BACKUP=1 skips the backup.
 """
-import csv, datetime, importlib.util, os, re, shutil, subprocess, sys
+import atexit, csv, datetime, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -75,9 +75,12 @@ def build(name):
             if (subj, topic) not in topics: bad.append(f"#{i}: unknown topic {subj} / {topic}")
             if ans not in ("A", "B", "C", "D"): bad.append(f"#{i}: answer {ans!r}")
             if len({a, b, c, d}) < 4: bad.append(f"#{i}: two options are the same")
-            if q in seen: bad.append(f"#{i}: question repeated in this file")
+            # same rule as the importer: a generic stem ("Which sentence is correct?") may repeat
+            # with different options; the same stem with the same options is a repeat
+            key = (q, tuple(sorted((a, b, c, d))))
+            if key in seen: bad.append(f"#{i}: question repeated in this file")
             if not expl.strip(): bad.append(f"#{i}: no explanation")
-            seen.add(q)
+            seen.add(key)
             w.writerow([subj, topic, lang, m.SOURCE, m.YEAR, q, a, b, c, d, ans, diff, note, expl])
     skipped = len(getattr(m, "SKIPPED", {}))
     flagged = sum(1 for r in m.ROWS if r[10])
@@ -113,8 +116,23 @@ def cmd_status(_):
     return 0
 
 
+_WEB = None
+
+
 def web(*args):
-    return subprocess.run(["go", "run", "./cmd/web", *args], cwd=ROOT, text=True, capture_output=True)
+    """Runs the shothik. command (cmd/web). It is built once per run, not with
+    `go run` per file: that saved a rebuild each time, and a run can't pick up
+    code that is being edited halfway through."""
+    global _WEB
+    if _WEB is None:
+        tmp = tempfile.mkdtemp(prefix="shothik-web-")
+        atexit.register(shutil.rmtree, tmp, True)
+        exe = os.path.join(tmp, "web")
+        b = subprocess.run(["go", "build", "-o", exe, "./cmd/web"], cwd=ROOT, text=True, capture_output=True)
+        if b.returncode != 0:
+            sys.exit(f"✗ could not build cmd/web:\n{b.stderr}")
+        _WEB = exe
+    return subprocess.run([_WEB, *args], cwd=ROOT, text=True, capture_output=True)
 
 
 SUMMARY = re.compile(r"(\d+) new, (\d+) linked.*?(\d+) duplicates skipped, (\d+) errors")
@@ -135,6 +153,7 @@ def cmd_import(names):
     plan = []
     print("Checking …")
     for f in files:
+        t0 = time.monotonic()
         r = web("import", "-dry-run", str(f))
         m = SUMMARY.search(r.stdout)
         if r.returncode != 0 or not m:
@@ -142,7 +161,7 @@ def cmd_import(names):
             return 1
         new, linked, dup, err = map(int, m.groups())
         notes = r.stdout.count("  note  ")
-        print(f"  {f.stem:28} {new} new, {linked} asked again, {dup} already there, {err} errors, {notes} to review")
+        print(f"  {f.stem:28} {new} new, {linked} asked again, {dup} already there, {err} errors, {notes} to review  ({time.monotonic() - t0:.0f}s)")
         if err:
             print("\n".join(l for l in r.stdout.splitlines() if "ERROR" in l))
             print(f"✗ fix {f.stem} first (edit scripts/sources/{f.stem}.py, then make questions)")
@@ -167,6 +186,7 @@ def cmd_import(names):
     IMPORTED.mkdir(parents=True, exist_ok=True)
     print("\nImporting …")
     for f in plan:
+        t0 = time.monotonic()
         r = web("import", str(f))
         m = SUMMARY.search(r.stdout)
         if r.returncode != 0 or not m:
@@ -174,7 +194,7 @@ def cmd_import(names):
             return 1
         shutil.move(str(f), IMPORTED / f.name)
         mark_imported(f.stem)
-        print(f"  ✓ {f.stem}: {m.group(1)} new, {m.group(2)} asked again → moved to imported/, SOURCES.md updated")
+        print(f"  ✓ {f.stem}: {m.group(1)} new, {m.group(2)} asked again → moved to imported/, SOURCES.md updated ({time.monotonic() - t0:.0f}s)")
     print("\nDone. Questions with notes are in the admin review queue: /admin")
     return 0
 
