@@ -5,6 +5,7 @@
     make questions-status             what is waiting and what is done
     make import-questions             check, confirm, back up, import every waiting CSV
     make import-questions NAME=x      only that one
+    make check-pdfs [FILES=…]         before scanning: is this PDF (or this exam) already done?
 
 Folders (see content/questions/SOURCES.md):
     scripts/sources/<name>.py            the questions + explanations (tracked in git)
@@ -15,7 +16,7 @@ After an import, the source's row in SOURCES.md is marked "imported <date>".
 Run it through make: make loads .env, so DATABASE_URL is the live database.
 Environment: YES=1 skips the question, NO_BACKUP=1 skips the backup.
 """
-import atexit, csv, datetime, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
+import atexit, csv, datetime, hashlib, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -116,6 +117,77 @@ def cmd_status(_):
     return 0
 
 
+# ── check-pdfs: is this PDF, or this exam, already done? ─────────────────
+
+NEW_PDFS = ROOT / "content/sources"
+
+
+def logged():
+    """Fingerprints and exam names from SOURCES.md: {sha16: exam}, [exam texts of done papers]."""
+    shas, exams = {}, []
+    for line in LOG.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        found = re.findall(r"`([0-9a-f]{16})`", cells[1])
+        if not found:
+            continue
+        exam = cells[3] if re.fullmatch(r"[\d +]+", cells[2]) else cells[2]  # Done table: | pdf | sha | pages | exam |; no-MCQ table: | pdf | sha | why |
+        for h in found:
+            shas[h] = exam
+        exams.append(exam)
+    return shas, exams
+
+
+def paper_key(text):
+    """What paper a file name or exam text is about: (exam, round, level), e.g. ("ntrca", "15", "college")."""
+    t = text.lower().replace("_", " ").replace("-", " ")
+    exam = next((k for k, words in {
+        "ntrca": ["ntrca"], "bcs": ["bcs"], "primary": ["primary", "prathomik"],
+        "bank": ["bank", "bsc", "bb ad"]}.items() if any(w in t for w in words)), "")
+    m = re.search(r"\b(\d{1,2})\s*(st|nd|rd|th)\b", t)
+    rnd = m.group(1) if m else ""
+    if exam == "primary":
+        y = re.search(r"\b(20\d\d)\b", t)
+        p = re.search(r"\b(\d)\s*(st|nd|rd|th)?\s*phase|phase\s*(\d)", t)
+        rnd = (y.group(1) if y else "") + "/" + ((p.group(1) or p.group(3)) if p else "")
+    level = "college" if "college" in t else ("school-2" if re.search(r"(school|phase)\s*2|school\s*\(?2|school-2", t) else "school")
+    if exam in ("bcs", "primary") or (exam == "ntrca" and rnd and int(rnd) < 10):
+        level = ""  # one paper per round
+    return exam, rnd, level
+
+
+def cmd_check(names):
+    files = [Path(n) for n in names] if names else sorted(NEW_PDFS.glob("*.pdf"))
+    if not files:
+        print(f"No PDFs in {NEW_PDFS.relative_to(ROOT)}/: download some there, then run this again.")
+        return 0
+    shas, exams = logged()
+    done_keys = {}
+    for e in exams:
+        k = paper_key(e)
+        if k[0] and k[1]:
+            done_keys.setdefault(k, e)
+    new = 0
+    for f in files:
+        if not f.exists():
+            print(f"  ?  {f}: no such file")
+            continue
+        h = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+        k = paper_key(f.name)
+        if h in shas:
+            print(f"  ✗  {f.name}\n       already done (same file, fingerprint {h}): {shas[h]}")
+        elif k[0] and k[1] and k in done_keys:
+            print(f"  ⚠  {f.name}\n       probably already done: {done_keys[k]}\n       (a different file: only scan it if it is a different set or more complete)")
+        else:
+            new += 1
+            print(f"  ✓  {f.name}\n       new{' (' + ' '.join(x for x in k if x) + ')' if k[0] else ''}: fingerprint {h}")
+    print(f"\n{new} new of {len(files)}. Already covered: see the top of content/questions/SOURCES.md.")
+    return 0
+
+
 _WEB = None
 
 
@@ -202,7 +274,7 @@ def cmd_import(names):
 def main():
     cmd, *names = sys.argv[1:] or ["status"]
     force = os.environ.get("FORCE") == "1"
-    fn = {"build": lambda n: cmd_build(n, force), "status": cmd_status, "import": cmd_import}.get(cmd)
+    fn = {"build": lambda n: cmd_build(n, force), "status": cmd_status, "import": cmd_import, "check": cmd_check}.get(cmd)
     if not fn:
         print(__doc__)
         return 2

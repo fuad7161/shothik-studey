@@ -1,4 +1,4 @@
-.PHONY: run build test vet fmt migrate admin import import-check export questions questions-status import-questions docker-build docker-run backup restore recover check-env
+.PHONY: run build test vet fmt migrate admin import import-check export questions questions-status import-questions check-pdfs docker-build docker-run backup restore recover check-env
 
 # Every command that touches the database loads .env first (copy .env.example).
 # DATABASE_URL there is your Supabase database: the same one the live site uses.
@@ -52,6 +52,10 @@ questions:
 # make questions-status          what is waiting, what is imported
 questions-status:
 	@python3 scripts/questions.py status
+
+# make check-pdfs [FILES="a.pdf b.pdf"]   before scanning: which new PDFs (content/sources/*.pdf) are already done?
+check-pdfs:
+	@python3 scripts/questions.py check $(FILES)
 
 # make import-questions [NAME=x] check → confirm → backup → import → move to imported/ → mark SOURCES.md
 import-questions: check-env

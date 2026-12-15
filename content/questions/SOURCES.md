@@ -1,14 +1,25 @@
 # Source PDFs → questions: progress log
 
 Every past-paper PDF that has been scanned is listed here, so nothing is done twice.
-**Before scanning a PDF, check this table** by file name *and* by fingerprint: the same paper is often
-shared under different names (e.g. the 16th NTRCA school paper exists from LiveMCQ and from bdcircularzone).
+**Before scanning, run `make check-pdfs`**: it checks every PDF in `content/sources/` by fingerprint (the same
+file under any name) and by exam (a different file of a paper we already have), using the tables below.
+
+## Already have: don't download these again (updated 2026-12-16)
+| Exam | Papers done |
+|---|---|
+| **NTRCA** | 1st–5th (written exams, no MCQ) · 6th · 7th · 8th · 9th · 10th school, school-2, college · 11th school, school-2 · 12th school, school-2, college · 13th school, school-2 · 14th school, school-2, college · 15th school, school-2, college · 16th school, school-2 · 18th school |
+| **BCS prelim** | 33rd, **partial** (Q1–89 of 200): a complete 33rd paper is still useful |
+| **Primary Asst. Teacher** | 2024 phase 1, phase 2, phase 3 |
+
+**Still missing, worth finding:** NTRCA 17th (all levels), 11th/13th/16th/18th college, 18th school-2 · BCS prelims (10th–51st, only 33rd partly done) · Primary rounds other than 2024 · any bank exam (Bangladesh Bank AD/Officer, Bankers' Selection Committee) · Police SI, govt office jobs.
+
+The PDFs themselves were deleted on 2026-12-16 to free space; their fingerprints below are enough to recognise them again.
 
 ## Folders
 | Where | What | In git? |
 |---|---|---|
 | `content/sources/*.pdf` | PDFs not scanned yet | no (third-party files) |
-| `content/sources/done/` | PDFs already scanned | no |
+| `content/sources/done/` | PDFs already scanned (may be emptied to save space: the fingerprints here are what count) | no |
 | `scripts/sources/<name>.py` | **The source of truth**: questions from one PDF + Claude's explanations | yes |
 | `content/questions/pending/<name>.csv` | Built from the `.py`, waiting to be imported | no (rebuild any time) |
 | `content/questions/imported/<name>.csv` | Already imported; kept as a record | no |
@@ -25,6 +36,7 @@ make import-questions NAME=ntrca_18th_school    just one
 Questions with a `note` are imported into the admin review queue instead of going live.
 
 ## Scanning a new PDF (Claude)
+0. `make check-pdfs`: skip anything marked ✗; for ⚠ scan only if it is a different set or more complete.
 1. Read the PDF page by page (as images: the Bangla text layer in these PDFs is broken, and many are scans).
 2. Copy question and options exactly; fix only obvious typos, and say so in `note`.
 3. Check every answer key. Disputed keys, time-bound facts and wording problems go in `note`.
