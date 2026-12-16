@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>{{.Title}} · shothik. admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/static/fonts/hind-siliguri-400-bengali.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/fonts.css">
 <link rel="stylesheet" href="/static/css/app.css">
 <link rel="stylesheet" href="/static/css/admin.css">
 <script src="/static/js/theme.js"></script>
@@ -37,6 +37,7 @@
     <a class="nav {{if eq .Nav "written"}}on{{end}}" href="/admin/written">{{icon "pen"}}Written</a>
     <a class="nav hide-m {{if eq .Nav "events"}}on{{end}}" href="/admin/events">{{icon "clock"}}Dates</a>
     <a class="nav hide-m {{if eq .Nav "catalog"}}on{{end}}" href="/admin/catalog">{{icon "grid"}}Topics</a>
+    <a class="nav hide-m {{if eq .Nav "coverage"}}on{{end}}" href="/admin/coverage">{{icon "target"}}Coverage</a>
     {{if .User.IsAdmin}}<a class="nav hide-m {{if eq .Nav "users"}}on{{end}}" href="/admin/users">{{icon "users"}}Users</a>{{end}}
     <div class="spacer"></div>
     <button class="btn ghost icon hide-m" type="button" onclick="Lite.toggle()" data-tip="Lite mode">{{icon "lite"}}</button>

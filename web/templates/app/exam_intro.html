@@ -12,10 +12,10 @@
 <div class="grid g-3" style="align-items:start">
   <section class="card timing rise span-2" style="--i:1;padding:24px 24px 22px 32px">
     <div class="tiles" style="margin-bottom:6px">
-      <div><div class="lbl">{{t "Questions"}}</div><div class="big-score" style="font-size:40px">{{$e.Questions}}</div></div>
+      <div><div class="lbl">{{t "Questions"}}</div><div class="big-score" style="font-size:40px">{{n $e.Questions}}</div></div>
       <div><div class="lbl">{{t "Time"}}</div><div class="big-score" style="font-size:40px">{{if $e.DurationSec}}{{mins $e.DurationSec}}{{else}}∞{{end}}</div></div>
-      <div><div class="lbl">{{t "Marks"}}</div><div class="big-score" style="font-size:40px">{{marks $e.TotalMarks}}</div></div>
-      <div><div class="lbl">{{t "Wrong answer"}}</div><div class="big-score" style="font-size:40px;color:var(--red)">−{{marks $e.NegativeMark}}</div></div>
+      <div><div class="lbl">{{t "Marks"}}</div><div class="big-score" style="font-size:40px">{{n (marks $e.TotalMarks)}}</div></div>
+      <div><div class="lbl">{{t "Wrong answer"}}</div><div class="big-score" style="font-size:40px;color:var(--red)">−{{n (marks $e.NegativeMark)}}</div></div>
     </div>
     {{if $e.Global}}{{$w := $e.Window}}
     <div class="g-notice {{$w}}">
@@ -28,9 +28,9 @@
     <hr class="hr">
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.9">
       <li>{{if $e.DurationSec}}{{if isbn}}<b>শুরু</b> চাপলেই সময় গোনা শুরু হয়, পেজ বন্ধ করলেও সময় চলতে থাকে।{{else}}The timer starts when you press <b>Start</b>, and it keeps running even if you close the page.{{end}}{{else}}{{t "There's no time limit."}}{{end}}</li>
-      <li>{{t "Each correct answer earns its marks."}}{{if $e.NegativeMark}} {{if isbn}}প্রতিটি <b>ভুল</b> উত্তরে কাটা যাবে <b>{{marks $e.NegativeMark}}</b>। উত্তর না দিলে কিছু কাটা যায় না।{{else}}Each <b>wrong</b> answer costs <b>{{marks $e.NegativeMark}}</b>. A blank costs nothing.{{end}}{{end}}</li>
+      <li>{{t "Each correct answer earns its marks."}}{{if $e.NegativeMark}} {{if isbn}}প্রতিটি <b>ভুল</b> উত্তরে কাটা যাবে <b>{{n (marks $e.NegativeMark)}}</b>। উত্তর না দিলে কিছু কাটা যায় না।{{else}}Each <b>wrong</b> answer costs <b>{{n (marks $e.NegativeMark)}}</b>. A blank costs nothing.{{end}}{{end}}</li>
       <li>{{t "Answers save automatically. If your connection drops, they're kept on your phone and sent when you're back online."}}</li>
-      {{if $e.PassMark}}<li>{{t "Pass mark:"}} <b>{{marks $e.PassMark}}</b>.</li>{{end}}
+      {{if $e.PassMark}}<li>{{t "Pass mark:"}} <b>{{n (marks $e.PassMark)}}</b>.</li>{{end}}
     </ul>
     {{if and $e.Global (eq $e.Window "upcoming") (not .User.IsStaff)}}
     <div class="actions"><span class="grow"></span><button class="btn omr lg" disabled>{{icon "clock"}}{{t "Not open yet"}}</button></div>
@@ -51,8 +51,8 @@
   {{if $e.Global}}
   <section class="card rise" style="--i:2">
     <div class="card-h"><h3 class="grow">{{t "Ranking"}}</h3><span class="tiny muted">{{tf "%d ranked" .Data.Ranked}}</span></div>
-    {{with .Data.MyRank}}<div class="my-mini"><span>{{t "You"}}</span><b class="mono">#{{.Rank}}</b><span class="muted small">{{marks .Score}} · {{duration .TimeMs}}</span></div>{{end}}
-    {{if .Data.Top}}<ol class="mini-rank">{{range .Data.Top}}<li><span class="mono">{{.Rank}}</span><b>{{.Name}}</b><span class="mono small">{{marks .Score}}</span></li>{{end}}</ol>
+    {{with .Data.MyRank}}<div class="my-mini"><span>{{t "You"}}</span><b class="mono">#{{n .Rank}}</b><span class="muted small">{{n (marks .Score)}} · {{duration .TimeMs}}</span></div>{{end}}
+    {{if .Data.Top}}<ol class="mini-rank">{{range .Data.Top}}<li><span class="mono">{{n .Rank}}</span><b>{{.Name}}</b><span class="mono small">{{n (marks .Score)}}</span></li>{{end}}</ol>
     {{else}}<p class="muted small">{{t "Nobody is ranked yet. Be the first."}}</p>{{end}}
     <a class="btn sm ghost" href="/exams/{{$e.ID}}/ranking" style="margin-top:8px">{{icon "trophy"}}{{t "Full ranking"}} {{icon "right"}}</a>
   </section>
@@ -63,8 +63,8 @@
     <div class="list">
       {{range .Data.Mine}}
       <a href="/attempts/{{.ID}}" style="text-decoration:none">
-        <span style="flex:1"><b class="small">{{ago .StartedAt}}</b><br><span class="tiny muted">{{if .Practice}}{{t "practice"}}{{else}}{{t "exam"}}{{end}} · {{.Correct}}✓ {{.Wrong}}✗ {{.Skipped}}–</span></span>
-        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{marks .Score}}<span class="muted tiny">/{{marks .TotalMarks}}</span></b>{{end}}
+        <span style="flex:1"><b class="small">{{ago .StartedAt}}</b><br><span class="tiny muted">{{if .Practice}}{{t "practice"}}{{else}}{{t "exam"}}{{end}} · {{n .Correct}}✓ {{n .Wrong}}✗ {{n .Skipped}}–</span></span>
+        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{n (marks .Score)}}<span class="muted tiny">/{{n (marks .TotalMarks)}}</span></b>{{end}}
       </a>
       {{end}}
     </div>

@@ -1,0 +1,115 @@
+{{define "head"}}<style>
+.cov td { vertical-align: middle; }
+.cov .bar { min-width: 150px; }
+.cov .bar .stack-bar { height: 10px; margin-top: 5px; }
+.cov .mix { display: flex; height: 10px; width: 110px; border-radius: 99px; overflow: hidden; border: 1.2px solid var(--ink); background: var(--paper-2); }
+.cov .mix > i { display: block; height: 100%; }
+.cov tr.below td:first-child { box-shadow: inset 4px 0 0 var(--hl); }
+</style>{{end}}
+{{define "content"}}
+{{$s := .Data.S}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">Content plan · content/topics.csv</div>
+    <h1>How far is each topic from its <span class="hl-mark">target</span>?</h1>
+    <p>Published questions per topic against the plan in <code>TOPICS.md</code>. Subtopic questions count under their topic. Launch needs ≥ {{.Data.LaunchMin}} published in every High topic.</p>
+  </div>
+</header>
+
+<section class="tiles">
+  <div class="card tile timing rise good" style="--i:1">
+    <div class="k">{{icon "check"}}Published</div>
+    <div class="v mono">{{num $s.Published}}</div>
+    <div class="s">of the {{num $s.Goal}} goal · {{pct $s.Published $s.Goal}}%</div>
+  </div>
+  <a class="card tile timing rise {{if lt $s.HighOK $s.High}}warn{{end}}" style="--i:2" href="?below=1">
+    <div class="k">{{icon "target"}}High topics ready</div>
+    <div class="v mono">{{$s.HighOK}}<span class="small muted"> / {{$s.High}}</span></div>
+    <div class="s">with ≥ {{.Data.LaunchMin}} published</div>
+  </a>
+  <div class="card tile timing rise" style="--i:3">
+    <div class="k">{{icon "book"}}Past papers</div>
+    <div class="v mono">{{pct $s.PastPaper $s.Published}}%</div>
+    <div class="s">{{num $s.PastPaper}} published from real exams</div>
+  </div>
+  <a class="card tile timing rise {{if $s.Review}}warn{{end}}" style="--i:4" href="/admin/questions?status=review">
+    <div class="k">{{icon "inbox"}}In review</div>
+    <div class="v mono">{{num $s.Review}}</div>
+    <div class="s">{{num $s.Draft}} drafts</div>
+  </a>
+  <div class="card tile timing rise" style="--i:5">
+    <div class="k">{{icon "chart"}}Difficulty</div>
+    <div class="split-bar" style="margin-top:12px;height:22px">
+      {{if $s.Published}}
+      {{if $s.Easy}}<span class="d1" style="width:{{pct $s.Easy $s.Published}}%" title="Easy: {{$s.Easy}}"></span>{{end}}
+      {{if $s.Medium}}<span class="d2" style="width:{{pct $s.Medium $s.Published}}%" title="Medium: {{$s.Medium}}"></span>{{end}}
+      {{if $s.Hard}}<span class="d3" style="width:{{pct $s.Hard $s.Published}}%" title="Hard: {{$s.Hard}}"></span>{{end}}
+      {{if $s.Unset}}<span class="d0" style="width:{{pct $s.Unset $s.Published}}%" title="Not set: {{$s.Unset}}"></span>{{end}}
+      {{else}}<span class="d0" style="width:100%">—</span>{{end}}
+    </div>
+    <div class="s">aim ~30 / 50 / 20 % easy / medium / hard</div>
+  </div>
+</section>
+
+<form class="filters card flat rise" style="--i:6;padding:12px 14px" method="get" action="/admin/coverage">
+  <select class="inp" name="subject" aria-label="Subject" onchange="this.form.submit()">
+    <option value="">All subjects</option>
+    {{range .Data.Names}}<option value="{{.}}" {{if eq . $.Data.Subject}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+  <select class="inp" name="sort" aria-label="Sort" onchange="this.form.submit()">
+    <option value="">Syllabus order</option>
+    <option value="pct" {{if eq .Data.Sort "pct"}}selected{{end}}>Furthest from target</option>
+    <option value="count" {{if eq .Data.Sort "count"}}selected{{end}}>Fewest published</option>
+  </select>
+  <label class="chk"><input type="checkbox" name="below" value="1" {{if .Data.Below}}checked{{end}} onchange="this.form.submit()">High topics below {{.Data.LaunchMin}}</label>
+  <noscript><button class="btn sm">Filter</button></noscript>
+  <span class="grow"></span>
+  <a class="btn sm ghost" href="/admin/coverage">{{icon "retry"}}Reset</a>
+</form>
+
+{{range $k, $sub := .Data.Subjects}}
+<section class="card rise" style="--i:{{add $k 7}};margin-bottom:18px">
+  <div class="card-h">
+    <h3 class="grow">{{$sub.Name}}</h3>
+    <span class="tiny muted mono">{{num $sub.Published}} / {{num $sub.Target}} · {{pct $sub.Published $sub.Target}}%</span>
+  </div>
+  <div class="tbl-wrap"><table class="tbl cov">
+    <thead><tr><th>Topic</th><th>Published / target</th><th>Difficulty</th><th class="num">Past paper</th><th class="num">Review</th><th class="num">Draft</th></tr></thead>
+    <tbody>
+    {{range $sub.Rows}}
+    <tr class="{{if .BelowMin}}below{{end}}">
+      <td>
+        {{if .TopicID}}<a href="/admin/questions?topic={{.TopicID}}&status=all"><b class="small">{{.Topic}}</b></a>{{else}}<b class="small">{{.Topic}}</b>{{end}}
+        <div class="meta">
+          {{if .Priority}}<span class="chip tiny {{if eq .Priority "High"}}blue{{else if eq .Priority "Low"}}dashed{{end}}">{{.Priority}}</span> {{.Group}}{{else}}<span class="chip tiny dashed">not in TOPICS.md</span>{{end}}
+          {{if .BelowMin}} <span class="chip tiny hl">below {{$.Data.LaunchMin}}</span>{{end}}
+        </div>
+      </td>
+      <td class="bar">
+        <span class="mono small"><b>{{num .Published}}</b>{{if .Target}} / {{num .Target}} · {{.Pct}}%{{end}}</span>
+        {{if .Target}}<span class="stack-bar" style="display:flex"><i class="pub" style="width:{{.Pct}}%"></i></span>{{end}}
+      </td>
+      <td>
+        {{if .Published}}
+        <span class="mix" title="easy {{.Easy}} · medium {{.Medium}} · hard {{.Hard}} · not set {{.Unset}}">
+          {{if .Easy}}<i class="d1" style="width:{{pct .Easy .Published}}%"></i>{{end}}
+          {{if .Medium}}<i class="d2" style="width:{{pct .Medium .Published}}%"></i>{{end}}
+          {{if .Hard}}<i class="d3" style="width:{{pct .Hard .Published}}%"></i>{{end}}
+          {{if .Unset}}<i class="d0" style="width:{{pct .Unset .Published}}%"></i>{{end}}
+        </span>
+        <div class="meta mono">{{.Easy}} · {{.Medium}} · {{.Hard}}{{if .Unset}} · {{.Unset}} unset{{end}}</div>
+        {{else}}<span class="muted">—</span>{{end}}
+      </td>
+      <td class="num">{{if .Published}}{{.PastPct}}%<div class="meta">{{.PastPaper}}</div>{{else}}<span class="muted">—</span>{{end}}</td>
+      <td class="num">{{if .Review}}{{.Review}}{{else}}<span class="muted">0</span>{{end}}</td>
+      <td class="num">{{if .Draft}}{{.Draft}}{{else}}<span class="muted">0</span>{{end}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table></div>
+</section>
+{{else}}
+<section class="card empty rise"><p>No topics match these filters.</p></section>
+{{end}}
+<div class="legend-row"><span><i class="d1"></i>Easy</span><span><i class="d2"></i>Medium</span><span><i class="d3"></i>Hard</span><span><i class="d0"></i>Not set</span></div>
+{{end}}

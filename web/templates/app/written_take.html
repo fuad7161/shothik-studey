@@ -14,7 +14,7 @@
 <div class="g-notice rise" style="--i:2">{{icon "pen"}}<div class="small">{{if $a.Practice}}{{t "Write your answer first, here or on paper. Then open the model answer, tick the points you covered and mark yourself."}}{{else}}{{t "Type your answers or write on paper: the boxes can stay empty. Answers save automatically. The model answers open when you submit."}}{{end}}</div></div>
 {{else}}
 <section class="card wr-score timing rise" style="--i:2">
-  <div><div class="lbl">{{t "Your self-score"}}</div><div class="big-score mono"><span id="wr-score">{{marks $a.Score}}</span><small> / {{marks $a.TotalMarks}}</small></div></div>
+  <div><div class="lbl">{{t "Your self-score"}}</div><div class="big-score mono"><span id="wr-score">{{n (marks $a.Score)}}</span><small> / {{n (marks $a.TotalMarks)}}</small></div></div>
   <div class="small">{{tf "%d of %d questions marked." $a.Marked (len $a.Items)}} {{t "Be strict, like an examiner: marks you give yourself only help if they're honest."}}</div>
 </section>
 {{end}}
@@ -22,7 +22,7 @@
 {{range $a.Items}}{{$it := .}}
 <article class="card wr-q rise" id="q{{.Pos}}" style="--i:{{add .Pos 3}}" data-pos="{{.Pos}}" data-marks="{{.Marks}}">
   <div class="wr-q-h">
-    <span class="bubble sm filled">{{add .Pos 1}}</span>
+    <span class="bubble sm filled">{{n (add .Pos 1)}}</span>
     <span class="chip tiny omr">{{t .KindLabel}}</span>
     <span class="chip tiny mono">{{tf "%s marks" (marks .Marks)}}</span>
     {{with .WordLimit}}<span class="chip tiny dashed">{{tf "about %d words" .}}</span>{{end}}
@@ -49,7 +49,7 @@
       {{range $i, $p := .Points}}<label class="wr-pt"><input type="checkbox" value="{{$i}}" {{if $it.IsChecked $i}}checked{{end}}> <span>{{$p}}</span></label>{{end}}
       <div class="wr-mark">
         <label class="small">{{t "Your marks"}} <input class="inp wr-marks mono" type="number" min="0" max="{{.Marks}}" step="0.5" value="{{with .SelfMarks}}{{marks .}}{{end}}" {{if .SelfMarks}}data-edited="1"{{end}}></label>
-        <span class="tiny muted">/ {{marks .Marks}} · <span class="sug"></span></span>
+        <span class="tiny muted">/ {{n (marks .Marks)}} · <span class="sug"></span></span>
         <span class="tiny st2"></span>
       </div>
     </div>

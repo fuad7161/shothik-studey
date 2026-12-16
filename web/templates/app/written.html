@@ -24,11 +24,11 @@
   <div class="eyebrow">{{t "Build a written test"}}</div>
   <h3>{{tf "%d written questions to choose from." $o.Total}}</h3>
   <div class="subjects" aria-label="{{t "Type"}}">
-    {{range $o.Kinds}}<input type="checkbox" id="wk-{{.Kind}}" name="kind" value="{{.Kind}}"><label for="wk-{{.Kind}}">{{t .Label}} <span class="mono" style="opacity:.6">{{.N}}</span></label>{{end}}
+    {{range $o.Kinds}}<input type="checkbox" id="wk-{{.Kind}}" name="kind" value="{{.Kind}}"><label for="wk-{{.Kind}}">{{t .Label}} <span class="mono" style="opacity:.6">{{n .N}}</span></label>{{end}}
   </div>
   {{if gt (len $o.Subjects) 1}}
   <div class="subjects" aria-label="{{t "Subjects"}}" style="margin-top:-4px">
-    {{range $o.Subjects}}<input type="checkbox" id="ws-{{.ID}}" name="subject" value="{{.ID}}"><label for="ws-{{.ID}}">{{.Name}} <span class="mono" style="opacity:.6">{{.N}}</span></label>{{end}}
+    {{range $o.Subjects}}<input type="checkbox" id="ws-{{.ID}}" name="subject" value="{{.ID}}"><label for="ws-{{.ID}}">{{.Name}} <span class="mono" style="opacity:.6">{{n .N}}</span></label>{{end}}
   </div>
   {{end}}
   <div class="cm-grid">
@@ -98,7 +98,7 @@
       <span style="flex:1;min-width:0"><b class="small clip">{{.Title}}</b><br><span class="tiny muted">{{ago .StartedAt}} · {{tf "%d Q" .Questions}} · {{if .Practice}}{{t "practice"}}{{else}}{{t "timed"}}{{end}}</span></span>
       {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>
       {{else if lt .Marked .Questions}}<span class="chip tiny omr">{{tf "mark %d more" (sub .Questions .Marked)}}</span>
-      {{else}}<b class="mono">{{.Pct}}%</b>{{end}}
+      {{else}}<b class="mono">{{n .Pct}}%</b>{{end}}
     </a>
     {{end}}
   </div>

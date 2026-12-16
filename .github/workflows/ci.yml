@@ -1,0 +1,57 @@
+# Runs on every push and pull request. Free for public and private repos
+# within GitHub's monthly minutes. Nothing here touches the live database.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres: # throwaway database: migrations must apply cleanly from empty
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          out=$(gofmt -l cmd internal web db content)
+          if [ -n "$out" ]; then echo "run 'make fmt' on:"; echo "$out"; exit 1; fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test -race ./...
+
+      - name: build
+        run: CGO_ENABLED=0 go build -o bin/web ./cmd/web
+
+      - name: migrations up from an empty database
+        env:
+          DATABASE_URL: postgres://postgres:ci@localhost:5432/postgres?sslmode=disable
+        run: ./bin/web migrate
+
+      - name: python scripts compile
+        run: python3 -m py_compile scripts/*.py scripts/sources/*.py

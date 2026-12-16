@@ -12,9 +12,9 @@
 
 <nav class="jump rise" style="--i:2" aria-label="{{t "On this page"}}">
   <a href="#mock">{{icon "target"}}{{t "Mock tests"}}</a>
-  <a href="#papers">{{icon "file"}}{{t "Past papers"}}{{with $d.Papers}}<span class="tcount">{{len .}}</span>{{end}}</a>
+  <a href="#papers">{{icon "file"}}{{t "Past papers"}}{{with $d.Papers}}<span class="tcount">{{n (len .)}}</span>{{end}}</a>
   <a href="#guide">{{icon "book"}}{{t "Guide"}}</a>
-  <a href="#dates">{{icon "clock"}}{{t "Dates"}}{{with $d.Events}}<span class="tcount">{{len .}}</span>{{end}}</a>
+  <a href="#dates">{{icon "clock"}}{{t "Dates"}}{{with $d.Events}}<span class="tcount">{{n (len .)}}</span>{{end}}</a>
   <a href="/written?exam={{$e.Key}}">{{icon "pen"}}{{t "Written"}} ↗</a>
   <a href="/syllabus/{{$e.Key}}">{{icon "layers"}}{{t "Syllabus"}} ↗</a>
 </nav>
@@ -50,7 +50,7 @@
       {{range $d.Mine}}
       <a href="/attempts/{{.ID}}" style="text-decoration:none">
         <span style="flex:1;min-width:0"><b class="small clip">{{.Title}}</b><br><span class="tiny muted">{{ago .StartedAt}} · {{if .Practice}}{{t "practice"}}{{else}}{{t "exam"}}{{end}}</span></span>
-        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{.Pct}}%</b>{{end}}
+        {{if eq .Status "running"}}<span class="chip tiny hl">{{t "continue"}}</span>{{else}}<b class="mono">{{n .Pct}}%</b>{{end}}
       </a>
       {{end}}
     </div>
@@ -59,7 +59,7 @@
 </div>
 
 <section id="papers" class="prep-sec rise" style="--i:5">
-  <div class="card-h"><h2 class="syl-h2 grow" style="margin:0">{{t "Past papers"}}</h2>{{with $d.Papers}}<span class="tcount mono">{{len .}}</span>{{end}}</div>
+  <div class="card-h"><h2 class="syl-h2 grow" style="margin:0">{{t "Past papers"}}</h2>{{with $d.Papers}}<span class="tcount mono">{{n (len .)}}</span>{{end}}</div>
   {{if $d.Papers}}
   <p class="syl-note">{{t "Real questions from earlier exams, in the order they were asked. Timed mode uses this exam's time and negative marking."}}</p>
   <div class="paper-grid">{{range $i, $p := $d.Papers}}{{template "paperticket" dict "P" $p "I" $i}}{{end}}</div>
@@ -74,14 +74,14 @@
     <div class="card span-2 guide">
       <h3 class="syl-h3">{{t "How the selection works"}}</h3>
       <ol class="stages">
-        {{range $i, $s := $g.Stages}}<li style="--i:{{$i}}"><span class="bubble sm">{{add $i 1}}</span><span>{{$s.Text $.Lang}}</span></li>{{end}}
+        {{range $i, $s := $g.Stages}}<li style="--i:{{$i}}"><span class="bubble sm">{{n (add $i 1)}}</span><span>{{$s.Text $.Lang}}</span></li>{{end}}
       </ol>
       <h3 class="syl-h3" style="margin-top:18px">{{t "Who can apply"}}</h3>
       <p class="small">{{$g.Who $.Lang}}</p>
       <p class="syl-note" style="margin-bottom:0">{{icon "alert"}} {{t "Rules change with every circular. Always check the official circular before you apply."}}{{with $g.Site}} <a href="{{.}}" target="_blank" rel="noopener">{{$g.SiteName}} ↗</a>{{end}}</p>
     </div>
     <div class="tips">
-      {{range $i, $tp := $g.Tips}}<div class="note-tip" style="--i:{{$i}}"><span class="hand">{{t "tip"}} {{add $i 1}}</span>{{$tp.Text $.Lang}}</div>{{end}}
+      {{range $i, $tp := $g.Tips}}<div class="note-tip" style="--i:{{$i}}"><span class="hand">{{t "tip"}} {{n (add $i 1)}}</span>{{$tp.Text $.Lang}}</div>{{end}}
     </div>
   </div>
 </section>

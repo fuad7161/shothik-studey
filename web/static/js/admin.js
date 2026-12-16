@@ -74,7 +74,8 @@
         if (!to) return;
         var step = function (t) {
           var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-          el.textContent = Math.round(to * e).toLocaleString("en-US");
+          var s = Math.round(to * e).toLocaleString("en-US");
+          el.textContent = window.bnum ? bnum(s) : s;
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);

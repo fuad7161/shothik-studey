@@ -33,7 +33,7 @@
 
 <div class="tabbox" data-tabs>
 <div class="tabbar" role="tablist" aria-label="{{t "Subjects"}}">
-  {{range $i, $s := .Data.Subjects}}<button type="button" role="tab" id="tab-sub{{$i}}" aria-controls="sub{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{$s.Count}}</span></button>{{end}}
+  {{range $i, $s := .Data.Subjects}}<button type="button" role="tab" id="tab-sub{{$i}}" aria-controls="sub{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{n $s.Count}}</span></button>{{end}}
 </div>
 {{range $i, $s := .Data.Subjects}}
 <section class="card subj" id="sub{{$i}}" role="tabpanel" aria-labelledby="tab-sub{{$i}}">

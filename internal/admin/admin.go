@@ -70,6 +70,7 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("POST /admin/events", h.editor(h.eventCreate))
 	mux.Handle("POST /admin/events/{id}/delete", h.editor(h.eventDelete))
 
+	mux.Handle("GET /admin/coverage", h.staff(h.coveragePage))
 	mux.Handle("GET /admin/catalog", h.staff(h.catalogPage))
 	mux.Handle("POST /admin/catalog/subjects", h.editor(h.subjectAdd))
 	mux.Handle("POST /admin/catalog/subjects/{id}", h.editor(h.subjectRename))

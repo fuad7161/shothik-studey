@@ -146,6 +146,7 @@ function qedit(init) {
         {{if ne $f.Q.Status "review"}}<form method="post" action="/admin/questions/{{$f.ID}}/status"><button class="btn sm" name="status" value="review">{{icon "inbox"}}Send to review</button></form>{{end}}
         {{if ne $f.Q.Status "retired"}}<form method="post" action="/admin/questions/{{$f.ID}}/status" data-confirm="Retire this question? Students won't see it, but old results stay."><button class="btn sm" name="status" value="retired">{{icon "trash"}}Retire</button></form>{{end}}
       </div>
+      {{if and (ne $f.Q.Status "published") (not $f.Q.Difficulty)}}<p class="hint">Set a difficulty before publishing.</p>{{end}}
       <hr class="hr">
       <dl class="kv">
         <dt>Created</dt><dd>{{date $f.Q.CreatedAt}}{{with $f.Q.CreatedBy}} · {{.}}{{end}}</dd>

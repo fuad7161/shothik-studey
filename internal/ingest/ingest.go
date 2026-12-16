@@ -33,11 +33,13 @@ type Result struct {
 	Stem       string   `json:"stem"`
 	Subject    string   `json:"subject"`
 	Topic      string   `json:"topic"`
+	Subtopic   string   `json:"subtopic,omitempty"`
 	Lang       string   `json:"lang"`
 	Options    []string `json:"options,omitempty"`
 	Answer     int      `json:"answer"`
 	Source     string   `json:"source"`
 	NewTopic   bool     `json:"new_topic,omitempty"`
+	NewSub     bool     `json:"new_subtopic,omitempty"`
 	ToReview   bool     `json:"to_review,omitempty"`
 	HasExpl    bool     `json:"has_expl,omitempty"`
 	Errors     []string `json:"errors,omitempty"`
@@ -47,20 +49,21 @@ type Result struct {
 
 // Import is a stored batch.
 type Import struct {
-	ID          int64
-	Filename    string
-	Format      string
-	Status      string
-	Publish     bool
-	Total       int
-	Inserted    int
-	Linked      int
-	Skipped     int
-	Failed      int
-	Results     []Result
-	By          string
-	CreatedAt   time.Time
-	CommittedAt *time.Time
+	ID           int64
+	Filename     string
+	Format       string
+	Status       string
+	Publish      bool
+	CreateTopics bool
+	Total        int
+	Inserted     int
+	Linked       int
+	Skipped      int
+	Failed       int
+	Results      []Result
+	By           string
+	CreatedAt    time.Time
+	CommittedAt  *time.Time
 }
 
 // Counts summarises Results by outcome.
@@ -68,7 +71,7 @@ func (im *Import) Counts() map[string]int {
 	c := map[string]int{}
 	for _, r := range im.Results {
 		c[r.Status]++
-		if r.Status != StatusError && r.NewTopic {
+		if r.Status != StatusError && (r.NewTopic || r.NewSub) {
 			c["new_topic"]++
 		}
 		if r.Status == StatusNew && !r.HasExpl {
@@ -81,18 +84,34 @@ func (im *Import) Counts() map[string]int {
 	return c
 }
 
-// NewTopics lists "Subject → Topic" pairs that the import will create.
+// NewTopics lists the "Subject → Topic" (and "Subject → Topic → Subtopic")
+// names that the import will create.
 func (im *Import) NewTopics() []string {
 	var out []string
+	add := func(k string) {
+		if !slices.Contains(out, k) {
+			out = append(out, k)
+		}
+	}
 	for _, r := range im.Results {
-		if r.NewTopic && r.Status != StatusError {
-			k := r.Subject + " → " + r.Topic
-			if !slices.Contains(out, k) {
-				out = append(out, k)
-			}
+		if r.Status == StatusError {
+			continue
+		}
+		if r.NewTopic {
+			add(r.Subject + " → " + r.Topic)
+		}
+		if r.NewSub {
+			add(r.Subject + " → " + r.Topic + " → " + r.Subtopic)
 		}
 	}
 	return out
+}
+
+// Options are the choices made when an import is started. They are stored
+// with it, so Commit applies the same rules as the preview.
+type Options struct {
+	Publish      bool // publish clean rows; otherwise everything goes to review
+	CreateTopics bool // allow topics that are neither in the catalog nor in topics.csv
 }
 
 type Service struct{ DB *pgxpool.Pool }
@@ -102,7 +121,7 @@ const MaxBytes = 8 << 20
 
 // Preview parses and validates a file without creating questions, stores it as
 // an import in "preview" state and returns its id.
-func (s *Service) Preview(ctx context.Context, filename, format string, raw []byte, publish bool, userID int64) (int64, error) {
+func (s *Service) Preview(ctx context.Context, filename, format string, raw []byte, opt Options, userID int64) (int64, error) {
 	if len(raw) > MaxBytes {
 		return 0, fmt.Errorf("file is larger than %d MB: split it into smaller files", MaxBytes>>20)
 	}
@@ -110,7 +129,7 @@ func (s *Service) Preview(ctx context.Context, filename, format string, raw []by
 	if err != nil {
 		return 0, err
 	}
-	results, err := s.check(ctx, s.DB, rows)
+	results, err := s.check(ctx, s.DB, rows, opt)
 	if err != nil {
 		return 0, err
 	}
@@ -123,9 +142,9 @@ func (s *Service) Preview(ctx context.Context, filename, format string, raw []by
 		}
 	}
 	err = s.DB.QueryRow(ctx, `
-		INSERT INTO imports (filename, format, raw, publish, total_rows, failed, report, created_by)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, nullif($8, 0)) RETURNING id`,
-		filename, format, string(raw), publish, len(rows), failed, rep, userID).Scan(&id)
+		INSERT INTO imports (filename, format, raw, publish, create_topics, total_rows, failed, report, created_by)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, nullif($9, 0)) RETURNING id`,
+		filename, format, string(raw), opt.Publish, opt.CreateTopics, len(rows), failed, rep, userID).Scan(&id)
 	return id, err
 }
 
@@ -133,9 +152,9 @@ func (s *Service) Preview(ctx context.Context, filename, format string, raw []by
 func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, error) {
 	err := db.WithTx(ctx, s.DB, func(tx pgx.Tx) error {
 		var raw, format, status string
-		var publish bool
-		if err := tx.QueryRow(ctx, `SELECT raw, format, status, publish FROM imports WHERE id = $1 FOR UPDATE`, importID).
-			Scan(&raw, &format, &status, &publish); err != nil {
+		var opt Options
+		if err := tx.QueryRow(ctx, `SELECT raw, format, status, publish, create_topics FROM imports WHERE id = $1 FOR UPDATE`, importID).
+			Scan(&raw, &format, &status, &opt.Publish, &opt.CreateTopics); err != nil {
 			return err
 		}
 		if status != "preview" {
@@ -147,7 +166,7 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 		}
 		// Re-check against the database as it is now: questions may have been
 		// added since the preview.
-		results, err := s.check(ctx, tx, rows)
+		results, err := s.check(ctx, tx, rows, opt)
 		if err != nil {
 			return err
 		}
@@ -159,20 +178,36 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 		// (their ids are needed by rows that repeat them), then the extra
 		// sources of repeated questions. Topics are looked up once each.
 		var inserted, linked, skipped, failed int
-		// every topic the new rows need, found or created in one go
+		// every topic the new rows need, found or created in one go, then
+		// their sub-topics under them
 		var topicSubjects []int64
 		var topicNames []string
 		topicAt := make([]int, len(results)) // row → index into the topic lists
 		for i, res := range results {
 			if res.Status == StatusNew {
 				topicAt[i] = len(topicNames)
-				topicSubjects = append(topicSubjects, subjects[strings.ToLower(question.Clean(rows[i].Subject))])
-				topicNames = append(topicNames, rows[i].Topic)
+				topicSubjects = append(topicSubjects, subjects[strings.ToLower(res.Subject)])
+				topicNames = append(topicNames, res.Topic)
 			}
 		}
 		topicIDs, err := catalog.EnsureTopics(ctx, tx, topicSubjects, topicNames)
 		if err != nil {
 			return fmt.Errorf("topics: %w", err)
+		}
+		var subSubjects, subParents []int64
+		var subNames []string
+		subAt := map[int]int{} // row → index into the sub-topic lists
+		for i, res := range results {
+			if res.Status == StatusNew && res.Subtopic != "" {
+				subAt[i] = len(subNames)
+				subSubjects = append(subSubjects, topicSubjects[topicAt[i]])
+				subParents = append(subParents, topicIDs[topicAt[i]])
+				subNames = append(subNames, res.Subtopic)
+			}
+		}
+		subIDs, err := catalog.EnsureSubtopics(ctx, tx, subSubjects, subParents, subNames)
+		if err != nil {
+			return fmt.Errorf("sub-topics: %w", err)
 		}
 		create := question.NewCreator(tx)
 		type pendingLink struct {
@@ -197,8 +232,11 @@ func (s *Service) Commit(ctx context.Context, importID, userID int64) (*Import, 
 				continue
 			}
 			topicID := topicIDs[topicAt[i]]
+			if k, ok := subAt[i]; ok {
+				topicID = subIDs[k]
+			}
 			st := "review"
-			if publish && !res.ToReview {
+			if opt.Publish && !res.ToReview {
 				st = "published"
 			}
 			in := buildInput(row, res)
@@ -253,10 +291,10 @@ func (s *Service) Get(ctx context.Context, id int64) (*Import, error) {
 	var im Import
 	var rep []byte
 	err := s.DB.QueryRow(ctx, `
-		SELECT i.id, i.filename, i.format, i.status, i.publish, i.total_rows, i.inserted, i.linked, i.skipped, i.failed,
+		SELECT i.id, i.filename, i.format, i.status, i.publish, i.create_topics, i.total_rows, i.inserted, i.linked, i.skipped, i.failed,
 		       i.report, coalesce(u.name, u.email, ''), i.created_at, i.committed_at
 		FROM imports i LEFT JOIN users u ON u.id = i.created_by WHERE i.id = $1`, id).Scan(
-		&im.ID, &im.Filename, &im.Format, &im.Status, &im.Publish, &im.Total, &im.Inserted, &im.Linked,
+		&im.ID, &im.Filename, &im.Format, &im.Status, &im.Publish, &im.CreateTopics, &im.Total, &im.Inserted, &im.Linked,
 		&im.Skipped, &im.Failed, &rep, &im.By, &im.CreatedAt, &im.CommittedAt)
 	if err != nil {
 		return nil, err
@@ -284,7 +322,7 @@ func (s *Service) Recent(ctx context.Context, limit int) ([]Import, error) {
 }
 
 // check validates rows and predicts what committing them would do. It never writes.
-func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, error) {
+func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row, opt Options) ([]Result, error) {
 	subjects, err := catalog.SubjectIDsByName(ctx, q)
 	if err != nil {
 		return nil, err
@@ -297,20 +335,10 @@ func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, e
 	for _, s := range subjectNames {
 		names = append(names, s.Name)
 	}
-	knownTopics := map[string]bool{}
-	tr, err := q.Query(ctx, `SELECT subject_id, lower(name) FROM topics`)
+	topics, err := loadTopics(ctx, q)
 	if err != nil {
 		return nil, err
 	}
-	for tr.Next() {
-		var sid int64
-		var n string
-		if err := tr.Scan(&sid, &n); err != nil {
-			return nil, err
-		}
-		knownTopics[fmt.Sprint(sid, "|", n)] = true
-	}
-	tr.Close()
 
 	// Look up every possible duplicate in the bank at once (two queries for the
 	// whole file, not two per row: the database is a long round trip away).
@@ -346,9 +374,6 @@ func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, e
 		res := valid[i]
 		res.linkTo = -1
 		if res.Status != StatusError {
-			sid := subjects[strings.ToLower(res.Subject)]
-			res.NewTopic = !knownTopics[fmt.Sprint(sid, "|", strings.ToLower(res.Topic))]
-
 			qkey := question.DuplicateKey(res.Stem, res.Options)
 			skey := qkey + "\x02" + strings.ToLower(res.Source)
 			if line, ok := seenSrc[skey]; ok {
@@ -375,8 +400,16 @@ func (s *Service) check(ctx context.Context, q db.DBTX, rows []Row) ([]Result, e
 				}
 			}
 		}
-		if res.Status != StatusNew {
-			res.NewTopic = false // linked/duplicate rows don't create topics
+		if res.Status == StatusNew { // linked/duplicate rows don't use the topic
+			topics.resolve(&res, subjects[strings.ToLower(res.Subject)], opt.CreateTopics)
+			if len(res.Errors) > 0 {
+				res.Status = StatusError
+			} else if strings.TrimSpace(row.Difficulty) == "" {
+				res.ToReview = true
+				if opt.Publish {
+					res.Warnings = append(res.Warnings, "no difficulty → goes to the review queue (set one before publishing)")
+				}
+			}
 		}
 		results[i] = res
 	}
@@ -390,6 +423,7 @@ func validateRow(row Row, subjects map[string]int64, subjectNames []string) Resu
 
 	res.Subject = question.Clean(row.Subject)
 	res.Topic = strings.Join(strings.Fields(row.Topic), " ")
+	res.Subtopic = strings.Join(strings.Fields(row.Subtopic), " ")
 	res.Stem = question.Clean(row.Question)
 	res.Source = question.Clean(row.Source)
 	if y := question.Clean(row.Year); y != "" {
@@ -476,6 +510,9 @@ func buildInput(row Row, res *Result) question.Input {
 	note := question.Clean(row.Note)
 	if img := question.Clean(row.Image); img != "" {
 		note = strings.TrimSpace(note + " [missing image: " + img + "]")
+	}
+	if d == 0 && !strings.Contains(note, question.NoDifficultyNote) {
+		note = strings.TrimSpace(note + " " + question.NoDifficultyNote)
 	}
 	return question.Input{
 		Lang:        res.Lang,

@@ -85,7 +85,7 @@ function exam(A) {
     L(q) { return L[q.lang] || L.en; },
     fmt(s) {
       const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, "0");
-      return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${String(m).padStart(2, "0")}:${x}`;
+      return bnum(h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${String(m).padStart(2, "0")}:${x}`);
     },
 
     optClass(q, o) {

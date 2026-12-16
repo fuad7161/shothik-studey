@@ -6,8 +6,8 @@
 </header>
 
 <nav class="jump rise" style="--i:1" aria-label="{{t "Filter"}}">
-  <a href="/schedule" {{if eq $d.Filter ""}}class="on" aria-current="page"{{end}}>{{t "All"}}<span class="tcount">{{$d.Count}}</span></a>
-  {{range $d.Chips}}{{if .N}}<a href="/schedule?exam={{.Key}}" {{if eq $d.Filter .Key}}class="on" aria-current="page"{{end}}>{{.Name}}<span class="tcount">{{.N}}</span></a>{{end}}{{end}}
+  <a href="/schedule" {{if eq $d.Filter ""}}class="on" aria-current="page"{{end}}>{{t "All"}}<span class="tcount">{{n $d.Count}}</span></a>
+  {{range $d.Chips}}{{if .N}}<a href="/schedule?exam={{.Key}}" {{if eq $d.Filter .Key}}class="on" aria-current="page"{{end}}>{{.Name}}<span class="tcount">{{n .N}}</span></a>{{end}}{{end}}
 </nav>
 
 {{if $d.Months}}

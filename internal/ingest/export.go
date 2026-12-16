@@ -11,8 +11,10 @@ import (
 )
 
 // ExportHeader is the import format (content/QUESTION_FORMAT.md) plus the
-// explanation column, so an export can be imported again unchanged.
-var ExportHeader = []string{"subject", "topic", "lang", "source", "year", "question",
+// subtopic and explanation columns, so an export can be imported again
+// unchanged. A question in a sub-topic is written as topic = its parent,
+// subtopic = its own topic.
+var ExportHeader = []string{"subject", "topic", "subtopic", "lang", "source", "year", "question",
 	"a", "b", "c", "d", "answer", "difficulty", "note", "explanation"}
 
 // Export writes every question as CSV in the import format and returns the
@@ -25,7 +27,7 @@ var ExportHeader = []string{"subject", "topic", "lang", "source", "year", "quest
 // re-import sends them to the review queue instead of publishing them.
 func Export(ctx context.Context, pool *pgxpool.Pool, w io.Writer, withRetired bool) (int, error) {
 	rows, err := pool.Query(ctx, `
-		SELECT q.id, s.name, t.name, v.lang, v.stem, v.explanation, q.status,
+		SELECT q.id, s.name, coalesce(p.name, t.name), CASE WHEN p.id IS NULL THEN '' ELSE t.name END, v.lang, v.stem, v.explanation, q.status,
 		       coalesce(q.difficulty_manual, 0), q.review_note,
 		       coalesce((SELECT array_agg(o.body ORDER BY o.position) FROM question_options o WHERE o.version_id = v.id), '{}'),
 		       coalesce((SELECT min(o.position) FROM question_options o WHERE o.version_id = v.id AND o.is_correct), -1),
@@ -35,6 +37,7 @@ func Export(ctx context.Context, pool *pgxpool.Pool, w io.Writer, withRetired bo
 		JOIN question_versions v ON v.id = q.current_version_id
 		JOIN topics t ON t.id = q.topic_id
 		JOIN subjects s ON s.id = t.subject_id
+		LEFT JOIN topics p ON p.id = t.parent_id
 		WHERE $1 OR q.status <> 'retired'
 		ORDER BY q.id`, withRetired)
 	if err != nil {
@@ -49,14 +52,14 @@ func Export(ctx context.Context, pool *pgxpool.Pool, w io.Writer, withRetired bo
 	n := 0
 	for rows.Next() {
 		var (
-			id                                       int64
-			subject, topic, lang, stem, expl, status string
-			difficulty                               int
-			note                                     string
-			opts, exams, years                       []string
-			correct                                  int
+			id                                                 int64
+			subject, topic, subtopic, lang, stem, expl, status string
+			difficulty                                         int
+			note                                               string
+			opts, exams, years                                 []string
+			correct                                            int
 		)
-		if err := rows.Scan(&id, &subject, &topic, &lang, &stem, &expl, &status, &difficulty, &note,
+		if err := rows.Scan(&id, &subject, &topic, &subtopic, &lang, &stem, &expl, &status, &difficulty, &note,
 			&opts, &correct, &exams, &years); err != nil {
 			return n, err
 		}
@@ -78,7 +81,7 @@ func Export(ctx context.Context, pool *pgxpool.Pool, w io.Writer, withRetired bo
 			exams, years = []string{"Model test"}, []string{""}
 		}
 		for i := range exams {
-			rec := []string{subject, topic, lang, exams[i], years[i], stem,
+			rec := []string{subject, topic, subtopic, lang, exams[i], years[i], stem,
 				opts[0], opts[1], opts[2], opts[3], answer, diff, note, expl}
 			if err := cw.Write(rec); err != nil {
 				return n, err

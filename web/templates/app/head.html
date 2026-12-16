@@ -2,8 +2,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1f2f0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/static/fonts/hind-siliguri-400-bengali.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/fonts.css">
 <link rel="stylesheet" href="/static/css/app.css">
 <link rel="stylesheet" href="/static/css/admin.css">
 <link rel="stylesheet" href="/static/css/student.css">
@@ -11,7 +11,8 @@
 {{with .I18N}}<script>window.I18N = {{.}};</script>{{end}}
 <script>/* tr("English text") → the visitor's language; trf fills {0}, {1}… */
 window.tr = function (s) { return (window.I18N && I18N[s]) || s; };
-window.trf = function (s) { var a = arguments; return tr(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); };</script>
+window.bnum = function (v) { return window.I18N ? String(v).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }) : String(v); };
+window.trf = function (s) { var a = arguments; return tr(s).replace(/\{(\d)\}/g, function (m, i) { var v = a[+i + 1]; return typeof v === "number" ? bnum(v) : v; }); };</script>
 <script defer src="/static/js/admin.js"></script>
 <script defer src="/static/js/tabs.js"></script>
 {{end}}
@@ -24,4 +25,12 @@ window.trf = function (s) { var a = arguments; return tr(s).replace(/\{(\d)\}/g,
 </svg>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 {{with .Flash}}<template id="flash" data-kind="{{.Kind}}" data-msg="{{.Msg}}"></template>{{end}}
+{{end}}
+{{/* savebtn: a question id. Needs x-data="{ saved, busy }" on a parent. */}}
+{{define "savebtn"}}
+<button type="button" class="btn sm ghost icon save-q" :class="saved && 'on'" :aria-pressed="saved" :disabled="busy"
+  :data-tip="saved ? tr('Saved: tap to remove') : tr('Save to notebook')"
+  @click="busy = true; fetch('/bookmarks/{{.}}', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'on=' + (saved ? '0' : '1') })
+    .then(r => r.ok ? r.json() : Promise.reject()).then(j => { saved = j.saved; toast(saved ? tr('Saved to your notebook.') : tr('Removed from saved questions.')); })
+    .catch(() => toast(tr('Could not save. Check your connection.'), 'red')).finally(() => busy = false)">{{icon "bookmark"}}</button>
 {{end}}

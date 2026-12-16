@@ -28,7 +28,7 @@
     <span class="pt-src">{{$p.Exam}}</span>
     <span class="pt-year">{{$p.Year}}</span>
   </div>
-  <div class="pt-facts mono"><span>{{tf "%d Q" $p.Questions}}</span><span>{{tf "%d min" $p.Minutes}}</span>{{if $p.Negative}}<span>−{{marks $p.Negative}}</span>{{end}}</div>
+  <div class="pt-facts mono"><span>{{tf "%d Q" $p.Questions}}</span><span>{{tf "%d min" $p.Minutes}}</span>{{if $p.Negative}}<span>−{{n (marks $p.Negative)}}</span>{{end}}</div>
   <div class="pt-stats small">
     {{if $p.MyDone}}<span class="best">{{tf "your best %.0f%%" $p.MyBestPct}}</span>{{else}}<span class="muted">{{t "not taken yet"}}</span>{{end}}
     {{if $p.Takers}}<span class="muted">· {{tf "avg %.0f%% of %d" $p.AvgPct $p.Takers}}</span>{{end}}

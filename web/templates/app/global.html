@@ -29,13 +29,13 @@
     {{if eq $w "upcoming"}}<span class="chip tiny blue">{{icon "clock"}}{{t "opens"}} {{when $c.StartsAt}}</span>
     {{else if eq $w "closed"}}<span class="chip tiny dashed">{{t "closed"}}</span>
     {{else}}<span class="chip tiny green"><i class="live-dot"></i>{{t "open"}}{{with $c.EndsAt}} · {{t "closes"}} {{when .}}{{end}}</span>{{end}}
-    {{if $c.MyRank}}<span class="gc-myrank mono">#{{$c.MyRank}}</span>{{end}}
+    {{if $c.MyRank}}<span class="gc-myrank mono">#{{n $c.MyRank}}</span>{{end}}
   </div>
   <h3>{{$c.Title}}</h3>
   {{with $c.Description}}<p class="small muted">{{.}}</p>{{end}}
-  <div class="pt-facts mono"><span>{{tf "%d Q" $c.Questions}}</span><span>{{mins $c.DurationSec}}</span>{{if $c.NegativeMark}}<span>−{{marks $c.NegativeMark}}</span>{{end}}</div>
+  <div class="pt-facts mono"><span>{{tf "%d Q" $c.Questions}}</span><span>{{mins $c.DurationSec}}</span>{{if $c.NegativeMark}}<span>−{{n (marks $c.NegativeMark)}}</span>{{end}}</div>
   <div class="gc-stats small">
-    <span><b class="mono">{{$c.Ranked}}</b> {{t "ranked"}}</span>
+    <span><b class="mono">{{n $c.Ranked}}</b> {{t "ranked"}}</span>
     {{with $c.Top}}<span class="muted">🥇 {{index . 0}}</span>{{end}}
     {{if $c.MyRank}}<span class="best">{{tf "you: #%d of %d · %.0f%%" $c.MyRank $c.Ranked $c.MyPct}}</span>{{end}}
   </div>

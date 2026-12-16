@@ -3,13 +3,14 @@
 //	web                     start the server (applies migrations first)
 //	web migrate             apply database migrations and exit
 //	web create-admin -email you@example.com -name "Your Name"
-//	web import [-publish=false] [-dry-run] content/bcs_44th.csv
+//	web import [-publish=false] [-create-topics] [-dry-run] content/bcs_44th.csv
 //	web import-written [-dry-run] content/written.csv
 package main
 
 import (
 	"bufio"
 	"context"
+	"crypto/subtle"
 	"errors"
 	"flag"
 	"fmt"
@@ -37,6 +38,7 @@ import (
 	"shothik/internal/platform/httpx"
 	"shothik/internal/platform/view"
 	"shothik/internal/prep"
+	"shothik/internal/profile"
 	"shothik/internal/written"
 	"shothik/web"
 )
@@ -120,10 +122,28 @@ func serve(cfg config.Config, log *slog.Logger) error {
 	adm := &admin.Handler{DB: pool, Auth: authSvc, Ingest: &ingest.Service{DB: pool}, Exams: exams, Prep: events, Written: &written.Service{DB: pool}, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload, Funcs: admin.Funcs}}
 	writtenSvc := &written.Service{DB: pool}
-	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Prep: events, Written: writtenSvc, Log: log,
+	site := &app.Handler{DB: pool, Auth: authSvc, Exams: exams, Prep: events, Written: writtenSvc, Profile: &profile.Store{DB: pool}, Log: log,
 		View: &view.Renderer{FS: templates, Reload: reload}}
 
+	metrics := httpx.NewMetrics()
+	metrics.Extra = func(w io.Writer) {
+		st := pool.Stat()
+		httpx.Gauge(w, "shothik_db_conns_total", "Open database connections.", float64(st.TotalConns()))
+		httpx.Gauge(w, "shothik_db_conns_in_use", "Database connections in use.", float64(st.AcquiredConns()))
+		httpx.Gauge(w, "shothik_db_conns_max", "Most connections the pool may open.", float64(st.MaxConns()))
+		httpx.Gauge(w, "shothik_db_acquire_wait_seconds", "Total time spent waiting for a free connection.", st.AcquireDuration().Seconds())
+	}
+	metricsToken := os.Getenv("METRICS_TOKEN")
+
 	mux := http.NewServeMux()
+	// /metrics (Prometheus format): with "Authorization: Bearer $METRICS_TOKEN", or as logged-in staff
+	mux.Handle("GET /metrics", metrics.Handler(func(r *http.Request) bool {
+		if metricsToken != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+metricsToken)) == 1 {
+			return true
+		}
+		u := auth.FromContext(r.Context())
+		return u != nil && u.IsStaff()
+	}))
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, r *http.Request) {
 		if err := pool.Ping(r.Context()); err != nil {
@@ -138,10 +158,12 @@ func serve(cfg config.Config, log *slog.Logger) error {
 	site.Mount(mux)
 
 	var h http.Handler = mux
+	h = site.RememberLang(h)
 	h = authSvc.Middleware(h)
 	h = http.NewCrossOriginProtection().Handler(h) // rejects cross-site POSTs (CSRF)
 	h = httpx.SecurityHeaders(h)
 	h = httpx.Recover(log, h)
+	h = metrics.Middleware(h)
 	h = httpx.Logger(log, h)
 
 	srv := &http.Server{Addr: cfg.Addr, Handler: h, ReadHeaderTimeout: 10 * time.Second}
@@ -351,11 +373,12 @@ func importFile(cfg config.Config, args []string) error {
 	fl := flag.NewFlagSet("import", flag.ContinueOnError)
 	publish := fl.Bool("publish", true, "publish clean rows (rows with a note always go to review)")
 	dry := fl.Bool("dry-run", false, "only validate; don't import")
+	createTopics := fl.Bool("create-topics", false, "allow topics that are neither in the catalog nor in content/topics.csv")
 	if err := fl.Parse(args); err != nil {
 		return err
 	}
 	if fl.NArg() != 1 {
-		return errors.New("usage: web import [-publish=false] [-dry-run] path/to/questions.csv")
+		return errors.New("usage: web import [-publish=false] [-create-topics] [-dry-run] path/to/questions.csv")
 	}
 	path := fl.Arg(0)
 	raw, err := os.ReadFile(path)
@@ -371,7 +394,7 @@ func importFile(cfg config.Config, args []string) error {
 			return err
 		}
 		svc := &ingest.Service{DB: pool}
-		id, err := svc.Preview(ctx, filepath.Base(path), format, raw, *publish, 0)
+		id, err := svc.Preview(ctx, filepath.Base(path), format, raw, ingest.Options{Publish: *publish, CreateTopics: *createTopics}, 0)
 		if err != nil {
 			return err
 		}

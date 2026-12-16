@@ -91,10 +91,14 @@ type Attempt struct {
 	Wrong        int
 	Skipped      int
 	TimeSpentMs  int64
-	Back         string   // prep page a mock or past paper came from ("" otherwise)
-	Global       bool     // a global exam: the result shows the rank
-	RankRow      *RankRow // this attempt's place (nil = not the ranked attempt)
-	Ranked       int      // students in the ranking
+	Back         string         // prep page a mock or past paper came from ("" otherwise)
+	PrepKey      string         // rules.key of a prep set: "paper|ntrca|16th", "mock|bcs|full", "ca|2026-12"
+	Beat         int            // past paper: % of other students' first attempts this one beat
+	BeatOf       int            // how many other students; Beat is shown once this reaches MinPaperTakers
+	Saved        map[int64]bool // question id → bookmarked by the viewer
+	Global       bool           // a global exam: the result shows the rank
+	RankRow      *RankRow       // this attempt's place (nil = not the ranked attempt)
+	Ranked       int            // students in the ranking
 	Items        []Item
 }
 
@@ -336,12 +340,13 @@ func (s *Service) head(ctx context.Context, id int64) (*Attempt, error) {
 		       a.started_at, a.deadline_at, a.submitted_at, coalesce(e.duration_sec, 0), e.negative_mark::float8,
 		       coalesce(e.pass_mark, 0)::float8, coalesce(a.total_marks, 0)::float8, coalesce(a.score, 0)::float8,
 		       coalesce(a.negative_lost, 0)::float8, coalesce(a.correct_count, 0), coalesce(a.wrong_count, 0),
-		       coalesce(a.skipped_count, 0), coalesce(a.time_spent_ms, 0), coalesce(e.rules->>'back', '')
+		       coalesce(a.skipped_count, 0), coalesce(a.time_spent_ms, 0), coalesce(e.rules->>'back', ''),
+		       coalesce(e.rules->>'key', '')
 		FROM attempts a JOIN exams e ON e.id = a.exam_id JOIN users u ON u.id = a.user_id
 		WHERE a.id = $1`, id).Scan(
 		&a.ID, &a.UserID, &a.UserName, &a.ExamID, &a.Title, &a.Mode, &a.Practice, &a.Status, &a.IsFirst,
 		&a.StartedAt, &a.Deadline, &a.SubmittedAt, &a.DurationSec, &a.NegativeMark, &a.PassMark, &a.TotalMarks,
-		&a.Score, &a.NegativeLost, &a.Correct, &a.Wrong, &a.Skipped, &a.TimeSpentMs, &a.Back)
+		&a.Score, &a.NegativeLost, &a.Correct, &a.Wrong, &a.Skipped, &a.TimeSpentMs, &a.Back, &a.PrepKey)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}

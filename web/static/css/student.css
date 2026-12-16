@@ -632,3 +632,27 @@ a.hot-card:hover { transform: translate(-2px, -3px) rotate(-.4deg); box-shadow: 
 /* code answers: monospace, and no font ligatures (-> must not become an arrow) */
 .wr-prompt.code, .wr-answer.code { font-family: var(--f-mono); font-size: 13.5px; line-height: 1.6; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; tab-size: 4; }
 .wr-prompt, .wr-answer { font-variant-ligatures: no-common-ligatures; }
+
+/* ── study plan, notebook, current affairs ─────────────────────────────── */
+.plan-card { display: grid; align-content: start; }
+.plan-top { display: flex; gap: 16px; align-items: center; }
+.plan-ring { --v: 0; flex: none; width: 86px; height: 86px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(closest-side, var(--card) 76%, transparent 77%), conic-gradient(var(--omr) calc(var(--v) * 1%), var(--rule) 0);
+  transition: background var(--t-slow, .45s); }
+.plan-ring.done { background: radial-gradient(closest-side, var(--card) 76%, transparent 77%), conic-gradient(var(--green) 100%, var(--rule) 0); }
+.plan-ring b { font-size: 22px; line-height: 1; }
+.plan-empty { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; }
+.plan-empty:hover { transform: translate(-2px, -3px) rotate(-.3deg); box-shadow: 7px 8px 0 var(--shadow-c); }
+.plan-empty .hot-ic { flex: none; }
+.plan-form { display: grid; gap: 14px; }
+.plan-form .field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.plan-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+.plan-steps a { color: inherit; text-decoration-color: var(--omr); text-underline-offset: 3px; }
+.hot-card.ca .hot-ic { background: var(--omr-2); color: #23262b; }
+.weak-row { display: flex; gap: 10px; align-items: center; }
+.nb-retry select.inp { width: auto; margin-left: 6px; }
+.save-q { margin-left: auto; color: var(--ink-2); }
+.save-q.on { color: var(--omr); }
+.save-q.on svg { fill: currentColor; }
+.beat-card { display: flex; gap: 16px; align-items: center; }
+.beat-card .beat-n { font: 800 34px/1 var(--f-display); color: var(--green); }

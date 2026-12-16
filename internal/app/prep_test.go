@@ -68,7 +68,7 @@ func TestInSection(t *testing.T) {
 }
 
 func TestPrepBangla(t *testing.T) {
-	if got := i18n.Tf(i18n.BN, "avg %.0f%% of %d", 61.4, 12); got != "গড় 61% (12জন)" {
+	if got := i18n.Tf(i18n.BN, "avg %.0f%% of %d", 61.4, 12); got != "গড় ৬১% (১২জন)" {
 		t.Errorf("reordered format: %q", got)
 	}
 }

@@ -8,7 +8,7 @@
   {{if $in.Rank}}
   <a class="rank-badge" href="/history" title="{{t "Ranked by correct answers, among every student on shothik."}}">
     <span class="rb-k">{{t "Your rank"}}</span>
-    <span class="rb-v mono">#<b>{{$in.Rank}}</b></span>
+    <span class="rb-v mono">#<b>{{n $in.Rank}}</b></span>
     <span class="rb-s">{{if le $in.TopPct 50}}{{tf "of %s students · top %d%%" (num $in.Students) $in.TopPct}}{{else}}{{tf "of %d students" $in.Students}}{{end}}</span>
   </a>
   {{end}}
@@ -39,6 +39,50 @@
 </a>
 {{end}}{{end}}
 
+<div class="grid g-2 today-row" style="align-items:stretch;margin-bottom:18px">
+  {{with .Data.Plan}}
+  <section class="card plan-card rise" style="--i:1">
+    <div class="card-h"><h3 class="grow">{{t "Today's target"}}</h3><a class="btn sm ghost" href="/plan">{{icon "settings"}}{{t "Plan"}}</a></div>
+    <div class="plan-top">
+      <div class="plan-ring {{if .Done}}done{{end}}" style="--v:{{.GoalPct}}">
+        <b class="mono">{{n .Today}}</b><span class="tiny">/ {{n .Goal}}</span>
+      </div>
+      <div class="grow">
+        <b>{{.Exam.Title $.Lang}}</b>
+        <div class="small muted">{{if ge .DaysLeft 0}}{{if eq .DaysLeft 0}}{{t "The exam is today. Good luck!"}}{{else}}{{tf "%d days left" .DaysLeft}}{{end}}{{if .Official}} · {{t "official date"}}{{end}}{{else}}{{t "No exam date yet"}}{{end}}</div>
+        <div class="small" style="margin-top:6px">{{if .Done}}{{t "Target met for today. Anything more is a bonus."}}{{else}}{{tf "%d more questions to meet today's target." (sub .Goal .Today)}}{{end}}</div>
+      </div>
+    </div>
+    <div class="row wrap-r" style="gap:8px;margin-top:12px">
+      <a class="btn sm primary" href="/prep/{{.Exam.Key}}">{{icon "target"}}{{t "Mock test"}}</a>
+      <a class="btn sm" href="#practice">{{icon "play"}}{{t "Quick practice"}}</a>
+    </div>
+  </section>
+  {{else}}
+  <a class="card plan-card plan-empty rise" style="--i:1" href="/plan">
+    <span class="hot-ic">{{icon "target"}}</span>
+    <div class="grow"><b>{{t "Make a study plan"}}</b><div class="small muted">{{t "Pick your exam and date: get a daily target and a countdown here."}}</div></div>
+    <span class="btn sm primary">{{t "Start"}} {{icon "right"}}</span>
+  </a>
+  {{end}}
+  <section class="card rise" style="--i:2">
+    <div class="card-h"><h3 class="grow">{{t "Your weak topics"}}</h3><a class="btn sm ghost" href="/notebook">{{icon "bookmark"}}{{t "Notebook"}}</a></div>
+    {{if .Data.Weak}}
+    <div class="sbars">
+      {{range $i, $w := .Data.Weak}}
+      <div class="sbar" style="--i:{{$i}}">
+        <span class="sname">{{$w.Name}}</span>
+        <span class="strack"><i class="{{if ge $w.Pct 45}}mid{{else}}lo{{end}}" style="--w:{{$w.Pct}}%"></i></span>
+        <span class="snum mono">{{n $w.Pct}}%</span>
+      </div>
+      {{end}}
+    </div>
+    <form method="post" action="/notebook/weak" style="margin-top:12px"><input type="hidden" name="back" value="/">
+      <button class="btn sm primary">{{icon "retry"}}{{t "Practise these topics"}}</button></form>
+    {{else}}<p class="muted small">{{tf "After %d answers in a topic, the ones you find hardest show up here." 5}}</p>{{end}}
+  </section>
+</div>
+
 <section class="hot rise" style="--i:1" aria-label="{{t "Start something"}}">
   <a class="hot-card mock" href="/prep">
     <span class="hot-ic">{{icon "target"}}</span>
@@ -68,6 +112,11 @@
     <b>{{t "Written practice"}}</b>
     <span>{{t "Write, then check with a model answer"}}</span>
   </a>
+  <a class="hot-card ca" href="/current-affairs">
+    <span class="hot-ic">{{icon "sparkle"}}</span>
+    <b>{{t "Current affairs"}}</b>
+    <span>{{t "A new set every month"}}</span>
+  </a>
   <a class="hot-card global" href="/global">
     <span class="hot-ic">{{icon "trophy"}}</span>
     <b>{{t "Global exam & ranking"}}</b>
@@ -77,11 +126,11 @@
 
 <section class="tiles stat-tiles">
   <div class="card tile timing rise" style="--i:2"><div class="k">{{icon "check"}}{{t "Questions solved"}}</div><div class="v mono" data-count="{{$in.Solved}}">{{num $in.Solved}}</div><div class="s">{{tf "%s correct" (num $in.Correct)}}</div></div>
-  <div class="card tile timing rise {{if ge $in.Accuracy 70}}good{{end}}" style="--i:3"><div class="k">{{icon "target"}}{{t "Accuracy"}}</div><div class="v mono">{{$in.Accuracy}}%</div><div class="s">{{tf "average score %d%%" $st.AvgPct}}</div></div>
-  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "trophy"}}{{t "Rank"}}</div><div class="v mono">{{if $in.Rank}}#{{$in.Rank}}{{else}}–{{end}}</div><div class="s">{{if $in.Rank}}{{if le $in.TopPct 50}}{{tf "top %d%% of %d" $in.TopPct $in.Students}}{{else}}{{t "every correct answer moves you up"}}{{end}}{{else}}{{t "finish an exam to get ranked"}}{{end}}</div></div>
-  <div class="card tile timing rise" style="--i:5"><div class="k">{{icon "clock"}}{{t "Study time"}}</div><div class="v mono">{{printf "%.1f" $in.StudyHours}}<small>{{t "h"}}</small></div><div class="s">{{tf "%d active days in 12 weeks" $in.ActiveDays}}</div></div>
-  <div class="card tile timing rise" style="--i:6"><div class="k">{{icon "layers"}}{{t "Mocks & papers"}}</div><div class="v mono" data-count="{{add $in.Mocks $in.Papers}}">{{add $in.Mocks $in.Papers}}</div><div class="s">{{tf "%d exams finished in all" $st.Finished}}</div></div>
-  <div class="card tile timing rise" style="--i:7"><div class="k">{{icon "flame"}}{{t "Streak"}}</div><div class="v mono">{{$st.Streak}}</div><div class="s">{{if $st.Streak}}{{t "days in a row"}}{{else}}{{t "finish one today"}}{{end}}</div></div>
+  <div class="card tile timing rise {{if ge $in.Accuracy 70}}good{{end}}" style="--i:3"><div class="k">{{icon "target"}}{{t "Accuracy"}}</div><div class="v mono">{{n $in.Accuracy}}%</div><div class="s">{{tf "average score %d%%" $st.AvgPct}}</div></div>
+  <div class="card tile timing rise" style="--i:4"><div class="k">{{icon "trophy"}}{{t "Rank"}}</div><div class="v mono">{{if $in.Rank}}#{{n $in.Rank}}{{else}}–{{end}}</div><div class="s">{{if $in.Rank}}{{if le $in.TopPct 50}}{{tf "top %d%% of %d" $in.TopPct $in.Students}}{{else}}{{t "every correct answer moves you up"}}{{end}}{{else}}{{t "finish an exam to get ranked"}}{{end}}</div></div>
+  <div class="card tile timing rise" style="--i:5"><div class="k">{{icon "clock"}}{{t "Study time"}}</div><div class="v mono">{{n (printf "%.1f" $in.StudyHours)}}<small>{{t "h"}}</small></div><div class="s">{{tf "%d active days in 12 weeks" $in.ActiveDays}}</div></div>
+  <div class="card tile timing rise" style="--i:6"><div class="k">{{icon "layers"}}{{t "Mocks & papers"}}</div><div class="v mono" data-count="{{add $in.Mocks $in.Papers}}">{{n (add $in.Mocks $in.Papers)}}</div><div class="s">{{tf "%d exams finished in all" $st.Finished}}</div></div>
+  <div class="card tile timing rise" style="--i:7"><div class="k">{{icon "flame"}}{{t "Streak"}}</div><div class="v mono">{{n $st.Streak}}</div><div class="s">{{if $st.Streak}}{{t "days in a row"}}{{else}}{{t "finish one today"}}{{end}}</div></div>
 </section>
 
 <div class="grid g-2 insight-row" style="align-items:start;margin-bottom:18px">
@@ -93,8 +142,8 @@
       <div class="sbar" style="--i:{{$i}}">
         <span class="sname">{{$s.Name}}</span>
         <span class="strack"><i class="{{if ge $s.Pct 70}}hi{{else if ge $s.Pct 45}}mid{{else}}lo{{end}}" style="--w:{{$s.Pct}}%"></i></span>
-        <span class="snum mono">{{$s.Pct}}%</span>
-        <span class="tiny muted mono">{{$s.Answered}}</span>
+        <span class="snum mono">{{n $s.Pct}}%</span>
+        <span class="tiny muted mono">{{n $s.Answered}}</span>
       </div>
       {{end}}
     </div>
@@ -136,7 +185,7 @@
       <a href="/attempts/{{.ID}}" style="text-decoration:none">
         <span style="flex:1;min-width:0"><b class="small">{{trunc .Title 40}}</b><br><span class="tiny muted">{{ago .StartedAt}}{{if .Practice}} · {{t "practice"}}{{end}}</span></span>
         {{if eq .Status "running"}}<span class="chip tiny hl">{{t "in progress"}}</span>
-        {{else}}<span class="chip tiny mono {{if ge .Pct 70}}green{{else if ge .Pct 40}}hl{{else}}red{{end}}">{{.Pct}}%</span>{{end}}
+        {{else}}<span class="chip tiny mono {{if ge .Pct 70}}green{{else if ge .Pct 40}}hl{{else}}red{{end}}">{{n .Pct}}%</span>{{end}}
       </a>
       {{end}}
     </div>
@@ -152,9 +201,9 @@
     <div class="facts">{{if $e.Global}}<span class="chip tiny hl">{{icon "trophy"}}{{t "Global exam"}}</span>{{else}}<span class="chip tiny {{if eq $e.Mode "previous_year"}}omr{{else}}blue{{end}}">{{t $e.ModeLabel}}</span>{{end}}{{if $e.MyRunningID}}<span class="chip tiny hl">{{t "in progress"}}</span>{{end}}</div>
     <h3>{{$e.Title}}</h3>
     {{with $e.Description}}<p class="small muted">{{.}}</p>{{end}}
-    <div class="facts small muted mono"><span>{{tf "%d Q" $e.Questions}}</span>·<span>{{mins $e.DurationSec}}</span>{{if $e.NegativeMark}}·<span>−{{marks $e.NegativeMark}}</span>{{end}}</div>
+    <div class="facts small muted mono"><span>{{tf "%d Q" $e.Questions}}</span>·<span>{{mins $e.DurationSec}}</span>{{if $e.NegativeMark}}·<span>−{{n (marks $e.NegativeMark)}}</span>{{end}}</div>
     <div class="foot">
-      {{if $e.MyAttempts}}<span class="best">{{tf "best %.0f%%" $e.MyBestPct}}</span><span class="tiny muted">· {{$e.MyAttempts}}×</span>{{else}}<span class="tiny muted">{{t "not taken yet"}}</span>{{end}}
+      {{if $e.MyAttempts}}<span class="best">{{tf "best %.0f%%" $e.MyBestPct}}</span><span class="tiny muted">· {{n $e.MyAttempts}}×</span>{{else}}<span class="tiny muted">{{t "not taken yet"}}</span>{{end}}
       <span style="flex:1"></span><span class="btn sm {{if $e.MyRunningID}}hl{{else}}primary{{end}}">{{if $e.MyRunningID}}{{t "Continue"}}{{else}}{{t "Open"}}{{end}} {{icon "right"}}</span>
     </div>
   </a>

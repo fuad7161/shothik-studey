@@ -17,6 +17,7 @@ type Row struct {
 	Line        int    `json:"line"`
 	Subject     string `json:"subject"`
 	Topic       string `json:"topic"`
+	Subtopic    string `json:"subtopic"` // optional: created under Topic
 	Lang        string `json:"lang"`
 	Source      string `json:"source"`
 	Year        string `json:"year"`
@@ -99,7 +100,7 @@ func parseCSV(raw []byte) ([]Row, error) {
 			continue
 		}
 		rows = append(rows, Row{
-			Line: line, Subject: get(rec, "subject"), Topic: get(rec, "topic"), Lang: get(rec, "lang"),
+			Line: line, Subject: get(rec, "subject"), Topic: get(rec, "topic"), Subtopic: get(rec, "subtopic"), Lang: get(rec, "lang"),
 			Source: get(rec, "source"), Year: get(rec, "year"), Question: get(rec, "question"),
 			A: get(rec, "a"), B: get(rec, "b"), C: get(rec, "c"), D: get(rec, "d"),
 			Answer: get(rec, "answer"), Difficulty: get(rec, "difficulty"), Note: get(rec, "note"),
@@ -146,7 +147,7 @@ func parseJSON(raw []byte) ([]Row, error) {
 				return fmt.Sprint(v)
 			}
 		}
-		row := Row{Line: i + 1, Subject: s("subject"), Topic: s("topic"), Lang: s("lang"), Source: s("source"),
+		row := Row{Line: i + 1, Subject: s("subject"), Topic: s("topic"), Subtopic: s("subtopic"), Lang: s("lang"), Source: s("source"),
 			Year: s("year"), Question: s("question"), A: s("a"), B: s("b"), C: s("c"), D: s("d"),
 			Answer: s("answer"), Difficulty: s("difficulty"), Note: s("note"), Explanation: s("explanation"), Image: s("image")}
 		if opts, ok := m["options"].([]any); ok {

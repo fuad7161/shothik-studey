@@ -48,7 +48,13 @@ func T(lang, s string) string {
 }
 
 // Tf translates a format string, then fills it in like fmt.Sprintf.
-func Tf(lang, s string, a ...any) string { return fmt.Sprintf(T(lang, s), a...) }
+// In Bangla the numeric arguments print in Bangla digits.
+func Tf(lang, s string, a ...any) string {
+	if lang == BN {
+		a = numericArgs(a)
+	}
+	return fmt.Sprintf(T(lang, s), a...)
+}
 
 // JS returns the strings the browser scripts need, for window.I18N
 // (nil in English: the scripts fall back to the English text).
@@ -76,6 +82,10 @@ func Funcs(lang string) template.FuncMap {
 		"duration": func(ms int64) string { return Duration(lang, ms) },
 		"when":     func(t time.Time) string { return When(lang, t) },
 		"clock":    func(t time.Time) string { return Clock(lang, t) },
+		"longdate": func(t time.Time) string { return LongDate(lang, t) },
+		// numbers in the visitor's digits: {{n .Count}}, {{n (marks .Score)}}
+		"n":   func(v any) string { return Num(lang, v) },
+		"num": func(v int) string { return Num(lang, v) },
 	}
 }
 
@@ -102,7 +112,7 @@ func Clock(lang string, t time.Time) string {
 	case h >= 18 && h < 20:
 		part = "সন্ধ্যা"
 	}
-	return part + " " + t.Format("3:04")
+	return part + " " + Digits(lang, t.Format("3:04"))
 }
 
 // When is a date and time in Bangladesh: "15 Dec, 8:30 PM" / "15 ডিসে, রাত 8:30".
@@ -111,7 +121,15 @@ func When(lang string, t time.Time) string {
 	if lang != BN {
 		return b.Format("2 Jan, ") + Clock(lang, t)
 	}
-	return fmt.Sprintf("%d %s, %s", b.Day(), monthsShortBn[b.Month()-1], Clock(lang, t))
+	return fmt.Sprintf("%s %s, %s", Digits(lang, fmt.Sprint(b.Day())), monthsShortBn[b.Month()-1], Clock(lang, t))
+}
+
+// LongDate is a calendar date: "20 Mar 2027" / "২০ মার্চ ২০২৭" (no time zone shift).
+func LongDate(lang string, t time.Time) string {
+	if lang != BN {
+		return t.Format("2 Jan 2006")
+	}
+	return Digits(lang, fmt.Sprint(t.Day())) + " " + monthsShortBn[t.Month()-1] + " " + Digits(lang, fmt.Sprint(t.Year()))
 }
 
 // Ago is a short relative time ("5m ago" / "৫ মিনিট আগে").
@@ -127,7 +145,7 @@ func Ago(lang string, t time.Time) string {
 	case d < 30*24*time.Hour:
 		return Tf(lang, "%dd ago", int(d.Hours()/24))
 	}
-	return t.Local().Format("2 Jan 2006")
+	return Digits(lang, t.Local().Format("2 Jan 2006"))
 }
 
 // Mins prints an exam length.

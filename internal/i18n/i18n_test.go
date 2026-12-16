@@ -79,6 +79,12 @@ func TestEveryKeyTranslated(t *testing.T) {
 		"Focus writing", "Essay", "Broad question", "Short question", "Translation", "Letter & application", // written.KindLabels
 		"Math problem", "Programming & CSE problem", "Other",
 		"Circular", "Application", "Admit card", "Exam day", "Result", "Notice", // prep.KindLabels
+		"Retry my mistakes", "Saved questions", "Nothing to practise in this list yet.", // notebook (Go code)
+		"Those questions are being corrected right now. Try again later.", "Weak topics practice",
+		"No weak topics yet: keep practising and they will show up here.", "Saved to your notebook.", "Removed from saved questions.",
+		"Current affairs · %s", "No questions for that month yet.", "Notebook", "Current affairs", "Study plan",
+		"Study plan removed.", "Pick the exam you are preparing for.", "Pick an exam date between today and three years from now.",
+		"Study plan saved. Your daily target is on the home page.",
 		"just now", "%dm ago", "%dh ago", "%dd ago", "untimed", "%d min", "%ds", "%dm %02ds"} {
 		need[k] = "Go code"
 	}

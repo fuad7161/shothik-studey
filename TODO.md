@@ -40,20 +40,20 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [x] Project skeleton (modular monolith layout from PLAN §9.2): `cmd/web`, `cmd/worker`, `internal/*`, `db/*`, `web/*`
 - [x] Frontend prototype in `web/prototype/` (static, Alpine). Run it with `make demo`
 - [x] `git init` + `.gitignore`
-- [ ] Push to a remote (GitHub), conventional commits, branch protection on `main`
+- [x] Push to a remote (GitHub): `origin` = github.com/fuad7161/shothik-studey. Branch protection on `main` is still a GitHub setting to turn on
 - [ ] Install toolchain: `templ`, `sqlc`, `goose`, `tailwindcss` standalone CLI, `air` (live reload). Pin versions in `tools.go` / Makefile
 - [x] ~~`docker-compose.yml`~~ removed 2026-12-14: no local DB; dev and prod both use Supabase (`.env`). Images later on Backblaze B2. Redis later (see §0 #5)
-- [ ] CI (GitHub Actions): `go vet`, `staticcheck`, `go test ./...`, `templ generate` diff check, `sqlc diff`, build binary
+- [x] CI (`.github/workflows/ci.yml`, 2026-12-16): gofmt, `go vet`, `go test -race`, build, every migration on an empty Postgres, Python scripts compile. (No templ/sqlc in this codebase; staticcheck not added)
 - [x] `.env.example` + config loader (`internal/platform/config`). Fail fast on missing vars
 - **done when:** `make run` boots web against the Supabase DB in `.env` and live-reloads on templ/Go change
 
 ### 0.2 Design system → production (port the prototype)
 - [ ] Move CSS tokens from `web/prototype/assets/app.css` into a Tailwind config (`theme.extend`: paper, ink, omr, blue, green, red, hl) **or** keep the hand-written token CSS (recommended: it's already small)
-- [ ] Self-host fonts: Bricolage Grotesque (display), Instrument Sans (UI), Hind Siliguri (Bangla), IBM Plex Mono (numbers), Caveat (annotations). **Subset**
+- [x] Self-host fonts (2026-12-16): `web/static/fonts/` + `css/fonts.css`, Latin + Bangla subsets only, one Bangla weight preloaded. No Google Fonts request any more (the `/demo` prototype still uses them)
 - [ ] templ components: `Card`, `Bubble`, `OptionRow`, `Stamp`, `Chip`, `Toast`, `Modal`, `Ring`, `Sparkline`, `Heatmap`, `BarList`, `Palette`, `StickyNote`, `TimingMarks`, `Rail`, `Topbar`
 - [ ] Server-rendered SVG chart helpers in Go (ring, sparkline, heatmap, bars): pure functions → `templ.Component`
 - [ ] Motion rules doc: durations (120/220/450ms), easings (`--ease-spring`, `--ease-out`), reduced-motion fallbacks, Lite mode
-- [ ] Dark mode via `data-theme` + `prefers-color-scheme`, persisted in a cookie (so the server renders the right theme with no flash)
+- [x] Dark mode via `data-theme` + `prefers-color-scheme`: `theme.js` runs in `<head>` before first paint (localStorage), so there is no flash
 - **done when:** a `/styleguide` page renders every component in light and dark
 
 ### 0.3 Platform layer
@@ -61,7 +61,8 @@ PLAN.md is strong. These are gaps or contradictions that will hurt later if not 
 - [ ] `internal/platform/httpx`: router (stdlib mux), middleware: request ID, slog logger, recover, gzip (or let Caddy do it), CSRF, security headers, `IsHTMX(r)`, `Render(w, r, full, partial)`
 - [ ] Error pages and the HTMX error toast contract (`HX-Retarget` / `response-targets`)
 - [ ] Static asset fingerprinting + `go:embed` + immutable cache headers
-- [ ] `/healthz`, `/readyz`, `/metrics` (Prometheus), `pprof` behind admin auth
+- [x] `/healthz`, `/readyz`, `/metrics` (Prometheus text format, no dependency: requests by status, latency histogram, Go runtime, DB pool; staff session or `Authorization: Bearer $METRICS_TOKEN`)
+- [ ] `pprof` behind admin auth
 - **done when:** a request log line shows request ID, route, status, and duration; `/metrics` scrapes
 
 ---
@@ -171,15 +172,15 @@ Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md).
 - [ ] Seed the subject/topic tree from `content/topics.csv` (topic group, priority, target; `exam_weight` from BCS marks) so imports don't create stray topics
 - [x] Student **Syllabus** page (`/syllabus`, `/syllabus/{exam}`): all subjects and topics, each exam's marks per section, topics grouped by importance per exam, practice per topic. Data: `content/topics.csv` (per-exam columns) + `content/exams.json`
 - [x] **Bangla version** of the student site (switch: বাংলা / English in the menu, landing and login pages; cookie `shothik_lang`). Dictionary `internal/i18n/bn.go`; Bangla topic names `topic_bn`/`covers_bn` in `content/topics.csv` (English-subject topics stay English). `go test ./internal/i18n` fails if a template string has no Bangla. Questions and explanations are never translated; the admin portal stays English
-- [ ] Bangla version follow-ups: Bangla digits (০-৯) for numbers; remember the language in `user_profiles.lang` so it follows the student across devices
+- [x] Bangla version follow-ups (2026-12-16): Bangla digits (০-৯) for the site's own numbers (`{{n …}}`, `tf`, timer, count-ups; question text untouched); the language is saved in `user_profiles.lang` and restored on log-in and on a new device
 - [x] Syllabus covers **12 exams in 5 groups** (from `docs/bangladesh_job_organizations_posts_subjects.md`): BCS, BPSC non-cadre, Bangladesh Bank, govt bank (BSC), private bank & MT, Primary, NTRCA, govt secondary teacher, Police SI, constable/Ansar/BGB/fire/prisons, ministry & directorate, autonomous bodies & state companies. Minimal redesign: exams grouped by category, plain marks bars, "Study first / Study next / If time allows"
 - [ ] Out of scope for now (need professional subjects): judicial service (law), engineering, programmer/IT, medical, nursing, agriculture/fisheries/livestock posts, private IT/pharma/garments/NGO jobs
 - [ ] Re-check `content/exams.json` when circulars change: only BCS is "official"; NTRCA is "proposed"; the other 10 splits are "typical" estimates
 - [ ] Let students pick a target exam in their profile and open its syllabus by default; make `/syllabus` public (needs a layout that works logged out) for search traffic
-- [ ] Import preview: treat an unknown topic name as an error by default (allow it only with an explicit "create topic" tick)
-- [ ] Require `difficulty` for publishing (CSV still allows blank for drafts)
-- [ ] Optional `subtopic` CSV column (the schema already supports it via `topics.parent_id`)
-- [ ] Admin "coverage" page: published count per topic vs target, difficulty mix, past-paper share
+- [x] Import preview: an unknown topic (not in the DB, not in topics.csv) is an error, with a "did you mean" hint, unless "create new topics" is ticked (`web import -create-topics`)
+- [x] Require `difficulty` for publishing: blank-difficulty import rows go to review; single, bulk and form publishing refuse (CSV still allows blank)
+- [x] Optional `subtopic` CSV/JSON column (`topics.parent_id`); export writes it back; stats roll subtopics up to their topic
+- [x] Admin coverage page `/admin/coverage`: published vs target per topic, difficulty mix, past-paper share, review/draft counts, "High topics below 25" filter
 - [ ] Write original explanations (copyright, PLAN risk #2)
 - [ ] Two-person check for every previous-year answer key
 
@@ -232,11 +233,12 @@ Plan and question rules: [`content/QUESTION_PLAN.md`](content/QUESTION_PLAN.md).
 - [x] Exam schedule page (`/schedule`): official dates + global exams by month, filter by exam (2026-12-15)
 - [x] Custom mock builder (`/prep#custom`): subjects, any count, minutes, negative marking; one-tap presets on Home ("10 Q in 8 min") (2026-12-15)
 - [x] Home numbers: rank among all students, questions solved, accuracy, study time, mocks & papers, subject strength, 12-week activity calendar (2026-12-15)
-- [ ] Rank in a past paper ("you beat 62%") once ≥ 30 first attempts
-- [ ] Bookmarks + "my mistakes" notebook (table `bookmarks` exists) → revise wrong answers
-- [ ] Weak-topic analysis from attempts → "practise your 3 weakest topics"
-- [ ] Current affairs: monthly sets (GK changes fast; needs a content routine)
-- [ ] Study plan: pick exam + date → daily target and countdown on home
+- [x] Rank in a past paper ("you beat 62%") on the result page once ≥ 30 other students' first timed attempts exist (2026-12-16)
+- [x] Notebook `/notebook` (2026-12-16): my mistakes (last answer wrong; leaves once answered right), saved questions (bookmark on every result), retry either as a practice set
+- [x] Weak topics: 3 lowest-accuracy topics (≥ 5 answers, < 80%) on home and the notebook → one-tap practice, unseen and wrong-before questions first
+- [x] Current affairs `/current-affairs`: one set per month of current-affairs questions added (timed 36 s/Q, −0.25, or practice)
+- [ ] Current affairs content routine: import new current-affairs questions every month
+- [x] Study plan `/plan`: target exam + date (or the official date from `/admin/events`) + daily goal with a suggested target → countdown and today's progress on home; stored in `user_profiles`
 - [ ] Written-exam help for BCS/Bank (focus writing, translation): later, not MCQ
 
 ### 2.5 Quality loop

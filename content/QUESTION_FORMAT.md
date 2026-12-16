@@ -16,14 +16,15 @@ subject,topic,lang,source,year,question,a,b,c,d,answer,difficulty,note
 | Column | Required | Allowed values / what to write |
 |---|---|---|
 | subject | yes | Bangla, English, Math, GK, Science, ICT, Mental Ability, Geography, Ethics |
-| topic | yes | Exact name from [`TOPICS.md`](TOPICS.md), e.g. National Symbols & Firsts, Profit & Loss, Synonym |
+| topic | yes | Exact name from [`TOPICS.md`](TOPICS.md), e.g. National Symbols & Firsts, Profit & Loss, Synonym. Any other name is an error (see "Topics and subtopics" below) |
+| subtopic | no | A narrower heading inside the topic, e.g. topic `Liberation War 1971`, subtopic `Sector Commanders`. Can be left out entirely |
 | lang | yes | `bn` (Bangla) or `en` (English) |
 | source | yes | BCS Prelim, Bank Officer (Sonali), Primary Asst. Teacher, NTRCA, Model test |
 | year | past papers | Exam number or year: `44th`, `2023`. Leave blank for model tests |
 | question | yes | The question text, copied exactly |
 | a, b, c, d | yes | The four options, without "ক)" / "A)" in front |
 | answer | yes | `A`, `B`, `C` or `D` (ক=A, খ=B, গ=C, ঘ=D) |
-| difficulty | no | `1` easy, `2` medium, `3` hard. Blank if unsure |
+| difficulty | to publish | `1` easy, `2` medium, `3` hard. Blank if unsure: the question then goes to the review queue, because a question can't be published without a difficulty |
 | note | no | Anything for Claude: "key may be wrong", "verify" |
 | image | no | Picture for the question: a file name, e.g. `q07.png`. Can be left out entirely (see "Images" below) |
 
@@ -45,6 +46,13 @@ English,Synonym,en,BCS Prelim,43rd,"Choose the word closest in meaning to ""Cand
 Bangla,Rabindranath Tagore,bn,Primary Asst. Teacher,2022,‘গীতাঞ্জলি’ কাব্যগ্রন্থের রচয়িতা কে?,কাজী নজরুল ইসলাম,রবীন্দ্রনাথ ঠাকুর,জীবনানন্দ দাশ,মাইকেল মধুসূদন দত্ত,B,,
 Math,Percentage,en,Model test,,"If 15% of a number is 45, what is the number?",250,300,350,675,B,1,
 ```
+
+## Topics and subtopics
+
+- `topic` must be a topic of that subject in [`TOPICS.md`](TOPICS.md) or one already in the admin catalog. Spelling and capitals are matched loosely; anything else is an error in the import preview, with a "did you mean …?" hint. To really add a new topic, tick **Create new topics** on the admin import page (`web import -create-topics` on the command line).
+- `subtopic` is optional. Add it as an extra column anywhere in the header (columns are read by name), e.g. `subject,topic,subtopic,lang,source,...`. Leave it empty for questions without one.
+- A new subtopic is created under its topic on first use. Its name can't be a topic name, and the same subtopic can't sit under two topics of a subject.
+- Coverage counts a subtopic's questions under its topic. An export (`web export`) writes `topic` = the topic and `subtopic` = the subtopic, so it imports back unchanged.
 
 ## Images
 
@@ -77,7 +85,7 @@ Image rules:
 - Formats: PNG, JPG or WebP. They're converted to WebP on upload, so file size doesn't matter much, but crop tightly.
 - File names: lowercase English letters, digits, `_` and `-` only. No spaces, no Bangla.
 - Questions without a picture leave `image` empty, but keep the comma.
-- Files without images can still use the 13-column header. The `image` column is optional, because columns are read by name, not position.
+- Files without images can still use the 13-column header. The `image` column is optional, because columns are read by name, not position (the same goes for `subtopic` and `explanation`).
 - Prefer real text over images whenever possible: text is searchable, loads faster and works with screen readers. Use an image only when the question really needs a figure.
 - Math that is only a formula (fractions, powers, roots) is not an image. Write it as text: `3/4`, `x^2`, `√2`.
 - AI-generated questions: leave out the image column (AI tools can't produce reliable figures).

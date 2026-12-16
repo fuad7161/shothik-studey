@@ -1,0 +1,57 @@
+{{define "head"}}<script defer src="/static/vendor/alpine.min.js"></script>{{end}}
+{{define "content"}}
+{{$d := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">{{t "Study plan"}}</div>
+    <h1>{{if $d.Plan}}{{$d.Plan.Exam.Title $.Lang}}{{else}}{{t "Make a study plan"}}{{end}}</h1>
+    <p class="muted small" style="margin-top:6px">{{t "Pick your exam and its date. shothik. counts down the days and sets a daily question target on your home page. Your plan follows you to every device."}}</p>
+  </div>
+</header>
+
+{{with $d.Plan}}
+<section class="tiles stat-tiles" style="margin-bottom:18px">
+  <div class="card tile rise" style="--i:1"><div class="k">{{icon "clock"}}{{t "Days left"}}</div><div class="v mono">{{if ge .DaysLeft 0}}{{n .DaysLeft}}{{else}}–{{end}}</div><div class="s">{{with .Date}}{{longdate .}}{{else}}{{t "no date set"}}{{end}}{{if .Official}} · {{t "official date"}}{{end}}</div></div>
+  <div class="card tile rise {{if .Done}}good{{end}}" style="--i:2"><div class="k">{{icon "check"}}{{t "Today"}}</div><div class="v mono">{{n .Today}}<small> / {{n .Goal}}</small></div><div class="s">{{if .Done}}{{t "target met"}}{{else}}{{tf "%d to go" (sub .Goal .Today)}}{{end}}</div></div>
+  <div class="card tile rise" style="--i:3"><div class="k">{{icon "sparkle"}}{{t "Suggested target"}}</div><div class="v mono">{{n .Suggested}}</div><div class="s">{{t "a day, to see every question before the last week"}}</div></div>
+</section>
+{{end}}
+
+<div class="grid g-3" style="align-items:start">
+  <form class="card rise span-2 plan-form" style="--i:4" method="post" action="/plan"
+    x-data="{ exam: '{{$d.P.TargetExam}}', date: '{{$d.Date}}', official: {{json $d.Official}} }">
+    <div class="card-h"><h3 class="grow">{{t "Your plan"}}</h3></div>
+    <label class="field"><span>{{t "Exam you are preparing for"}}</span>
+      <select class="inp" name="exam" x-model="exam" required>
+        <option value="">{{t "Pick an exam"}}</option>
+        {{range $c := $d.Categories}}<optgroup label="{{$c.Title $.Lang}}">
+          {{range $d.Exams}}{{if eq .Category $c.Key}}<option value="{{.Key}}" {{if eq .Key $d.P.TargetExam}}selected{{end}}>{{.Title $.Lang}}</option>{{end}}{{end}}
+        </optgroup>{{end}}
+      </select>
+    </label>
+    <label class="field"><span>{{t "Exam date"}} <small class="muted">{{t "(leave empty to use the official date when it is announced)"}}</small></span>
+      <input class="inp" type="date" name="date" x-model="date" min="{{$d.Today}}">
+      <button type="button" class="btn sm ghost" x-show="official[exam] && date !== official[exam]" @click="date = official[exam]" style="justify-self:start">{{icon "clock"}}<span x-text="trf('Use the official date: {0}', official[exam])"></span></button>
+    </label>
+    <label class="field"><span>{{t "Questions a day"}}</span>
+      <input class="inp" type="number" name="goal" min="5" max="500" step="5" value="{{$d.P.DailyGoal}}" style="max-width:140px">
+      {{with $d.Plan}}<small class="muted">{{tf "Suggested: %d a day." .Suggested}}</small>{{end}}
+    </label>
+    <div class="row wrap-r" style="gap:10px;margin-top:6px">
+      <button class="btn primary">{{icon "check"}}{{t "Save plan"}}</button>
+      {{if $d.Plan}}<button class="btn ghost" name="clear" value="1" formnovalidate>{{icon "trash"}}{{t "Remove plan"}}</button>{{end}}
+    </div>
+  </form>
+
+  <section class="card rise" style="--i:5">
+    <div class="card-h"><h3 class="grow">{{t "Do this today"}}</h3></div>
+    <ol class="plan-steps">
+      {{with $d.Plan}}<li><a href="/prep/{{.Exam.Key}}">{{tf "Take a mock or a past paper for %s" (.Exam.Abbr $.Lang)}}</a></li>{{end}}
+      {{if $d.Counts.Mistakes}}<li><a href="/notebook">{{tf "Retry your %d mistakes" $d.Counts.Mistakes}}</a></li>{{end}}
+      {{range $d.Weak}}<li><a href="/notebook#weak">{{tf "Practise %s (%d%%)" .Name .Pct}}</a></li>{{end}}
+      <li><a href="/current-affairs">{{t "Do this month's current affairs"}}</a></li>
+      {{with $d.Plan}}<li><a href="/syllabus/{{.Exam.Key}}">{{t "Check the syllabus: study first what is asked most"}}</a></li>{{end}}
+    </ol>
+  </section>
+</div>
+{{end}}

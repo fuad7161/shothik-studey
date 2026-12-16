@@ -23,7 +23,11 @@
     </details>
     <label class="row small" style="margin-top:16px;gap:8px">
       <input type="checkbox" name="publish" value="1" checked style="width:17px;height:17px;accent-color:var(--ink)">
-      <span><b>Publish clean rows right away.</b> Rows with a note or a picture always go to the review queue. Untick to send everything to review.</span>
+      <span><b>Publish clean rows right away.</b> Rows with a note, a picture or no difficulty always go to the review queue. Untick to send everything to review.</span>
+    </label>
+    <label class="row small" style="margin-top:10px;gap:8px">
+      <input type="checkbox" name="create_topics" value="1" style="width:17px;height:17px;accent-color:var(--ink)">
+      <span><b>Create new topics.</b> Leave unticked: a topic that is not in the catalog or in <code>TOPICS.md</code> is an error (usually a typo). Subtopics are always created.</span>
     </label>
     <div class="actions"><span class="grow"></span><button class="btn primary lg">{{icon "eye"}}Preview import</button></div>
   </form>
@@ -31,13 +35,13 @@
   <section class="card rise" style="--i:2">
     <div class="card-h"><h3 class="grow">Columns</h3><a class="tiny" href="/admin/import/template.csv">template</a></div>
     <div class="cols">
-      <span><code>subject</code> *</span><span><code>topic</code> *</span><span><code>lang</code> * bn/en</span>
+      <span><code>subject</code> *</span><span><code>topic</code> *</span><span><code>subtopic</code></span><span><code>lang</code> * bn/en</span>
       <span><code>source</code> *</span><span><code>year</code></span><span><code>question</code> *</span>
       <span><code>a b c d</code> *</span><span><code>answer</code> * A–D / ক–ঘ</span><span><code>difficulty</code> 1–3</span>
       <span><code>note</code></span><span><code>explanation</code></span><span><code>image</code> later</span>
     </div>
     <hr class="hr">
-    <p class="small"><b>Subjects:</b> {{range $i, $s := .Data.Subjects}}{{if $i}}, {{end}}{{$s.Name}}{{end}}. New topics are created automatically.</p>
+    <p class="small"><b>Subjects:</b> {{range $i, $s := .Data.Subjects}}{{if $i}}, {{end}}{{$s.Name}}{{end}}. Topics must be in <code>TOPICS.md</code> or the catalog, unless “create new topics” is ticked. <code>difficulty</code> is needed to publish.</p>
     <p class="small" style="margin-top:8px">Full rules: <code>content/QUESTION_FORMAT.md</code>. JSON: an array of objects with the same keys.</p>
   </section>
 </div>

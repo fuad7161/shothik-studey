@@ -156,9 +156,13 @@ func (h *Handler) questionBulk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	status := r.FormValue("status")
-	n, err := question.BulkStatus(r.Context(), h.DB, ids, status)
+	n, skipped, err := question.BulkStatus(r.Context(), h.DB, ids, status)
 	if err != nil {
 		h.redirect(w, r, back, "red", err.Error())
+		return
+	}
+	if skipped > 0 {
+		h.redirect(w, r, back, "red", fmt.Sprintf("%d question(s) marked %s. %d not published: set a difficulty first (filter: difficulty “Not set”).", n, status, skipped))
 		return
 	}
 	h.redirect(w, r, back, "green", fmt.Sprintf("%d question(s) marked %s.", n, status))
@@ -488,7 +492,8 @@ func (h *Handler) importUpload(w http.ResponseWriter, r *http.Request) {
 		h.redirect(w, r, "/admin/import", "red", "Choose a file or paste some rows first.")
 		return
 	}
-	id, err := h.Ingest.Preview(r.Context(), name, format, raw, r.FormValue("publish") == "1", auth.FromContext(r.Context()).ID)
+	opt := ingest.Options{Publish: r.FormValue("publish") == "1", CreateTopics: r.FormValue("create_topics") == "1"}
+	id, err := h.Ingest.Preview(r.Context(), name, format, raw, opt, auth.FromContext(r.Context()).ID)
 	if err != nil {
 		h.redirect(w, r, "/admin/import", "red", err.Error())
 		return

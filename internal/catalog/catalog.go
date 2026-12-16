@@ -142,6 +142,20 @@ func EnsureTopic(ctx context.Context, q db.DBTX, subjectID int64, name string) (
 // pair, in input order; missing topics are created with the spelling of their
 // first occurrence, like EnsureTopic.
 func EnsureTopics(ctx context.Context, q db.DBTX, subjectIDs []int64, names []string) ([]int64, error) {
+	return ensureTopics(ctx, q, subjectIDs, nil, names)
+}
+
+// EnsureSubtopics is EnsureTopics for sub-topics: each name is found or
+// created under parentIDs[i]. Topic names are unique per subject, so a name
+// already used outside that parent is an error.
+func EnsureSubtopics(ctx context.Context, q db.DBTX, subjectIDs, parentIDs []int64, names []string) ([]int64, error) {
+	if len(parentIDs) != len(names) {
+		return nil, errors.New("EnsureSubtopics: parents and names differ in length")
+	}
+	return ensureTopics(ctx, q, subjectIDs, parentIDs, names)
+}
+
+func ensureTopics(ctx context.Context, q db.DBTX, subjectIDs, parentIDs []int64, names []string) ([]int64, error) {
 	if len(subjectIDs) != len(names) {
 		return nil, errors.New("EnsureTopics: subjects and names differ in length")
 	}
@@ -154,18 +168,22 @@ func EnsureTopics(ctx context.Context, q db.DBTX, subjectIDs []int64, names []st
 	if len(clean) == 0 {
 		return nil, nil
 	}
+	parents := parentIDs
+	if parents == nil {
+		parents = make([]int64, len(clean))
+	}
 	if _, err := q.Exec(ctx, `
-		INSERT INTO topics (subject_id, name)
-		SELECT sid, name FROM (
-			SELECT DISTINCT ON (sid, lower(name)) sid, name, i
-			FROM unnest($1::bigint[], $2::text[]) WITH ORDINALITY AS t(sid, name, i)
+		INSERT INTO topics (subject_id, parent_id, name)
+		SELECT sid, nullif(pid, 0), name FROM (
+			SELECT DISTINCT ON (sid, lower(name)) sid, pid, name, i
+			FROM unnest($1::bigint[], $2::bigint[], $3::text[]) WITH ORDINALITY AS t(sid, pid, name, i)
 			ORDER BY sid, lower(name), i) firsts
 		ORDER BY i
-		ON CONFLICT (subject_id, lower(name)) DO NOTHING`, subjectIDs, clean); err != nil {
+		ON CONFLICT (subject_id, lower(name)) DO NOTHING`, subjectIDs, parents, clean); err != nil {
 		return nil, err
 	}
 	rows, err := q.Query(ctx, `
-		SELECT t.i, tp.id
+		SELECT t.i, tp.id, coalesce(tp.parent_id, 0)
 		FROM unnest($1::bigint[], $2::text[]) WITH ORDINALITY AS t(sid, name, i)
 		JOIN topics tp ON tp.subject_id = t.sid AND lower(tp.name) = lower(t.name)`, subjectIDs, clean)
 	if err != nil {
@@ -174,9 +192,12 @@ func EnsureTopics(ctx context.Context, q db.DBTX, subjectIDs []int64, names []st
 	defer rows.Close()
 	ids := make([]int64, len(clean))
 	for rows.Next() {
-		var i, id int64
-		if err := rows.Scan(&i, &id); err != nil {
+		var i, id, parent int64
+		if err := rows.Scan(&i, &id, &parent); err != nil {
 			return nil, err
+		}
+		if parentIDs != nil && parent != parentIDs[i-1] {
+			return nil, fmt.Errorf("%q already exists as a topic or under another topic: pick another sub-topic name", clean[i-1])
 		}
 		ids[i-1] = id
 	}

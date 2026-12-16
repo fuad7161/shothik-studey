@@ -17,7 +17,7 @@
     <li><a href="#s{{$i}}">
       <span class="mname">{{$s.Name}}</span>
       <span class="mtrack"><i style="--w:{{$s.Bar}}%;--i:{{$i}}"></i></span>
-      <span class="mnum">{{$s.Marks}}</span>
+      <span class="mnum">{{n $s.Marks}}</span>
     </a></li>
     {{end}}
   </ol>
@@ -25,7 +25,7 @@
 
 <div class="tabbox rise" style="--i:3" data-tabs>
 <div class="tabbar" role="tablist" aria-label="{{t "Sections"}}">
-  {{range $i, $s := .Data.Sections}}<button type="button" role="tab" id="tab-s{{$i}}" aria-controls="s{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{$s.Marks}}</span></button>{{end}}
+  {{range $i, $s := .Data.Sections}}<button type="button" role="tab" id="tab-s{{$i}}" aria-controls="s{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{$s.Name}}<span class="tcount">{{n $s.Marks}}</span></button>{{end}}
 </div>
 {{range $i, $s := .Data.Sections}}
 <section class="card syl-sec" id="s{{$i}}" role="tabpanel" aria-labelledby="tab-s{{$i}}">
@@ -36,12 +36,12 @@
   {{range $s.Buckets}}
     {{if eq .Level.Code "L"}}
     <details class="bucket lo">
-      <summary><i class="ldot lo"></i>{{t .Level.Label}} <span class="bcount">{{len .Topics}}</span></summary>
+      <summary><i class="ldot lo"></i>{{t .Level.Label}} <span class="bcount">{{n (len .Topics)}}</span></summary>
       <div class="tlist">{{range .Topics}}{{template "topicrow" dict "T" . "Back" $back}}{{end}}</div>
     </details>
     {{else}}
     <div class="bucket">
-      <h3 class="bhead"><i class="ldot {{.Level.Class}}"></i>{{t .Level.Label}} <span class="bcount">{{len .Topics}}</span></h3>
+      <h3 class="bhead"><i class="ldot {{.Level.Class}}"></i>{{t .Level.Label}} <span class="bcount">{{n (len .Topics)}}</span></h3>
       <div class="tlist">{{range .Topics}}{{template "topicrow" dict "T" . "Back" $back}}{{end}}</div>
     </div>
     {{end}}

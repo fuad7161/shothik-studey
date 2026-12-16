@@ -33,6 +33,7 @@
   <div class="row wrap-r">
     <div style="flex:1;min-width:240px">
       <b>{{if $i.Publish}}Clean rows will be published.{{else}}Everything goes to the review queue.{{end}}</b>
+      <span class="small muted">{{if $i.CreateTopics}}New topics may be created.{{else}}Unknown topics are errors.{{end}}</span>
       {{with .Data.NewTopics}}<div class="small muted" style="margin-top:4px">New topics: {{range $k, $t := .}}{{if $k}}, {{end}}<span class="chip tiny dashed">{{$t}}</span>{{end}}</div>{{end}}
     </div>
     <form method="post" action="/admin/import/{{$i.ID}}/discard"><button class="btn ghost">{{icon "x"}}Discard</button></form>
@@ -73,7 +74,7 @@
         {{end}}
         {{if and (ne $r.Status "error") (not $r.HasExpl) (eq $r.Status "new")}}<div class="meta">no explanation</div>{{end}}
       </td>
-      <td class="small">{{$r.Subject}} → {{$r.Topic}}{{if $r.NewTopic}} <span class="chip tiny dashed">new</span>{{end}}</td>
+      <td class="small">{{$r.Subject}} → {{$r.Topic}}{{if $r.NewTopic}} <span class="chip tiny dashed">new</span>{{end}}{{with $r.Subtopic}} → {{.}}{{if $r.NewSub}} <span class="chip tiny dashed">new</span>{{end}}{{end}}</td>
       <td class="small nowrap">{{$r.Source}}</td>
     </tr>
     {{end}}

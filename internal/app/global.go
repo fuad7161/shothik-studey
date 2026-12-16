@@ -99,7 +99,7 @@ var monthsBn = [...]string{"জানুয়ারি", "ফেব্রুয
 
 func monthName(t time.Time, lang string) string {
 	if lang == i18n.BN {
-		return fmt.Sprintf("%s %d", monthsBn[t.Month()-1], t.Year())
+		return monthsBn[t.Month()-1] + " " + i18n.Digits(lang, strconv.Itoa(t.Year()))
 	}
 	return t.Format("January 2006")
 }

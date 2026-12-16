@@ -21,6 +21,22 @@ var Statuses = []string{"draft", "review", "published", "retired"}
 
 var ErrNotFound = errors.New("question not found")
 
+// ErrNoDifficulty: a question can't be published until its difficulty is set.
+var ErrNoDifficulty = errors.New("set a difficulty (easy, medium or hard) before publishing")
+
+// NoDifficultyNote is the review note imports add to rows that would have
+// been published but have no difficulty. It is dropped once one is set.
+const NoDifficultyNote = "[set a difficulty before publishing]"
+
+// CheckPublish is the publishing rule: published questions need a difficulty.
+// Drafts and review items may leave it blank.
+func CheckPublish(status string, difficulty int) error {
+	if status == "published" && difficulty == 0 {
+		return ErrNoDifficulty
+	}
+	return nil
+}
+
 type Source struct {
 	Kind string // previous_year | model | practice
 	Exam string
@@ -107,6 +123,11 @@ func (in *Input) Validate() []string {
 	}
 	if !slices.Contains(Statuses, in.Status) {
 		errs = append(errs, "unknown status")
+	} else if err := CheckPublish(in.Status, in.Difficulty); err != nil {
+		errs = append(errs, err.Error())
+	}
+	if in.Difficulty > 0 {
+		in.ReviewNote = Clean(strings.ReplaceAll(in.ReviewNote, NoDifficultyNote, ""))
 	}
 	var srcs []Source
 	for _, s := range in.Sources {
@@ -272,22 +293,45 @@ func contentChanged(cur *Question, in Input) bool {
 	return false
 }
 
-// SetStatus changes only the status.
+// SetStatus changes only the status. Publishing a question without a
+// difficulty returns ErrNoDifficulty.
 func SetStatus(ctx context.Context, q db.DBTX, id int64, status string) error {
 	if !slices.Contains(Statuses, status) {
 		return errors.New("unknown status")
 	}
-	_, err := q.Exec(ctx, `UPDATE questions SET status = $2, updated_at = now() WHERE id = $1`, id, status)
-	return err
+	tag, err := q.Exec(ctx, `UPDATE questions SET status = $2, updated_at = now()
+		WHERE id = $1 AND ($2 <> 'published' OR difficulty_manual IS NOT NULL)`, id, status)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		var exists bool
+		if err := q.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM questions WHERE id = $1)`, id).Scan(&exists); err != nil {
+			return err
+		}
+		if !exists {
+			return ErrNotFound
+		}
+		return ErrNoDifficulty
+	}
+	return nil
 }
 
-// BulkStatus changes the status of many questions at once.
-func BulkStatus(ctx context.Context, q db.DBTX, ids []int64, status string) (int64, error) {
+// BulkStatus changes the status of many questions at once. When publishing,
+// questions without a difficulty are left as they are: skipped counts them.
+func BulkStatus(ctx context.Context, q db.DBTX, ids []int64, status string) (changed, skipped int64, err error) {
 	if !slices.Contains(Statuses, status) {
-		return 0, errors.New("unknown status")
+		return 0, 0, errors.New("unknown status")
 	}
-	tag, err := q.Exec(ctx, `UPDATE questions SET status = $2, updated_at = now() WHERE id = ANY($1)`, ids, status)
-	return tag.RowsAffected(), err
+	tag, err := q.Exec(ctx, `UPDATE questions SET status = $2, updated_at = now()
+		WHERE id = ANY($1) AND ($2 <> 'published' OR difficulty_manual IS NOT NULL)`, ids, status)
+	if err != nil {
+		return 0, 0, err
+	}
+	if status == "published" {
+		err = q.QueryRow(ctx, `SELECT count(*) FROM questions WHERE id = ANY($1) AND difficulty_manual IS NULL`, ids).Scan(&skipped)
+	}
+	return tag.RowsAffected(), skipped, err
 }
 
 // Get loads the current version of a question with options and sources.

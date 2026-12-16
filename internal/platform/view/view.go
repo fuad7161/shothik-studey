@@ -202,12 +202,14 @@ var Funcs = template.FuncMap{
 	"eq64": func(a, b int64) bool { return a == b },
 	"i64":  func(n int) int64 { return int64(n) },
 	// translation defaults (English); the student app replaces them per request
-	"t":     func(s string) string { return s },
-	"tf":    func(s string, a ...any) string { return fmt.Sprintf(s, a...) },
-	"isbn":  func() bool { return false },
-	"subj":  func(s string) string { return s },
-	"str":   func(v any) string { return fmt.Sprint(v) },
-	"lower": strings.ToLower,
+	"t":        func(s string) string { return s },
+	"tf":       func(s string, a ...any) string { return fmt.Sprintf(s, a...) },
+	"isbn":     func() bool { return false },
+	"n":        func(v any) string { return fmt.Sprint(v) }, // numbers; Bangla digits in the student app
+	"longdate": func(t time.Time) string { return t.Format("2 Jan 2006") },
+	"subj":     func(s string) string { return s },
+	"str":      func(v any) string { return fmt.Sprint(v) },
+	"lower":    strings.ToLower,
 	"mins": func(sec int) string {
 		if sec <= 0 {
 			return "untimed"

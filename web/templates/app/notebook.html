@@ -1,0 +1,82 @@
+{{define "head"}}<script defer src="/static/vendor/alpine.min.js"></script>{{end}}
+{{define "content"}}
+{{$d := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">{{t "Revise"}}</div>
+    <h1>{{t "My notebook"}}</h1>
+    <p class="muted small" style="margin-top:6px">{{t "Every question you got wrong stays here until you answer it right. Save any question from a result page to keep it."}}</p>
+  </div>
+</header>
+
+<div class="tabbar rise" role="tablist" style="--i:1">
+  <a role="tab" href="/notebook" aria-selected="{{if eq $d.List "mistakes"}}true{{else}}false{{end}}">{{icon "x"}}{{t "My mistakes"}} <span class="tcount mono">{{n $d.Counts.Mistakes}}</span></a>
+  <a role="tab" href="/notebook?list=saved" aria-selected="{{if eq $d.List "saved"}}true{{else}}false{{end}}">{{icon "bookmark"}}{{t "Saved"}} <span class="tcount mono">{{n $d.Counts.Saved}}</span></a>
+</div>
+
+<div class="grid g-3 nb-top" style="align-items:start;margin-bottom:18px">
+  <form class="card nb-retry rise span-2" style="--i:2" method="post" action="/notebook/practice">
+    <input type="hidden" name="list" value="{{$d.List}}">
+    <div class="card-h"><h3 class="grow">{{if eq $d.List "saved"}}{{t "Practise your saved questions"}}{{else}}{{t "Retry your mistakes"}}{{end}}</h3></div>
+    <div class="row wrap-r" style="gap:10px">
+      <label class="small">{{t "Subject"}}
+        <select class="inp sm" name="subject" onchange="location.href='/notebook?list={{$d.List}}&subject=' + this.value">
+          <option value="0">{{t "All subjects"}}</option>
+          {{range $d.Subjects}}{{if .Published}}<option value="{{.ID}}" {{if eq .ID $d.SubjectID}}selected{{end}}>{{subj .Name}}</option>{{end}}{{end}}
+        </select>
+      </label>
+      <span class="small muted grow">{{t "Up to 30 questions, newest first. No timer: see each answer as you go."}}</span>
+      <button class="btn primary" {{if not $d.Items}}disabled{{end}}>{{icon "retry"}}{{t "Start"}}</button>
+    </div>
+  </form>
+  <section class="card rise" id="weak" style="--i:3">
+    <div class="card-h"><h3 class="grow">{{t "Your weak topics"}}</h3></div>
+    {{if $d.Weak}}
+    <div class="stack" style="gap:8px">
+      {{range $d.Weak}}
+      <form method="post" action="/notebook/weak" class="weak-row">
+        <input type="hidden" name="topic" value="{{.TopicID}}"><input type="hidden" name="back" value="/notebook">
+        <span class="grow small"><b>{{.Name}}</b><br><span class="tiny muted">{{subj .Subject}} · {{tf "%d/%d correct" .Correct .Answered}}</span></span>
+        <span class="chip tiny mono {{if ge .Pct 45}}hl{{else}}red{{end}}">{{n .Pct}}%</span>
+        <button class="btn sm ghost" data-tip="{{t "Practise this topic"}}">{{icon "play"}}</button>
+      </form>
+      {{end}}
+    </div>
+    <form method="post" action="/notebook/weak" style="margin-top:10px"><input type="hidden" name="back" value="/notebook">
+      <button class="btn sm primary">{{icon "retry"}}{{t "Practise all three"}}</button></form>
+    {{else}}<p class="muted small">{{tf "After %d answers in a topic, the ones you find hardest show up here." $d.MinAnswers}}</p>{{end}}
+  </section>
+</div>
+
+{{if $d.Items}}
+<div class="stack" style="gap:14px">
+  {{range $i, $it := $d.Items}}
+  <article class="card qa timing rise" style="--i:{{$i}}" x-data="{ saved: {{$it.Saved}}, busy: false }">
+    <div class="qhead">
+      {{if $it.Wrong}}<span class="chip tiny red">{{tf "wrong %d×" $it.Wrong}}</span>{{end}}
+      <span class="tiny muted grow">{{$it.Subject}} → {{$it.Topic}} · {{ago $it.At}}</span>
+      {{template "savebtn" $it.QuestionID}}
+    </div>
+    <p class="qtext {{if eq $it.Lang "bn"}}bn{{end}}">{{$it.Stem}}</p>
+    <div class="stack" style="gap:8px">
+      {{range $k, $o := $it.Options}}
+      {{$mine := eq $o.ID $it.MyAnswer}}
+      <div class="opt {{if $o.Correct}}right{{else if $mine}}mine{{end}}">
+        <span class="bubble {{if $o.Correct}}filled is-green{{else if $mine}}filled is-red{{end}}">{{letter $it.Lang $k}}</span>
+        <span class="txt {{if eq $it.Lang "bn"}}bn{{end}}">{{$o.Body}}</span>
+        {{if $o.Correct}}<span class="tag" style="color:var(--green)">{{t "correct"}}</span>
+        {{else if $mine}}<span class="tag" style="color:var(--red)">{{t "your answer"}}</span>{{end}}
+      </div>
+      {{end}}
+    </div>
+    {{with $it.Explanation}}<div class="note expl"><b class="small">{{if isbn}}ব্যাখ্যা{{else}}ব্যাখ্যা · Explanation{{end}}</b><p class="small {{if bn .}}bn{{end}}" style="margin-top:6px;white-space:pre-wrap">{{.}}</p></div>{{end}}
+  </article>
+  {{end}}
+</div>
+{{else}}
+<div class="card empty rise">
+  {{if eq $d.List "saved"}}<span class="stamp blue" style="font-size:22px">{{t "Nothing saved"}}</span><p>{{t "Tap the bookmark on any question in your results to keep it here."}}</p>
+  {{else}}<span class="stamp" style="font-size:22px">{{t "All clear"}}</span><p>{{t "No mistakes waiting. Wrong answers from your exams and practice show up here."}}</p>{{end}}
+</div>
+{{end}}
+{{end}}

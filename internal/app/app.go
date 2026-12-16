@@ -22,6 +22,7 @@ import (
 	"shothik/internal/i18n"
 	"shothik/internal/platform/view"
 	"shothik/internal/prep"
+	"shothik/internal/profile"
 	"shothik/internal/written"
 )
 
@@ -31,6 +32,7 @@ type Handler struct {
 	Exams   *exam.Service
 	Prep    *prep.Store
 	Written *written.Service
+	Profile *profile.Store
 	Log     *slog.Logger
 	View    *view.Renderer // templates root holds app/*.html
 }
@@ -68,6 +70,14 @@ func (h *Handler) Mount(mux *http.ServeMux) {
 	mux.Handle("POST /written/a/{id}/save", h.student(h.writtenAPI))
 	mux.Handle("POST /written/a/{id}/submit", h.student(h.writtenSubmit))
 	mux.Handle("POST /written/a/{id}/abandon", h.student(h.writtenAbandon))
+	mux.Handle("GET /notebook", h.student(h.notebookPage))
+	mux.Handle("POST /notebook/practice", h.student(h.notebookPractice))
+	mux.Handle("POST /notebook/weak", h.student(h.weakPractice))
+	mux.Handle("POST /bookmarks/{id}", h.student(h.bookmark))
+	mux.Handle("GET /current-affairs", h.student(h.currentAffairs))
+	mux.Handle("POST /current-affairs/start", h.student(h.currentAffairsStart))
+	mux.Handle("GET /plan", h.student(h.planPage))
+	mux.Handle("POST /plan", h.student(h.planSave))
 }
 
 // student requires any logged-in user.
@@ -111,7 +121,7 @@ func (h *Handler) render(w http.ResponseWriter, r *http.Request, status int, nam
 		files = []string{"app/" + name + ".html", "app/head.html"}
 	case "syllabus", "syllabus_exam":
 		files = append(files, "app/syllabus_parts.html")
-	case "prep", "prep_exam", "home", "global", "schedule":
+	case "prep", "prep_exam", "home", "global", "schedule", "plan":
 		files = append(files, "app/syllabus_parts.html", "app/prep_parts.html")
 	}
 	lang := h.lang(r)
@@ -126,7 +136,16 @@ func (h *Handler) render(w http.ResponseWriter, r *http.Request, status int, nam
 
 // setLang switches the site language and goes back to the page the visitor was on.
 func (h *Handler) setLang(w http.ResponseWriter, r *http.Request) {
-	i18n.Set(w, r.PathValue("code"), h.Auth.Secure)
+	code := r.PathValue("code")
+	i18n.Set(w, code, h.Auth.Secure)
+	if u := auth.FromContext(r.Context()); u != nil { // follow the student to other devices
+		if code != i18n.BN {
+			code = i18n.EN
+		}
+		if err := h.Profile.SetLang(r.Context(), u.ID, code); err != nil {
+			h.Log.Warn("save language", "err", err)
+		}
+	}
 	http.Redirect(w, r, safeNext(r.URL.Query().Get("next")), http.StatusSeeOther)
 }
 
@@ -176,6 +195,7 @@ func (h *Handler) signupSubmit(w http.ResponseWriter, r *http.Request) {
 			"Mode": "signup", "Next": r.FormValue("next"), "Name": name, "Email": email, "Error": h.t(r, err.Error())})
 		return
 	}
+	h.syncLang(w, r, u.ID, true)
 	h.redirect(w, r, safeNext(r.FormValue("next")), "green", i18n.Tf(h.lang(r), "Welcome, %s! Your account is ready.", u.FirstName()))
 }
 
@@ -195,6 +215,7 @@ func (h *Handler) loginSubmit(w http.ResponseWriter, r *http.Request) {
 			"Mode": "login", "Next": r.FormValue("next"), "Email": email, "Error": h.t(r, err.Error())})
 		return
 	}
+	h.syncLang(w, r, u.ID, false)
 	h.redirect(w, r, safeNext(r.FormValue("next")), "green", i18n.Tf(h.lang(r), "Welcome back, %s.", u.FirstName()))
 }
 
@@ -265,7 +286,20 @@ func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	plan, err := h.plan(r.Context(), u.ID)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	weak, err := h.Exams.WeakTopics(r.Context(), u.ID, 3)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
 	lang := h.lang(r)
+	for i := range weak {
+		weak[i].Name = content.TopicName(weak[i].Subject, weak[i].Name, lang)
+	}
 	for i := range ins.Subjects {
 		ins.Subjects[i].Name = content.SubjectName(ins.Subjects[i].Name, lang)
 	}
@@ -277,7 +311,7 @@ func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
 	}
 	h.render(w, r, http.StatusOK, "home", "Home", "home", map[string]any{
 		"Exams": exams, "Stats": stats, "Recent": recent, "Running": running, "Subjects": subjects,
-		"In": ins, "LiveGlobal": liveGlobal, "NextGlobal": nextGlobal})
+		"In": ins, "LiveGlobal": liveGlobal, "NextGlobal": nextGlobal, "Plan": plan, "Weak": weak})
 }
 
 // ── exams ──────────────────────────────────────────────────────────────
@@ -423,6 +457,20 @@ func (h *Handler) attemptShow(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		a.Global, a.RankRow, a.Ranked = true, rk, n
+	}
+	if strings.HasPrefix(a.PrepKey, "paper|") && !a.Practice && a.UserID == u.ID {
+		if a.Beat, a.BeatOf, err = h.Exams.PaperStanding(r.Context(), a.PrepKey, a.ID); err != nil {
+			h.fail(w, r, err)
+			return
+		}
+	}
+	qids := make([]int64, len(a.Items))
+	for i, it := range a.Items {
+		qids[i] = it.QuestionID
+	}
+	if a.Saved, err = h.Exams.Bookmarked(r.Context(), u.ID, qids); err != nil {
+		h.fail(w, r, err)
+		return
 	}
 	h.render(w, r, http.StatusOK, "result", a.Title, "history", a)
 }

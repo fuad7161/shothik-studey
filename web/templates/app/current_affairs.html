@@ -1,0 +1,32 @@
+{{define "content"}}
+{{$d := .Data}}
+<header class="page-h rise">
+  <div class="grow">
+    <div class="eyebrow">{{t "GK · Bangladesh & international"}}</div>
+    <h1>{{t "Current affairs"}}</h1>
+    <p class="muted small" style="margin-top:6px">{{t "A set for every month: the current-affairs questions added that month. Timed at 36 seconds a question with negative marking, or practise without a timer."}}</p>
+  </div>
+</header>
+{{if $d.Months}}
+<section class="paper-grid">
+  {{range $i, $m := $d.Months}}
+  <article class="card paper ca-month rise" style="--i:{{$i}}">
+    <div class="pt-head"><span class="pt-src">{{$m.Name}}</span>{{if eq $i 0}}<span class="chip tiny hl">{{t "latest"}}</span>{{end}}</div>
+    <div class="pt-facts mono"><span>{{tf "%d Q" $m.Questions}}</span><span>{{tf "%d min" $m.Minutes}}</span><span>−{{n (marks $d.Negative)}}</span></div>
+    <div class="pt-stats small">{{if $m.MyDone}}<span class="best">{{tf "your best %.0f%%" $m.MyBestPct}}</span>{{else}}<span class="muted">{{t "not taken yet"}}</span>{{end}}</div>
+    {{if $m.MyRunning}}
+    <a class="btn sm hl" href="/attempts/{{$m.MyRunning}}">{{icon "play"}}{{t "Continue"}}</a>
+    {{else}}
+    <form method="post" action="/current-affairs/start" class="pt-actions">
+      <input type="hidden" name="month" value="{{$m.Month.Format "2006-01"}}">
+      <button class="btn sm ghost" name="practice" value="1" data-tip="{{t "No timer, answers shown right away"}}">{{icon "target"}}{{t "Practice"}}</button>
+      <button class="btn sm omr">{{icon "clock"}}{{t "Timed"}}</button>
+    </form>
+    {{end}}
+  </article>
+  {{end}}
+</section>
+{{else}}
+<div class="card empty rise"><span class="stamp blue" style="font-size:24px">{{t "Coming soon"}}</span><p>{{t "No current-affairs questions yet. New ones are added every month."}}</p></div>
+{{end}}
+{{end}}
