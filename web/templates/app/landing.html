@@ -4,61 +4,453 @@
 <title>{{if isbn}}shothik. · সঠিক: বিসিএস, ব্যাংক ও সরকারি চাকরির MCQ অনুশীলন{{else}}shothik. · সঠিক: BCS, Bank &amp; govt job MCQ practice{{end}}</title>
 <meta name="description" content="{{if isbn}}বিসিএস, ব্যাংক, প্রাথমিক ও এনটিআরসিএ পরীক্ষার MCQ অনুশীলন করুন: আসল বিগত প্রশ্ন, সময় ধরে মডেল টেস্ট আর সহজ ব্যাখ্যা। বিনামূল্যে।{{else}}Practise MCQs for BCS, Bank, Primary and NTRCA exams with real past papers, timed model tests and clear explanations. Free.{{end}}">
 {{template "headcommon" .}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2323262b'/%3E%3Ccircle cx='24' cy='24' r='3.5' fill='%236b5fc9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/css/landing.css">
+<script>/* motion on only when the visitor allows it: hides reveal targets before first paint */
+(function (d) { if (d.dataset.lite !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("lp-motion"); })(document.documentElement);</script>
+<script defer src="/static/vendor/gsap.min.js"></script>
+<script defer src="/static/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/static/vendor/lenis.min.js"></script>
+<script defer src="/static/js/landing.js"></script>
 </head>
-<body>
+<body class="lp">
 {{template "chrome" .}}
-<div class="land">
-  <nav class="land-nav">
-    <span class="logo" aria-hidden="true">স<i></i></span>
-    <span class="brand">shothik<span>.</span></span>
-    <span style="flex:1"></span>
-    <a class="btn ghost lang-btn" href="/lang/{{if isbn}}en{{else}}bn{{end}}?next=/" lang="{{if isbn}}en{{else}}bn{{end}}">{{if isbn}}English{{else}}বাংলা{{end}}</a>
-    <button class="btn ghost icon" type="button" onclick="Theme.toggle()" aria-label="{{t "Theme"}}">{{icon "moon"}}</button>
-    <a class="btn ghost" href="/login">{{t "Log in"}}</a>
-    <a class="btn primary" href="/signup">{{t "Sign up free"}}</a>
-  </nav>
+<a class="lp-skip" href="#main">{{t "Skip to content"}}</a>
 
-  <main>
-    <section class="hero">
-      <div class="rise">
-        <div class="eyebrow">{{t "BCS · Bank · Primary · NTRCA"}}</div>
-        {{if isbn}}
-        <h1 style="margin-top:14px">প্রতিবার বেছে নিন <span class="hl-mark">সঠিক</span> উত্তর, <span class="scribble">প্রতিটি প্রশ্নে<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9 C 50 2, 120 2, 198 7"/></svg></span>।</h1>
-        <p class="lead">আসল বিগত প্রশ্ন আর সময় ধরে মডেল টেস্ট, এমন স্ক্রিনে যা দেখতে পরীক্ষার দিনের ওএমআর শিটের মতো। প্রতিটি উত্তরের সঙ্গে থাকছে ব্যাখ্যা।</p>
-        {{else}}
-        <h1 style="margin-top:14px">Pick the <span class="hl-mark">সঠিক</span> answer, <span class="scribble">every time<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9 C 50 2, 120 2, 198 7"/></svg></span>.</h1>
-        <p class="lead">Real past papers and timed model tests on a screen that feels like the OMR sheet you'll fill on exam day. Every answer comes with an explanation.</p>
-        {{end}}
-        <div class="ctas">
-          <a class="btn omr lg" href="/signup">{{icon "play"}}{{t "Start practising, free"}}</a>
-          <a class="btn lg" href="/login">{{icon "login"}}{{t "I have an account"}}</a>
+{{/* ── 1. navigation ─────────────────────────────────────────────────── */}}
+<header class="lp-nav" id="top" data-nav>
+  <div class="lp-nav-in">
+    <a class="lp-brand" href="/" aria-label="{{t "shothik. home"}}">
+      <span class="logo" aria-hidden="true">স<i></i></span>
+      <span class="brand">shothik<span>.</span></span>
+    </a>
+    <nav class="lp-links" aria-label="{{t "Sections"}}">
+      <a href="#features">{{t "Features"}}</a>
+      <a href="#how">{{t "How it works"}}</a>
+      <a href="#exams">{{t "Exams"}}</a>
+      <a href="#pricing">{{t "Pricing"}}</a>
+    </nav>
+    <div class="lp-nav-end">
+      <a class="lp-icon-btn lang" href="/lang/{{if isbn}}en{{else}}bn{{end}}?next=/" lang="{{if isbn}}en{{else}}bn{{end}}" title="{{if isbn}}Switch to English{{else}}বাংলায় দেখুন{{end}}">{{if isbn}}EN{{else}}বাং{{end}}</a>
+      <button class="lp-icon-btn" type="button" onclick="Theme.toggle()" aria-label="{{t "Theme"}}">{{icon "moon"}}</button>
+      <a class="lp-btn ghost hide-s" href="/login">{{t "Log in"}}</a>
+      <a class="lp-btn primary hide-s" href="/signup">{{t "Sign up free"}}</a>
+      <button class="lp-icon-btn lp-burger" type="button" aria-expanded="false" aria-controls="lp-menu" aria-label="{{t "Menu"}}" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="lp-menu" id="lp-menu" hidden data-menu>
+    <a href="#features">{{t "Features"}}</a>
+    <a href="#how">{{t "How it works"}}</a>
+    <a href="#exams">{{t "Exams"}}</a>
+    <a href="#pricing">{{t "Pricing"}}</a>
+    <div class="lp-menu-cta">
+      <a class="lp-btn" href="/login">{{t "Log in"}}</a>
+      <a class="lp-btn primary" href="/signup">{{t "Sign up free"}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+{{/* ── 2. hero ───────────────────────────────────────────────────────── */}}
+<section class="lp-hero" data-hero>
+  <div class="lp-hero-bg" aria-hidden="true">
+    <div class="glow g1" data-depth="-0.12"></div>
+    <div class="glow g2" data-depth="-0.2"></div>
+    <div class="grid-dots" data-depth="-0.06"></div>
+  </div>
+
+  <div class="lp-hero-copy">
+    <p class="lp-pill" data-hero-in><span class="dot-live"></span>{{t "BCS · Bank · Primary · NTRCA"}}</p>
+    <h1 class="lp-h1">
+      {{if isbn}}
+      <span class="ln"><span>প্রতিবার বেছে নিন <span class="hl-mark">সঠিক</span> উত্তর,</span></span>
+      <span class="ln"><span><span class="scribble">প্রতিটি প্রশ্নে<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 50 2, 120 2, 198 7"/></svg></span>।</span></span>
+      {{else}}
+      <span class="ln"><span>Pick the <span class="hl-mark">সঠিক</span> answer,</span></span>
+      <span class="ln"><span><span class="scribble">every time<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 50 2, 120 2, 198 7"/></svg></span>.</span></span>
+      {{end}}
+    </h1>
+    <p class="lp-lead" data-hero-in>{{t "Real past papers and timed model tests on a screen that feels like the OMR sheet you'll fill on exam day. Every answer comes with an explanation."}}</p>
+    <div class="lp-ctas">
+      <a class="lp-btn brand lg" href="/signup" data-hero-cta>{{t "Start practising, free"}}<span class="arr">{{icon "right"}}</span></a>
+      <a class="lp-btn lg" href="#showcase" data-hero-cta>{{icon "play"}}{{t "See how it works"}}</a>
+    </div>
+    <p class="lp-fine" data-hero-in>{{icon "check"}}{{t "No card, no trial. Bangla and English."}}</p>
+  </div>
+
+  {{/* product visualisation: a live OMR sheet answering itself */}}
+  <div class="lp-stage" aria-hidden="true" data-stage>
+    <div class="lp-sheet" data-sheet>
+      <div class="sh-top">
+        <span class="sh-dots"><i></i><i></i><i></i></span>
+        <span class="sh-title">{{t "Model test"}} · {{t "BCS Preliminary"}}</span>
+        <span class="sh-timer mono">{{icon "clock"}}<b data-timer>01:42:18</b></span>
+      </div>
+      <div class="sh-body">
+        <div class="sh-omr">
+          <div class="sh-omr-h mono">{{t "Answer sheet"}}</div>
+          <div class="sh-grid" data-omr></div>
         </div>
-        <div class="counts">
-          <div><b class="mono">{{num .Data.Questions}}</b><span>{{t "questions"}}</span></div>
-          <div><b class="mono">{{num .Data.Exams}}</b><span>{{t "exams"}}</span></div>
-          <div><b class="mono">৳0</b><span>{{t "cost"}}</span></div>
+        <div class="sh-q-wrap">
+          <div class="sh-q is-on" data-q="0">
+            <div class="sh-meta"><span class="chip">{{subj "GK"}}</span><span class="mono muted">Q 37</span></div>
+            <p class="sh-stem bn">বাংলাদেশের জাতীয় ফুল কোনটি?</p>
+            <div class="sh-opts" data-correct="0">
+              <div class="sh-opt"><span class="bubble">ক</span><span class="bn">শাপলা</span></div>
+              <div class="sh-opt"><span class="bubble">খ</span><span class="bn">গোলাপ</span></div>
+              <div class="sh-opt"><span class="bubble">গ</span><span class="bn">শিমুল</span></div>
+              <div class="sh-opt"><span class="bubble">ঘ</span><span class="bn">পদ্ম</span></div>
+            </div>
+            <p class="sh-exp bn"><b>{{icon "sparkle"}}</b>শাপলা (সাদা শাপলা) বাংলাদেশের জাতীয় ফুল। জাতীয় প্রতীকের মাঝখানেও শাপলা আছে।</p>
+          </div>
+          <div class="sh-q" data-q="1">
+            <div class="sh-meta"><span class="chip">{{subj "English"}}</span><span class="mono muted">Q 38</span></div>
+            <p class="sh-stem">Choose the synonym of <i>“Candid”</i>.</p>
+            <div class="sh-opts" data-correct="0">
+              <div class="sh-opt"><span class="bubble">A</span><span>Frank</span></div>
+              <div class="sh-opt"><span class="bubble">B</span><span>Secretive</span></div>
+              <div class="sh-opt"><span class="bubble">C</span><span>Timid</span></div>
+              <div class="sh-opt"><span class="bubble">D</span><span>Rude</span></div>
+            </div>
+            <p class="sh-exp"><b>{{icon "sparkle"}}</b>Candid means open and honest. Trap: candid talk can sound blunt, but the word doesn't mean rude.</p>
+          </div>
+          <div class="sh-q" data-q="2">
+            <div class="sh-meta"><span class="chip">{{subj "Math"}}</span><span class="mono muted">Q 39</span></div>
+            <p class="sh-stem bn">৫ জন লোক একটি কাজ ১২ দিনে করে। ১০ জন লোক কাজটি কত দিনে করবে?</p>
+            <div class="sh-opts" data-correct="0">
+              <div class="sh-opt"><span class="bubble">ক</span><span class="bn">৬ দিনে</span></div>
+              <div class="sh-opt"><span class="bubble">খ</span><span class="bn">২৪ দিনে</span></div>
+              <div class="sh-opt"><span class="bubble">গ</span><span class="bn">১০ দিনে</span></div>
+              <div class="sh-opt"><span class="bubble">ঘ</span><span class="bn">৮ দিনে</span></div>
+            </div>
+            <p class="sh-exp bn"><b>{{icon "sparkle"}}</b>মোট কাজ = ৫ × ১২ = ৬০ জন-দিন। ১০ জনে লাগবে ৬০ ÷ ১০ = ৬ দিন।</p>
+          </div>
+          <span class="stamp sm sh-stamp" data-stamp>{{t "Correct"}}</span>
         </div>
       </div>
-      <div class="card demo-sheet timing rise" style="--i:2" aria-hidden="true">
-        <div class="row"><span class="chip">{{subj "GK"}}</span><span class="chip dashed">{{t "Bangladesh Affairs"}}</span><span class="chip omr">{{t "BCS 44th"}}</span></div>
-        <p class="bn" style="font:600 20px/1.5 'Hind Siliguri';margin:18px 0">বাংলাদেশের জাতীয় ফুল কোনটি?</p>
-        <div class="stack">
-          <div class="opt right"><span class="bubble lg filled is-green">ক</span><span class="txt bn">শাপলা</span></div>
-          <div class="opt"><span class="bubble lg">খ</span><span class="txt bn">গোলাপ</span></div>
-          <div class="opt"><span class="bubble lg">গ</span><span class="txt bn">শিমুল</span></div>
-          <div class="opt"><span class="bubble lg">ঘ</span><span class="txt bn">পদ্ম</span></div>
-        </div>
-        <div class="row" style="margin-top:16px"><span class="stamp sm">{{t "Correct"}}</span><span class="hand float" style="color:var(--omr)">{{t "+1 mark"}}</span></div>
-      </div>
-    </section>
+    </div>
 
-    <section class="feat">
-      <div class="card rise" style="--i:3">{{icon "clock"}}<h3>{{t "Timed like the real thing"}}</h3><p class="muted">{{t "The server keeps the clock and negative marking works like the real exam. Your answers save as you go, even on a weak connection."}}</p></div>
-      <div class="card rise" style="--i:4">{{icon "target"}}<h3>{{t "Quick practice"}}</h3><p class="muted">{{t "Pick a subject and get 20 questions you haven't seen yet. The answer and explanation appear as soon as you choose."}}</p></div>
-      <div class="card rise" style="--i:5">{{icon "chart"}}<h3>{{t "See where marks go"}}</h3><p class="muted">{{t "Each result shows your score, what negative marking cost you, and your strong and weak subjects."}}</p></div>
-    </section>
-  </main>
-  <footer class="land-foot">{{t "shothik. · সঠিক · made for Bangladesh's job-exam candidates"}}</footer>
-</div>
+    {{/* floating UI cards, each on its own depth layer */}}
+    <div class="lp-float f-score" data-float data-depth="0.18">
+      <svg class="mini-ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9"/><circle class="vl" cx="18" cy="18" r="15.9" pathLength="100"/></svg>
+      <div><span class="k">{{t "Score"}}</span><b class="mono">{{n "156.5"}}<small>/{{n 200}}</small></b><span class="neg mono">−{{n "4.5"}} {{t "negative marking"}}</span></div>
+    </div>
+    <div class="lp-float f-streak" data-float data-depth="0.32">
+      <span class="ic-wrap">{{icon "flame"}}</span><div><b>{{tf "%d-day streak" 7}}</b><span class="k">{{t "Keep it going"}}</span></div>
+    </div>
+    <div class="lp-float f-sync" data-float data-depth="0.1">
+      {{icon "cloud"}}<span>{{t "Answers saved, even offline"}}</span>
+    </div>
+    <div class="lp-float f-weak" data-float data-depth="0.26">
+      <span class="k">{{t "Weak spot"}}</span><b>{{t "Geometry"}}</b>
+      <span class="bar"><i style="--w:.38"></i></span>
+      <span class="go">{{t "Practise 20 Q"}} {{icon "right"}}</span>
+    </div>
+    <span class="lp-note hand" data-float data-depth="0.4">{{t "+1 mark"}}</span>
+  </div>
+</section>
+
+{{/* ── 3. social proof: exams and numbers ────────────────────────────── */}}
+<section class="lp-proof" aria-labelledby="proof-h">
+  <h2 class="lp-kicker" id="proof-h" data-reveal>{{t "Built for the exams Bangladesh sits"}}</h2>
+  <div class="lp-marquee" aria-hidden="true">
+    <div class="mq-track">
+      {{range .Data.Patterns}}<span class="mq-item"><b>{{.Abbr $.Lang}}</b>{{.Title $.Lang}}</span>{{end}}
+      {{range .Data.Patterns}}<span class="mq-item"><b>{{.Abbr $.Lang}}</b>{{.Title $.Lang}}</span>{{end}}
+    </div>
+  </div>
+  <dl class="lp-stats" data-stagger>
+    <div><dt>{{t "Questions from real papers"}}</dt><dd class="mono" data-count="{{.Data.Questions}}">{{num .Data.Questions}}</dd></div>
+    <div><dt>{{t "Exam patterns"}}</dt><dd class="mono" data-count="{{len .Data.Patterns}}">{{num (len .Data.Patterns)}}</dd></div>
+    <div><dt>{{t "Syllabus topics"}}</dt><dd class="mono" data-count="{{.Data.Topics}}">{{num .Data.Topics}}</dd></div>
+    <div><dt>{{t "Cost to you"}}</dt><dd class="mono">৳{{num 0}}</dd></div>
+  </dl>
+</section>
+
+{{/* ── 4. problem → solution ─────────────────────────────────────────── */}}
+<section class="lp-sec lp-ps" aria-labelledby="ps-h">
+  <header class="lp-head" data-reveal>
+    <p class="eyebrow">{{t "Why shothik."}}</p>
+    <h2 class="lp-h2" id="ps-h">{{t "Guide books teach answers. Exams test understanding."}}</h2>
+  </header>
+
+  <div class="ps-row">
+    <div class="ps-text" data-reveal>
+      <p class="ps-prob">{{icon "x"}}{{t "A guide book tells you the answer is “Shapla” and moves on."}}</p>
+      <h3>{{t "Every question explains itself"}}</h3>
+      <p>{{t "Each answer comes with a short explanation in the question's own language: the rule, the working for maths, and the trap most candidates fall into."}}</p>
+    </div>
+    <div class="ps-vis" data-clip>
+      <div class="pv pv-exp">
+        <div class="pv-q bn">“Candid” শব্দের সমার্থক কোনটি?</div>
+        <div class="pv-ans"><span class="bubble sm filled is-green">A</span>Frank <span class="chip green">{{t "Correct"}}</span></div>
+        <div class="pv-line"><b>{{t "Why"}}</b><span>Candid = open, honest.</span></div>
+        <div class="pv-line trap"><b>{{t "Trap"}}</b><span>“Rude” — {{t "blunt is not the same as rude."}}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ps-row flip">
+    <div class="ps-text" data-reveal>
+      <p class="ps-prob">{{icon "x"}}{{t "Practising on paper never feels like exam day."}}</p>
+      <h3>{{t "The real clock, the real minus marks"}}</h3>
+      <p>{{t "Mock tests follow each exam's pattern: question count, time limit and negative marking. The server keeps time, so a refresh or a dropped connection costs you nothing."}}</p>
+    </div>
+    <div class="ps-vis" data-clip>
+      <div class="pv pv-clock">
+        <svg viewBox="0 0 120 120" class="pv-dial"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="vl" pathLength="100" data-dial/></svg>
+        <div class="pv-clock-mid"><b class="mono">{{n "1:12"}}</b><span>{{t "hours left"}}</span></div>
+        <div class="pv-rules">
+          <span><b class="mono">{{n 200}}</b>{{t "questions"}}</span>
+          <span><b class="mono">−{{n "0.5"}}</b>{{t "per wrong"}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ps-row">
+    <div class="ps-text" data-reveal>
+      <p class="ps-prob">{{icon "x"}}{{t "You finish a mock and only see one number."}}</p>
+      <h3>{{t "See exactly where marks leak"}}</h3>
+      <p>{{t "Results break down by subject and show what negative marking cost you, so tomorrow's practice goes where it counts."}}</p>
+    </div>
+    <div class="ps-vis" data-clip>
+      <div class="pv pv-bars">
+        <div class="pv-bar"><span>{{subj "Bangla"}}</span><i style="--w:.82"></i><b class="mono">{{n 82}}%</b></div>
+        <div class="pv-bar"><span>{{subj "English"}}</span><i style="--w:.71"></i><b class="mono">{{n 71}}%</b></div>
+        <div class="pv-bar"><span>{{subj "GK"}}</span><i style="--w:.64"></i><b class="mono">{{n 64}}%</b></div>
+        <div class="pv-bar low"><span>{{subj "Math"}}</span><i style="--w:.38"></i><b class="mono">{{n 38}}%</b></div>
+        <div class="pv-cost">{{icon "minus"}}{{t "Negative marking cost you"}} <b class="mono">{{n "6.5"}}</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ── 5. product showcase: sticky storytelling ──────────────────────── */}}
+<section class="lp-sec lp-show" id="showcase" aria-labelledby="show-h">
+  <header class="lp-head" data-reveal>
+    <p class="eyebrow">{{t "Inside the app"}}</p>
+    <h2 class="lp-h2" id="show-h">{{t "From first mock to exam day, on one sheet."}}</h2>
+  </header>
+  <div class="show-grid" data-show>
+    <ol class="show-steps">
+      <li class="show-step is-on" data-step="0"><button type="button">
+        <span class="n mono">01</span><span class="t">{{t "Pick your exam"}}</span>
+        <span class="d">{{t "BCS, bank, primary, NTRCA and more. Each exam has its own sections, marks and syllabus."}}</span></button></li>
+      <li class="show-step" data-step="1"><button type="button">
+        <span class="n mono">02</span><span class="t">{{t "Sit a timed mock"}}</span>
+        <span class="d">{{t "Fill bubbles like the real OMR sheet. Mark questions for review and come back before time runs out."}}</span></button></li>
+      <li class="show-step" data-step="2"><button type="button">
+        <span class="n mono">03</span><span class="t">{{t "Read your result"}}</span>
+        <span class="d">{{t "Score, negative marking and subject strengths, with an explanation for every question."}}</span></button></li>
+      <li class="show-step" data-step="3"><button type="button">
+        <span class="n mono">04</span><span class="t">{{t "Fix the weak spots"}}</span>
+        <span class="d">{{t "Save tricky questions to your notebook and practise the topics you keep missing."}}</span></button></li>
+    </ol>
+    <div class="show-device" aria-hidden="true">
+      <div class="show-frame">
+        <div class="show-bar"><span class="sh-dots"><i></i><i></i><i></i></span><span class="url mono">shothik.study</span></div>
+        <div class="show-screens">
+          <div class="scr scr-pick is-on" data-screen="0">
+            <p class="scr-h">{{t "Mock tests"}}</p>
+            {{range $i, $e := .Data.Featured}}
+            <div class="scr-exam" style="--i:{{$i}}"><span class="ab">{{$e.Abbr $.Lang}}</span><span class="nm">{{$e.Title $.Lang}}</span><span class="mono muted">{{if $e.Minutes}}{{tf "%d Q · %d min" $e.Questions $e.Minutes}}{{else}}{{tf "%d marks" $e.Total}}{{end}}</span></div>
+            {{end}}
+          </div>
+          <div class="scr scr-take" data-screen="1">
+            <div class="scr-take-top"><span class="chip">{{subj "English"}}</span><span class="mono scr-timer">{{icon "clock"}}{{n "58:12"}}</span></div>
+            <div class="scr-omr">{{range $i, $_ := seq 40}}<span class="b{{if lt $i 28}} f{{end}}{{if eq $i 7 19 26}} m{{end}}"></span>{{end}}</div>
+            <div class="scr-take-foot"><span>{{tf "%d of %d answered" 28 40}}</span><span class="lp-btn sm primary">{{t "Submit sheet"}}</span></div>
+          </div>
+          <div class="scr scr-result" data-screen="2">
+            <div class="scr-res-top">
+              <svg class="big-ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.9"/><circle class="vl" cx="18" cy="18" r="15.9" pathLength="100"/></svg>
+              <div><b class="mono">{{n "78.5"}}</b><span>{{t "out of"}} {{n 100}}</span></div>
+              <span class="stamp sm">{{t "Passed"}}</span>
+            </div>
+            <div class="pv-bar"><span>{{subj "Bangla"}}</span><i style="--w:.86"></i></div>
+            <div class="pv-bar"><span>{{subj "English"}}</span><i style="--w:.74"></i></div>
+            <div class="pv-bar low"><span>{{subj "Math"}}</span><i style="--w:.42"></i></div>
+          </div>
+          <div class="scr scr-note" data-screen="3">
+            <p class="scr-h">{{t "Notebook"}}</p>
+            <div class="scr-nq">{{icon "bookmark"}}<span>{{t "Ratio & proportion"}}</span><span class="chip">{{tf "%d saved" 6}}</span></div>
+            <div class="scr-nq">{{icon "bookmark"}}<span>{{t "Bangla grammar: spelling"}}</span><span class="chip">{{tf "%d saved" 4}}</span></div>
+            <div class="scr-nq">{{icon "bookmark"}}<span>{{t "Geometry"}}</span><span class="chip">{{tf "%d saved" 9}}</span></div>
+            <span class="lp-btn brand sm scr-cta">{{icon "target"}}{{t "Practise weak topics"}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="show-progress"><i data-progress></i></div>
+    </div>
+  </div>
+</section>
+
+{{/* ── 6. features: bento grid ───────────────────────────────────────── */}}
+<section class="lp-sec lp-feat" id="features" aria-labelledby="feat-h">
+  <header class="lp-head" data-reveal>
+    <p class="eyebrow">{{t "Features"}}</p>
+    <h2 class="lp-h2" id="feat-h">{{t "Everything one candidate needs. Nothing to pay for."}}</h2>
+  </header>
+  <div class="bento" data-stagger>
+    <article class="bx bx-wide">
+      <div class="bx-vis vis-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>{{icon "target"}}{{t "Quick practice"}}</h3>
+      <p>{{t "Pick a subject and get 20 questions you haven't seen yet. The answer and explanation appear as soon as you choose."}}</p>
+    </article>
+    <article class="bx">
+      <div class="bx-vis vis-papers" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>{{icon "file"}}{{t "Past papers"}}</h3>
+      <p>{{t "Sit real past papers question by question, exactly as they were set."}}</p>
+    </article>
+    <article class="bx">
+      <div class="bx-vis vis-rank" aria-hidden="true"><span style="--w:.9"></span><span style="--w:.72"></span><span class="me" style="--w:.6"></span></div>
+      <h3>{{icon "trophy"}}{{t "Global exams & rankings"}}</h3>
+      <p>{{t "Join scheduled exams with everyone else and see where you stand."}}</p>
+    </article>
+    <article class="bx">
+      <div class="bx-vis vis-check" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>{{icon "pen"}}{{t "Written practice"}}</h3>
+      <p>{{t "Write your answer, then mark it yourself against a model answer and a key-point checklist."}}</p>
+    </article>
+    <article class="bx">
+      <div class="bx-vis vis-plan" aria-hidden="true">{{range $i, $_ := seq 14}}<span{{if lt $i 9}} class="on"{{end}}></span>{{end}}</div>
+      <h3>{{icon "clock"}}{{t "Study plan"}}</h3>
+      <p>{{t "Set your exam date and get a daily target that keeps you on track."}}</p>
+    </article>
+    <article class="bx bx-wide">
+      <div class="bx-vis vis-lang" aria-hidden="true"><span class="a">English</span><span class="b bn">বাংলা</span></div>
+      <h3>{{icon "type"}}{{t "Bangla or English, your choice"}}</h3>
+      <p>{{t "Switch the whole site with one tap. Questions stay in the language they were set in."}}</p>
+    </article>
+    <article class="bx bx-wide">
+      <div class="bx-vis vis-news" aria-hidden="true"><span></span><span></span></div>
+      <h3>{{icon "sparkle"}}{{t "Current affairs"}}</h3>
+      <p>{{t "Recent events turned into MCQs, so the newspaper part of the paper is covered too."}}</p>
+    </article>
+    <article class="bx bx-wide">
+      <div class="bx-vis vis-lite" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h3>{{icon "lite"}}{{t "Light on cheap phones"}}</h3>
+      <p>{{t "Lite mode turns the motion off, and answers keep saving on a weak connection."}}</p>
+    </article>
+  </div>
+</section>
+
+{{/* ── 7. how it works ──────────────────────────────────────────────── */}}
+<section class="lp-sec lp-how" id="how" aria-labelledby="how-h">
+  <header class="lp-head" data-reveal>
+    <p class="eyebrow">{{t "How it works"}}</p>
+    <h2 class="lp-h2" id="how-h">{{t "Three steps. About a minute."}}</h2>
+  </header>
+  <div class="how" data-how>
+    <svg class="how-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H1000" class="tr"/><path d="M0 20 H1000" class="vl" pathLength="1" data-how-line/></svg>
+    <div class="how-step" data-how-step><span class="bubble lg">{{n 1}}</span><h3>{{t "Make a free account"}}</h3><p>{{t "Your name, email and a password. Nothing else."}}</p></div>
+    <div class="how-step" data-how-step><span class="bubble lg">{{n 2}}</span><h3>{{t "Choose your exam"}}</h3><p>{{t "Set the exam you're preparing for and see its syllabus, ordered by what's asked most."}}</p></div>
+    <div class="how-step" data-how-step><span class="bubble lg">{{n 3}}</span><h3>{{t "Practise and track"}}</h3><p>{{t "Daily practice, full mocks and results that show what to study next."}}</p></div>
+  </div>
+</section>
+
+{{/* ── 8. exams covered: horizontal carousel ─────────────────────────── */}}
+<section class="lp-sec lp-exams" id="exams" aria-labelledby="exams-h">
+  <header class="lp-head row-head" data-reveal>
+    <div>
+      <p class="eyebrow">{{t "Exams covered"}}</p>
+      <h2 class="lp-h2" id="exams-h">{{t "The patterns you will face, section by section."}}</h2>
+    </div>
+    <div class="car-ctrl">
+      <button class="lp-icon-btn" type="button" data-car="-1" aria-label="{{t "Previous"}}">{{icon "left"}}</button>
+      <button class="lp-icon-btn" type="button" data-car="1" aria-label="{{t "Next"}}">{{icon "right"}}</button>
+    </div>
+  </header>
+  <div class="car" data-carousel tabindex="0" aria-label="{{t "Exams covered"}}">
+    {{range .Data.Patterns}}
+    <article class="ex-card">
+      <div class="exc-top"><span class="ex-ab">{{.Abbr $.Lang}}</span>{{if eq .Tag "official"}}<span class="chip green">{{t "official pattern"}}</span>{{else}}<span class="chip dashed">{{t (printf "%s pattern" .Tag)}}</span>{{end}}</div>
+      <h3>{{.Title $.Lang}}</h3>
+      <dl class="ex-nums">
+        <div><dt>{{t "marks"}}</dt><dd class="mono">{{n .Total}}</dd></div>
+        <div><dt>{{t "sections"}}</dt><dd class="mono">{{n (len .Sections)}}</dd></div>
+        {{if .Minutes}}<div><dt>{{t "min"}}</dt><dd class="mono">{{n .Minutes}}</dd></div>{{end}}
+        {{if .Negative}}<div><dt>{{t "per wrong"}}</dt><dd class="mono">−{{n .Negative}}</dd></div>{{end}}
+      </dl>
+      <div class="ex-secs">{{range $i, $s := .Sections}}{{if lt $i 4}}<span>{{$s.Title $.Lang}}</span>{{end}}{{end}}{{if gt (len .Sections) 4}}<span class="more">+{{n (sub (len .Sections) 4)}}</span>{{end}}</div>
+    </article>
+    {{end}}
+  </div>
+</section>
+
+{{/* ── 9. pricing ────────────────────────────────────────────────────── */}}
+<section class="lp-sec lp-price" id="pricing" aria-labelledby="price-h">
+  <header class="lp-head center" data-reveal>
+    <p class="eyebrow">{{t "Pricing"}}</p>
+    <h2 class="lp-h2" id="price-h">{{t "Free. Not a trial."}}</h2>
+    <p class="lp-sub">{{t "Exam prep shouldn't depend on what you can pay. Every feature is open to every student."}}</p>
+  </header>
+  <div class="price-card" data-reveal>
+    <div class="price-l">
+      <span class="chip omr">{{t "Student"}}</span>
+      <p class="price-amt"><b class="mono">৳{{num 0}}</b><span>/ {{t "forever"}}</span></p>
+      <p class="muted">{{t "No card. No hidden limits."}}</p>
+      <a class="lp-btn brand lg" href="/signup">{{t "Start practising, free"}}<span class="arr">{{icon "right"}}</span></a>
+    </div>
+    <ul class="price-list" data-stagger>
+      <li>{{icon "check"}}{{t "All mock tests and past papers"}}</li>
+      <li>{{icon "check"}}{{t "Explanations for every question"}}</li>
+      <li>{{icon "check"}}{{t "Global exams and rankings"}}</li>
+      <li>{{icon "check"}}{{t "Written practice with model answers"}}</li>
+      <li>{{icon "check"}}{{t "Notebook, study plan and current affairs"}}</li>
+      <li>{{icon "check"}}{{t "Bangla and English, light and dark"}}</li>
+    </ul>
+  </div>
+</section>
+
+{{/* ── 10. final call to action ──────────────────────────────────────── */}}
+<section class="lp-final" aria-labelledby="final-h">
+  <div class="final-in" data-reveal>
+    <div class="final-bubbles" aria-hidden="true">{{range $i, $_ := seq 48}}<span style="--d:{{$i}}"></span>{{end}}</div>
+    <h2 id="final-h">{{t "Your exam date is coming. Start today."}}</h2>
+    <p>{{t "Twenty questions a day adds up. Sign up and take your first mock in a minute."}}</p>
+    <div class="lp-ctas center">
+      <a class="lp-btn light lg" href="/signup">{{t "Sign up free"}}<span class="arr">{{icon "right"}}</span></a>
+      <a class="lp-btn outline-light lg" href="/login">{{t "I have an account"}}</a>
+    </div>
+  </div>
+</section>
+</main>
+
+{{/* ── 11. footer ────────────────────────────────────────────────────── */}}
+<footer class="lp-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="lp-brand" href="/"><span class="logo" aria-hidden="true">স<i></i></span><span class="brand">shothik<span>.</span></span></a>
+      <p>{{t "shothik. · সঠিক · made for Bangladesh's job-exam candidates"}}</p>
+    </div>
+    <nav class="foot-col" aria-label="{{t "Practise"}}">
+      <h3>{{t "Practise"}}</h3>
+      <a href="/prep">{{t "Mock tests"}}</a>
+      <a href="/global">{{t "Global exams"}}</a>
+      <a href="/written">{{t "Written"}}</a>
+      <a href="/syllabus">{{t "Syllabus"}}</a>
+    </nav>
+    <nav class="foot-col" aria-label="{{t "Product"}}">
+      <h3>{{t "Product"}}</h3>
+      <a href="#features">{{t "Features"}}</a>
+      <a href="#how">{{t "How it works"}}</a>
+      <a href="#exams">{{t "Exams covered"}}</a>
+      <a href="#pricing">{{t "Pricing"}}</a>
+    </nav>
+    <nav class="foot-col" aria-label="{{t "Account"}}">
+      <h3>{{t "Account"}}</h3>
+      <a href="/signup">{{t "Sign up"}}</a>
+      <a href="/login">{{t "Log in"}}</a>
+      <a href="/lang/{{if isbn}}en{{else}}bn{{end}}?next=/" lang="{{if isbn}}en{{else}}bn{{end}}">{{if isbn}}English{{else}}বাংলা{{end}}</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span>© {{n .Data.Year}} shothik.study</span>
+    <a href="#top" class="to-top">{{t "Back to top"}} ↑</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -224,6 +225,17 @@ func (h *Handler) logout(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
+// featuredExams picks exam patterns by key for the landing page's showcase.
+func featuredExams(keys ...string) []content.Exam {
+	var out []content.Exam
+	for _, k := range keys {
+		if e, ok := content.ExamByKey(k); ok {
+			out = append(out, e)
+		}
+	}
+	return out
+}
+
 // ── home ───────────────────────────────────────────────────────────────
 
 func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
@@ -232,7 +244,12 @@ func (h *Handler) home(w http.ResponseWriter, r *http.Request) {
 		var exams, questions int
 		_ = h.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM exams WHERE published AND mode <> 'custom'),
 			(SELECT count(*) FROM questions WHERE status = 'published')`).Scan(&exams, &questions)
-		h.render(w, r, http.StatusOK, "landing", "shothik. · সঠিক", "", map[string]any{"Exams": exams, "Questions": questions})
+		h.render(w, r, http.StatusOK, "landing", "shothik. · সঠিক", "", map[string]any{
+			"Exams": exams, "Questions": questions,
+			"Patterns": content.Exams(), "Featured": featuredExams("bcs", "bbad", "primary", "ntrca"),
+			"Topics": len(content.Topics()),
+			"Year":   strconv.Itoa(time.Now().Year()), // a string: no thousands comma
+		})
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
